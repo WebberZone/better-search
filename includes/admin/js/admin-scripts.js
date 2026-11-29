@@ -1,16 +1,41 @@
 jQuery(document).ready(
 	function ($) {
+		function showDialogMessage(title, message, returnFocusTo) {
+			if (!window.wzDialogV1?.message) {
+				console.error(message);
+				return;
+			}
+			window.wzDialogV1.message({
+				title: title,
+				message: message,
+				closeLabel: bsearch_admin_data.strings.close_label,
+				returnFocusTo: returnFocusTo
+			}).catch(function (error) {
+				console.error(error);
+			});
+		}
+
 		// Auto-initialize copy buttons for all code blocks.
 		document.querySelectorAll('.bsearch-code-wrapper pre[id]').forEach(function (pre) {
 			bsearchAddCopyButton(pre.id);
 		});
 
 		$('button[name="bsearch_cache_clear"]').on('click', function () {
-			if (confirm(bsearch_admin_data.strings.confirm_message)) {
-				var $button = $(this);
+			var button = this;
+			if (!window.wzDialogV1?.confirm) return;
+			window.wzDialogV1.confirm({
+				title: bsearch_admin_data.strings.confirm_title,
+				message: bsearch_admin_data.strings.confirm_message,
+				confirmLabel: bsearch_admin_data.strings.confirm_label,
+				cancelLabel: bsearch_admin_data.strings.cancel_label,
+				destructive: true,
+				returnFocusTo: button
+			}).then(function (confirmed) {
+				if (!confirmed) return;
+				var $button = $(button);
 				$button.prop('disabled', true).append(' <span class="spinner is-active"></span>');
 				clearCache($button);
-			}
+			});
 		});
 
 		// Function to clear the cache.
@@ -20,12 +45,12 @@ jQuery(document).ready(
 				security: bsearch_admin_data.security
 			}, function (response) {
 				if (response.success) {
-					alert(response.data.message);
+					showDialogMessage(bsearch_admin_data.strings.result_title, response.data.message, $button[0]);
 				} else {
-					alert(bsearch_admin_data.strings.fail_message);
+					showDialogMessage(bsearch_admin_data.strings.error_title, bsearch_admin_data.strings.fail_message, $button[0]);
 				}
 			}).fail(function (jqXHR, textStatus) {
-				alert(bsearch_admin_data.strings.request_fail_message + textStatus);
+				showDialogMessage(bsearch_admin_data.strings.error_title, bsearch_admin_data.strings.request_fail_message + textStatus, $button[0]);
 			}).always(function () {
 				$button.prop('disabled', false).find('.spinner').remove();
 			});
@@ -35,34 +60,42 @@ jQuery(document).ready(
 		// Collation fix AJAX handler
 		$(document).on('click', '.bsearch-run-collation-fix', function (e) {
 			e.preventDefault();
-			if (!window.confirm('Are you sure? Please backup your database before proceeding!')) return;
-
 			var $button = $(this);
-			var originalText = $button.text();
+			if (!window.wzDialogV1?.confirm) return;
+			window.wzDialogV1.confirm({
+				title: bsearch_admin_data.strings.collation_confirm_title,
+				message: bsearch_admin_data.strings.collation_confirm_message,
+				confirmLabel: bsearch_admin_data.strings.collation_confirm_label,
+				cancelLabel: bsearch_admin_data.strings.cancel_label,
+				destructive: true,
+				returnFocusTo: $button[0]
+			}).then(function (confirmed) {
+				if (!confirmed) return;
+				var originalText = $button.text();
+				$button.prop('disabled', true)
+					.text(bsearch_admin_data.strings.running_label)
+					.append(' <span class="spinner is-active" style="float: none; margin: 0 0 0 5px;"></span>');
 
-			$button.prop('disabled', true)
-				.text('Running...')
-				.append(' <span class="spinner is-active" style="float: none; margin: 0 0 0 5px;"></span>');
-
-			$.post(ajaxurl, {
-				action: 'bsearch_run_collation_fix',
-				blog_id: $button.data('blog-id'),
-				collation: $button.data('collation'),
-				security: bsearch_admin_data.security
-			}, function (response) {
-				if (response.success) {
-					alert(response.data || 'Collation updated successfully.');
-					$button.text('Fixed!').removeClass('button-danger').addClass('button-secondary');
-				} else {
-					alert(response.data || 'Failed to update collation.');
-				}
-			}).fail(function (jqXHR, textStatus) {
-				alert('Request failed: ' + textStatus);
-			}).always(function () {
-				$button.find('.spinner').remove();
-				if ($button.text() !== 'Fixed!') {
-					$button.prop('disabled', false).text(originalText);
-				}
+				$.post(ajaxurl, {
+					action: 'bsearch_run_collation_fix',
+					blog_id: $button.data('blog-id'),
+					collation: $button.data('collation'),
+					security: bsearch_admin_data.security
+				}, function (response) {
+					if (response.success) {
+						showDialogMessage(bsearch_admin_data.strings.result_title, response.data || bsearch_admin_data.strings.collation_success, $button[0]);
+						$button.text(bsearch_admin_data.strings.fixed_label).removeClass('button-danger').addClass('button-secondary');
+					} else {
+						showDialogMessage(bsearch_admin_data.strings.error_title, response.data || bsearch_admin_data.strings.collation_fail, $button[0]);
+					}
+				}).fail(function (jqXHR, textStatus) {
+					showDialogMessage(bsearch_admin_data.strings.error_title, bsearch_admin_data.strings.request_fail_message + textStatus, $button[0]);
+				}).always(function () {
+					$button.find('.spinner').remove();
+					if ($button.text() !== bsearch_admin_data.strings.fixed_label) {
+						$button.prop('disabled', false).text(originalText);
+					}
+				});
 			});
 		});
 

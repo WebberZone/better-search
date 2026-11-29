@@ -10,6 +10,8 @@
 
 namespace WebberZone\Better_Search\Admin\Settings;
 
+use WebberZone\Better_Search\Admin\Dialog;
+
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
 	die;
@@ -263,6 +265,9 @@ class Settings_API {
 			'save_changes'          => 'Save Changes',
 			'reset_settings'        => 'Reset all settings',
 			'reset_button_confirm'  => 'Do you really want to reset all these settings to their default values?',
+			'reset_button_title'    => 'Reset settings?',
+			'reset_confirm_label'   => 'Reset all settings',
+			'cancel_label'          => 'Cancel',
 			'button_label'          => 'Choose File',
 			'previous_saved'        => 'Previously saved',
 			'repeater_new_item'     => 'New Item',
@@ -576,6 +581,7 @@ class Settings_API {
 	 * @param array  $args   Array of arguments.
 	 */
 	public static function enqueue_scripts_styles( $prefix, $args = array() ) {
+		Dialog::enqueue_assets();
 
 		wp_enqueue_media();
 
@@ -1149,14 +1155,17 @@ class Settings_API {
 					echo '&nbsp;&nbsp;';
 
 					// Reset button.
-					$confirm = esc_js( $this->translation_strings['reset_button_confirm'] );
 					submit_button(
 						$this->translation_strings['reset_settings'],
 						'secondary',
 						'settings_reset',
 						false,
 						array(
-							'onclick' => "return confirm('{$confirm}');",
+							'data-wz-confirm'             => $this->translation_strings['reset_button_confirm'],
+							'data-wz-confirm-title'       => $this->translation_strings['reset_button_title'],
+							'data-wz-confirm-label'       => $this->translation_strings['reset_confirm_label'],
+							'data-wz-cancel-label'        => $this->translation_strings['cancel_label'],
+							'data-wz-confirm-destructive' => 'true',
 						)
 					);
 
