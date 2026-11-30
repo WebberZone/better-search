@@ -99,6 +99,7 @@ function bsearch_delete_data() {
 
 	// Delete custom tables options.
 	delete_option( 'wz_posts_custom_tables_ready' );
+	delete_option( 'bsearch_last_reindex_result' );
 
 	// Drop custom tables if they exist and uninstall is enabled.
 	if ( ! empty( $settings['uninstall_tables'] ) && class_exists( 'WebberZone\\Better_Search\\Pro\\Custom_Tables\\Table_Manager' ) ) {
