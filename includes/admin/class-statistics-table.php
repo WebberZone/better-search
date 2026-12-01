@@ -432,20 +432,15 @@ class Statistics_Table extends \WP_List_Table {
 			return esc_html( $item['title'] );
 		}
 
-		$delete_nonce = wp_create_nonce( 'bsearch_delete_entry' );
-		$page         = isset( $_REQUEST['page'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-
 		$actions = array(
 			'view'   => sprintf(
 				'<a href="%s" target="_blank">' . __( 'View', 'better-search' ) . '</a>',
 				esc_url( add_query_arg( 's', rawurlencode( $item['title'] ), home_url( '/' ) ) )
 			),
 			'delete' => sprintf(
-				'<a href="?page=%s&action=%s&id=%s&_wpnonce=%s">' . __( 'Delete', 'better-search' ) . '</a>',
-				esc_attr( $page ),
-				'delete',
-				esc_attr( $item['title'] ),
-				$delete_nonce
+				'<button type="submit" class="button-link button-link-delete" form="bsearch-delete-entry" name="bsearch_delete_term" value="%s">%s</button>',
+				esc_attr( str_replace( '&', '&amp;', $item['title'] ) ),
+				esc_html__( 'Delete', 'better-search' )
 			),
 		);
 
@@ -557,16 +552,13 @@ class Statistics_Table extends \WP_List_Table {
 	 */
 	public function process_bulk_action() {
 
-		// Detect when a bulk action is being triggered...
-		if ( 'delete' === $this->current_action() ) {
-			// In our file that handles the request, verify the nonce.
-			$id = isset( $_GET['id'] ) ? sanitize_text_field( wp_unslash( $_GET['id'] ) ) : '';
-
-			if ( isset( $_GET['_wpnonce'] ) && wp_verify_nonce( wp_unslash( $_GET['_wpnonce'] ), 'bsearch_delete_entry' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-				self::delete_search_entry( $id );
-			} else {
-				die( esc_html__( 'Are you sure you want to do this', 'better-search' ) );
+		if ( isset( $_POST['bsearch_delete_term'] ) && is_string( $_POST['bsearch_delete_term'] ) ) {
+			if ( ! current_user_can( 'manage_options' ) || $this->network_wide ) {
+				wp_die( esc_html__( 'Sorry, you are not allowed to delete search terms.', 'better-search' ), '', array( 'response' => 403 ) );
 			}
+
+			check_admin_referer( 'bsearch_delete_entry' );
+			self::delete_search_entry( wp_unslash( $_POST['bsearch_delete_term'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		}
 
 		// If the delete bulk action is triggered.

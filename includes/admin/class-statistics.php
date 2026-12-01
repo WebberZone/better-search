@@ -128,6 +128,9 @@ class Statistics {
 								$this->pop_search_table->display();
 								?>
 							</form>
+							<form id="bsearch-delete-entry" method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=bsearch_popular_searches' ) ); ?>">
+								<?php wp_nonce_field( 'bsearch_delete_entry' ); ?>
+							</form>
 						</div>
 					</div>
 					<div id="postbox-container-1" class="postbox-container">
