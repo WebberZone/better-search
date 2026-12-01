@@ -232,7 +232,7 @@ class Tools_Page {
 						<p>
 							<?php
 								printf(
-									'<button type="submit" name="bsearch_recreate" id="bsearch_recreate" class="button button-secondary" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true">%2$s</button>',
+									'<button type="submit" name="bsearch_recreate" id="bsearch_recreate" class="button button-secondary" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );">%2$s</button>',
 									esc_attr__( 'Are you sure you want to recreate the index?', 'better-search' ),
 									esc_attr__( 'Recreate Index', 'better-search' ),
 									esc_attr__( 'Cancel', 'better-search' )
@@ -265,7 +265,7 @@ class Tools_Page {
 						<p>
 							<?php
 								printf(
-									'<button type="submit" name="bsearch_create_tables" id="bsearch_create_tables" class="button button-secondary" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true">%2$s</button>',
+									'<button type="submit" name="bsearch_create_tables" id="bsearch_create_tables" class="button button-secondary" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );">%2$s</button>',
 									esc_attr__( 'This will create the overall tables. Have you backed up your database?', 'better-search' ),
 									esc_attr__( 'Create overall tables', 'better-search' ),
 									esc_attr__( 'Cancel', 'better-search' )
@@ -288,13 +288,13 @@ class Tools_Page {
 						<p>
 							<?php
 								printf(
-									'<button type="submit" name="bsearch_recreate_overall" id="bsearch_recreate_overall" class="button button-secondary" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true">%2$s</button>',
+									'<button type="submit" name="bsearch_recreate_overall" id="bsearch_recreate_overall" class="button button-secondary" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );">%2$s</button>',
 									esc_attr__( 'This will recreate the overall tables. Have you backed up your database?', 'better-search' ),
 									esc_attr__( 'Recreate overall tables', 'better-search' ),
 									esc_attr__( 'Cancel', 'better-search' )
 								);
 								printf(
-									'<button type="submit" name="bsearch_recreate_daily" id="bsearch_recreate_daily" class="button button-secondary" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true">%2$s</button>',
+									'<button type="submit" name="bsearch_recreate_daily" id="bsearch_recreate_daily" class="button button-secondary" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );">%2$s</button>',
 									esc_attr__( 'This will recreate the daily tables. Have you backed up your database?', 'better-search' ),
 									esc_attr__( 'Recreate daily tables', 'better-search' ),
 									esc_attr__( 'Cancel', 'better-search' )
@@ -314,13 +314,13 @@ class Tools_Page {
 						<p>
 							<?php
 								printf(
-									'<button type="submit" name="bsearch_trunc_all" id="bsearch_trunc_all" class="button button-secondary" style="color:#f00" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true">%2$s</button>',
+									'<button type="submit" name="bsearch_trunc_all" id="bsearch_trunc_all" class="button button-secondary" style="color:#f00" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );">%2$s</button>',
 									esc_attr__( 'Are you sure you want to reset the popular searches?', 'better-search' ),
 									esc_attr__( 'Reset Popular searches table', 'better-search' ),
 									esc_attr__( 'Cancel', 'better-search' )
 								);
 								printf(
-									'<button type="submit" name="bsearch_trunc_daily" id="bsearch_trunc_daily" class="button button-secondary" style="color:#f00" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true">%2$s</button>',
+									'<button type="submit" name="bsearch_trunc_daily" id="bsearch_trunc_daily" class="button button-secondary" style="color:#f00" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );">%2$s</button>',
 									esc_attr__( 'Are you sure you want to reset the daily popular searches?', 'better-search' ),
 									esc_attr__( 'Reset Daily Popular searches table', 'better-search' ),
 									esc_attr__( 'Cancel', 'better-search' )
@@ -350,8 +350,8 @@ class Tools_Page {
 							<strong><?php esc_html_e( 'You will need to restore both tables and delete the backup tables before you can begin the upgrade process.', 'better-search' ); ?></strong>
 						</p>
 						<p>
-						<button name="bsearch_restore_overall" type="submit" id="bsearch_restore_overall" class="button button-secondary" data-wz-confirm="<?php esc_attr_e( 'Restore the popular searches table from the backup?', 'better-search' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Restore the popular searches table?', 'better-search' ); ?>" data-wz-confirm-label="<?php esc_attr_e( 'Restore Popular searches table', 'better-search' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'better-search' ); ?>" data-wz-confirm-destructive="true"><?php esc_attr_e( 'Restore Popular searches table', 'better-search' ); ?></button>
-						<button name="bsearch_restore_daily" type="submit" id="bsearch_restore_daily" class="button button-secondary" data-wz-confirm="<?php esc_attr_e( 'Restore the daily popular searches table from the backup?', 'better-search' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Restore the daily popular searches table?', 'better-search' ); ?>" data-wz-confirm-label="<?php esc_attr_e( 'Restore Daily Popular searches table', 'better-search' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'better-search' ); ?>" data-wz-confirm-destructive="true"><?php esc_attr_e( 'Restore Daily Popular searches table', 'better-search' ); ?></button>
+						<button name="bsearch_restore_overall" type="submit" id="bsearch_restore_overall" class="button button-secondary" data-wz-confirm="<?php esc_attr_e( 'Restore the popular searches table from the backup?', 'better-search' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Restore the popular searches table?', 'better-search' ); ?>" data-wz-confirm-label="<?php esc_attr_e( 'Restore Popular searches table', 'better-search' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'better-search' ); ?>" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( 'data-wz-confirm' ) );"><?php esc_attr_e( 'Restore Popular searches table', 'better-search' ); ?></button>
+						<button name="bsearch_restore_daily" type="submit" id="bsearch_restore_daily" class="button button-secondary" data-wz-confirm="<?php esc_attr_e( 'Restore the daily popular searches table from the backup?', 'better-search' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Restore the daily popular searches table?', 'better-search' ); ?>" data-wz-confirm-label="<?php esc_attr_e( 'Restore Daily Popular searches table', 'better-search' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'better-search' ); ?>" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( 'data-wz-confirm' ) );"><?php esc_attr_e( 'Restore Daily Popular searches table', 'better-search' ); ?></button>
 						</p>
 
 						<p class="description">
@@ -360,7 +360,7 @@ class Tools_Page {
 						<p>
 							<?php
 								printf(
-									'<button type="submit" name="bsearch_delete_backup_tables" id="bsearch_delete_backup_tables" class="button button-secondary" style="color:#f00" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true">%2$s</button>',
+									'<button type="submit" name="bsearch_delete_backup_tables" id="bsearch_delete_backup_tables" class="button button-secondary" style="color:#f00" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );">%2$s</button>',
 									esc_attr__( 'This will delete the backup tables of Better Search. Have you backed up your database?', 'better-search' ),
 									esc_attr__( 'Delete backup tables', 'better-search' ),
 									esc_attr__( 'Cancel', 'better-search' )
