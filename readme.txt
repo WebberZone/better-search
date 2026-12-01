@@ -136,7 +136,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 **Fixed**
 
-* Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt.
+* Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt, and stay disabled when JavaScript is off.
 
 = 4.6.2 =
 
