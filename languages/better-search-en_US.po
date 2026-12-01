@@ -72,76 +72,76 @@ msgstr ""
 msgid "Better Search: Some tables are missing, which will affect search results performance. Visit the Tools page to manually recreate the tables."
 msgstr ""
 
-#: includes/admin/class-admin.php:262
+#: includes/admin/class-admin.php:263
 msgid "Copied!"
 msgstr ""
 
-#: includes/admin/class-admin.php:263
+#: includes/admin/class-admin.php:264
 msgid "Copy to clipboard"
 msgstr ""
 
-#: includes/admin/class-admin.php:264
+#: includes/admin/class-admin.php:265
 msgid "Error copying to clipboard"
 msgstr ""
 
-#: includes/admin/class-admin.php:301
+#: includes/admin/class-admin.php:302
 msgid "Better Search Pro - Buy now!"
 msgstr ""
 
-#: includes/admin/class-admin.php:304
+#: includes/admin/class-admin.php:305
 msgid "OR"
 msgstr ""
 
-#: includes/admin/class-admin.php:305
+#: includes/admin/class-admin.php:306
 msgid "Support the development - Send us a donation today."
 msgstr ""
 
-#: includes/admin/class-admin.php:333
+#: includes/admin/class-admin.php:334
 msgid "Better Search quick links"
 msgstr ""
 
-#: includes/admin/class-admin.php:334
+#: includes/admin/class-admin.php:335
 msgid "Better Search admin shortcuts"
 msgstr ""
 
-#: includes/admin/class-admin.php:335
+#: includes/admin/class-admin.php:336
 msgid "WebberZone Better Search"
 msgstr ""
 
-#: includes/admin/class-admin.php:336
+#: includes/admin/class-admin.php:337
 msgid "Highlight what people search for and act on it faster."
 msgstr ""
 
-#: includes/admin/class-admin.php:337
+#: includes/admin/class-admin.php:338
 msgid "Check stats, chase trends, refresh settings, run maintenance."
 msgstr ""
 
-#: includes/admin/class-admin.php:341
+#: includes/admin/class-admin.php:342
 #: includes/admin/class-dashboard.php:216
 #: includes/admin/class-dashboard.php:697
 msgid "Dashboard"
 msgstr ""
 
-#: includes/admin/class-admin.php:352
+#: includes/admin/class-admin.php:353
 #: includes/admin/class-dashboard-widgets.php:43
 #: includes/admin/class-statistics.php:76
 msgid "Popular Searches"
 msgstr ""
 
-#: includes/admin/class-admin.php:361
-#: includes/admin/class-settings.php:161
-#: includes/admin/class-settings.php:1578
+#: includes/admin/class-admin.php:362
+#: includes/admin/class-settings.php:164
+#: includes/admin/class-settings.php:1581
 #: includes/admin/network/class-admin.php:116
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:367
+#: includes/admin/class-admin.php:368
 #: includes/admin/class-tools-page.php:58
 #: includes/admin/network/class-tools-page.php:53
 msgid "Tools"
 msgstr ""
 
-#: includes/admin/class-admin.php:373
+#: includes/admin/class-admin.php:374
 msgid "WebberZone Plugins"
 msgstr ""
 
@@ -223,14 +223,14 @@ msgstr ""
 
 #. translators: 1: Support link.
 #: includes/admin/class-dashboard.php:683
-#: includes/admin/class-tools-page.php:681
+#: includes/admin/class-tools-page.php:701
 #, php-format
 msgid "For more information or how to get support visit the <a href=\"%1$s\">WebberZone support site</a>."
 msgstr ""
 
 #. translators: 1: Forum link.
 #: includes/admin/class-dashboard.php:685
-#: includes/admin/class-tools-page.php:683
+#: includes/admin/class-tools-page.php:703
 #, php-format
 msgid "Support queries should be posted in the <a href=\"%1$s\">WordPress.org support forums</a>."
 msgstr ""
@@ -238,8 +238,8 @@ msgstr ""
 #. translators: 1: Github Issues link, 2: Github page.
 #. translators: 1: Github issues link, 2: Github plugin page link.
 #: includes/admin/class-dashboard.php:688
-#: includes/admin/class-settings.php:1620
-#: includes/admin/class-tools-page.php:686
+#: includes/admin/class-settings.php:1623
+#: includes/admin/class-tools-page.php:706
 #, php-format
 msgid "<a href=\"%1$s\">Post an issue</a> on <a href=\"%2$s\">GitHub</a> (bug reports only)."
 msgstr ""
@@ -439,7 +439,7 @@ msgid "Test Search"
 msgstr ""
 
 #: includes/admin/class-settings.php:122
-#: includes/admin/class-settings.php:160
+#: includes/admin/class-settings.php:163
 msgid "Better Search Settings"
 msgstr ""
 
@@ -456,6 +456,7 @@ msgid "Save Changes"
 msgstr ""
 
 #: includes/admin/class-settings.php:126
+#: includes/admin/class-settings.php:129
 msgid "Reset all settings"
 msgstr ""
 
@@ -463,605 +464,601 @@ msgstr ""
 msgid "Do you really want to reset all these settings to their default values?"
 msgstr ""
 
-#: includes/admin/class-settings.php:128
+#: includes/admin/class-settings.php:131
 msgid "Modified from default setting"
 msgstr ""
 
-#: includes/admin/class-settings.php:178
-#: includes/admin/class-settings.php:1644
-#: includes/admin/class-tools-page.php:695
+#: includes/admin/class-settings.php:181
+#: includes/admin/class-settings.php:1647
+#: includes/admin/class-tools-page.php:715
 msgid "General"
 msgstr ""
 
-#: includes/admin/class-settings.php:179
+#: includes/admin/class-settings.php:182
 msgid "Performance"
 msgstr ""
 
-#: includes/admin/class-settings.php:180
-#: includes/admin/class-settings.php:1651
+#: includes/admin/class-settings.php:183
+#: includes/admin/class-settings.php:1654
 msgid "Search"
 msgstr ""
 
-#: includes/admin/class-settings.php:182
+#: includes/admin/class-settings.php:185
 msgid "Output"
 msgstr ""
 
-#: includes/admin/class-settings.php:183
-#: includes/admin/class-settings.php:1658
+#: includes/admin/class-settings.php:186
+#: includes/admin/class-settings.php:1661
 msgid "Heatmap"
 msgstr ""
 
-#: includes/admin/class-settings.php:398
+#: includes/admin/class-settings.php:401
 msgid "Enable seamless integration"
 msgstr ""
 
-#: includes/admin/class-settings.php:405
+#: includes/admin/class-settings.php:408
 msgid "Enable search tracking"
 msgstr ""
 
-#: includes/admin/class-settings.php:406
+#: includes/admin/class-settings.php:409
 msgid "If you turn this off, then the plugin will no longer track and display the popular search terms."
 msgstr ""
 
-#: includes/admin/class-settings.php:430
+#: includes/admin/class-settings.php:433
 msgid "Track admin searches"
 msgstr ""
 
-#: includes/admin/class-settings.php:431
+#: includes/admin/class-settings.php:434
 msgid "Disabling this option will stop searches made by admins from being tracked."
 msgstr ""
 
-#: includes/admin/class-settings.php:437
+#: includes/admin/class-settings.php:440
 msgid "Track editor user group searches"
 msgstr ""
 
-#: includes/admin/class-settings.php:438
+#: includes/admin/class-settings.php:441
 msgid "Disabling this option will stop searches made by editors from being tracked."
 msgstr ""
 
-#: includes/admin/class-settings.php:444
+#: includes/admin/class-settings.php:447
 msgid "Stop search engines from indexing search results pages"
 msgstr ""
 
-#: includes/admin/class-settings.php:445
+#: includes/admin/class-settings.php:448
 msgid "This is a recommended option to turn ON. Adds noindex,follow meta tag to the head of the page"
 msgstr ""
 
-#: includes/admin/class-settings.php:451
+#: includes/admin/class-settings.php:454
 msgid "Number format count"
 msgstr ""
 
-#: includes/admin/class-settings.php:452
+#: includes/admin/class-settings.php:455
 msgid "Activating this option will convert the search counts into a number format based on the locale"
 msgstr ""
 
-#: includes/admin/class-settings.php:458
+#: includes/admin/class-settings.php:461
 msgid "Link to Better Search plugin page"
 msgstr ""
 
 #. translators: 1: Opening a tag, 2: Closing a tag
-#: includes/admin/class-settings.php:634
+#: includes/admin/class-settings.php:637
 #, php-format
 msgid "Efficient Content Storage and Indexing (ECSI) creates a dedicated database table optimized for related content queries. This enhances performance, particularly on sites with a large number of posts or high traffic. To create the ECSI tables, visit the %1$sTools tab%2$s."
 msgstr ""
 
-#: includes/admin/class-settings.php:650
+#: includes/admin/class-settings.php:653
 msgid "Efficient Content Storage and Indexing (ECSI)"
 msgstr ""
 
-#: includes/admin/class-settings.php:657
+#: includes/admin/class-settings.php:660
 msgid "Use Custom Tables"
 msgstr ""
 
-#: includes/admin/class-settings.php:658
+#: includes/admin/class-settings.php:661
 msgid "Use dedicated custom tables for related posts queries. This can significantly improve performance on large sites with many posts."
 msgstr ""
 
-#: includes/admin/class-settings.php:667
+#: includes/admin/class-settings.php:670
 msgid "Optimization"
 msgstr ""
 
-#: includes/admin/class-settings.php:668
+#: includes/admin/class-settings.php:671
 msgid "Settings for optimizing performance"
 msgstr ""
 
-#: includes/admin/class-settings.php:673
+#: includes/admin/class-settings.php:676
 msgid "Enable cache"
 msgstr ""
 
-#: includes/admin/class-settings.php:674
+#: includes/admin/class-settings.php:677
 msgid "If activated, Better Search will use the Transients API to cache the search results for 1 hour."
 msgstr ""
 
-#: includes/admin/class-settings.php:680
+#: includes/admin/class-settings.php:683
 msgid "Time to cache"
 msgstr ""
 
-#: includes/admin/class-settings.php:681
+#: includes/admin/class-settings.php:684
 msgid "Enter the number of seconds to cache the output."
 msgstr ""
 
-#: includes/admin/class-settings.php:687
+#: includes/admin/class-settings.php:690
 msgid "Max Execution Time"
 msgstr ""
 
-#: includes/admin/class-settings.php:718
+#: includes/admin/class-settings.php:721
 msgid "Search Configuration"
 msgstr ""
 
-#: includes/admin/class-settings.php:724
+#: includes/admin/class-settings.php:727
 msgid "Number of Search Results per page"
 msgstr ""
 
-#: includes/admin/class-settings.php:725
+#: includes/admin/class-settings.php:728
 msgid "Set the maximum number of search results displayed per page."
 msgstr ""
 
-#: includes/admin/class-settings.php:732
+#: includes/admin/class-settings.php:735
 msgid "Post types to include"
 msgstr ""
 
-#: includes/admin/class-settings.php:733
+#: includes/admin/class-settings.php:736
 msgid "Select which post types you want to include in the search results."
 msgstr ""
 
-#: includes/admin/class-settings.php:739
+#: includes/admin/class-settings.php:742
 msgid "Enable MySQL FULLTEXT searching"
 msgstr ""
 
-#: includes/admin/class-settings.php:740
+#: includes/admin/class-settings.php:743
 msgid "Disabling this option will no longer give relevancy-based results."
 msgstr ""
 
-#: includes/admin/class-settings.php:746
+#: includes/admin/class-settings.php:749
 msgid "Minimum characters"
 msgstr ""
 
-#: includes/admin/class-settings.php:747
-msgid "Minimum characters required for a fulltext search. If the search term has fewer characters, a LIKE search will be performed instead."
-msgstr ""
-
-#: includes/admin/class-settings.php:756
+#: includes/admin/class-settings.php:759
 msgid "Activate BOOLEAN mode"
 msgstr ""
 
 #. translators: 1: Opening anchor tag, 2: Closing anchor tag,
-#: includes/admin/class-settings.php:758
+#: includes/admin/class-settings.php:761
 #, php-format
 msgid "Limits relevancy matches but removes several limitations of NATURAL LANGUAGE mode. %1$sCheck the mySQL docs for further information on BOOLEAN indices%2$s"
 msgstr ""
 
-#: includes/admin/class-settings.php:764
+#: includes/admin/class-settings.php:767
 msgid "Enable LIKE fallback"
 msgstr ""
 
-#: includes/admin/class-settings.php:765
+#: includes/admin/class-settings.php:768
 msgid "Enabling this option will perform a LIKE search when FULLTEXT returns zero results. This does not work with custom tables."
 msgstr ""
 
-#: includes/admin/class-settings.php:772
+#: includes/admin/class-settings.php:775
 msgid "Minimum relevance percentage"
 msgstr ""
 
-#: includes/admin/class-settings.php:773
+#: includes/admin/class-settings.php:776
 msgid "The minimum relevance percentage required for a post to be included in the search results. This is a number between 0 and 100."
 msgstr ""
 
-#: includes/admin/class-settings.php:790
+#: includes/admin/class-settings.php:793
 msgid "Fuzzy search level"
 msgstr ""
 
-#: includes/admin/class-settings.php:794
+#: includes/admin/class-settings.php:797
 msgid "Off"
 msgstr ""
 
-#: includes/admin/class-settings.php:795
+#: includes/admin/class-settings.php:798
 msgid "Low"
 msgstr ""
 
-#: includes/admin/class-settings.php:796
+#: includes/admin/class-settings.php:799
 msgid "Medium"
 msgstr ""
 
-#: includes/admin/class-settings.php:797
+#: includes/admin/class-settings.php:800
 msgid "High"
 msgstr ""
 
-#: includes/admin/class-settings.php:846
+#: includes/admin/class-settings.php:849
 msgid "Weighting"
 msgstr ""
 
-#: includes/admin/class-settings.php:852
+#: includes/admin/class-settings.php:855
 msgid "Post title"
 msgstr ""
 
-#: includes/admin/class-settings.php:860
+#: includes/admin/class-settings.php:863
 msgid "Post content"
 msgstr ""
 
-#: includes/admin/class-settings.php:861
+#: includes/admin/class-settings.php:864
 msgid "The weight to give to the post content when calculating the relevance of the post."
 msgstr ""
 
-#: includes/admin/class-settings.php:868
+#: includes/admin/class-settings.php:871
 msgid "Post excerpt"
 msgstr ""
 
-#: includes/admin/class-settings.php:869
+#: includes/admin/class-settings.php:872
 msgid "The weight to give to the post excerpt when calculating the relevance of the post."
 msgstr ""
 
-#: includes/admin/class-settings.php:878
+#: includes/admin/class-settings.php:881
 msgid "Categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:879
+#: includes/admin/class-settings.php:882
 msgid "Weight to give category matches when calculating relevance."
 msgstr ""
 
-#: includes/admin/class-settings.php:888
+#: includes/admin/class-settings.php:891
 msgid "Tags"
 msgstr ""
 
-#: includes/admin/class-settings.php:889
+#: includes/admin/class-settings.php:892
 msgid "Weight to give tag matches when calculating relevance."
 msgstr ""
 
-#: includes/admin/class-settings.php:898
+#: includes/admin/class-settings.php:901
 msgid "Default taxonomy weight"
 msgstr ""
 
-#: includes/admin/class-settings.php:899
+#: includes/admin/class-settings.php:902
 msgid "Weight to give other taxonomy matches when calculating relevance."
 msgstr ""
 
-#: includes/admin/class-settings.php:973
+#: includes/admin/class-settings.php:976
 msgid "Use precomputed taxonomy score"
 msgstr ""
 
-#: includes/admin/class-settings.php:974
+#: includes/admin/class-settings.php:977
 msgid "Enable to use precomputed taxonomy score for relevance calculation. This can improve performance but will ignore the above weights for taxonomies when running live queries."
 msgstr ""
 
-#: includes/admin/class-settings.php:983
-#: includes/admin/class-settings.php:1032
+#: includes/admin/class-settings.php:986
+#: includes/admin/class-settings.php:1035
 msgid "Inclusion options"
 msgstr ""
 
-#: includes/admin/class-settings.php:989
+#: includes/admin/class-settings.php:992
 msgid "Search Post slug"
 msgstr ""
 
-#: includes/admin/class-settings.php:990
+#: includes/admin/class-settings.php:993
 msgid "Select to search the post slug."
 msgstr ""
 
-#: includes/admin/class-settings.php:997
+#: includes/admin/class-settings.php:1000
 msgid "Search Excerpt"
 msgstr ""
 
-#: includes/admin/class-settings.php:998
+#: includes/admin/class-settings.php:1001
 msgid "Select to search the post excerpt."
 msgstr ""
 
-#: includes/admin/class-settings.php:1004
+#: includes/admin/class-settings.php:1007
 msgid "Search Taxonomies"
 msgstr ""
 
-#: includes/admin/class-settings.php:1005
+#: includes/admin/class-settings.php:1008
 msgid "Select to include posts where all taxonomies match the search term(s). This includes categories, tags and custom post types."
 msgstr ""
 
-#: includes/admin/class-settings.php:1011
+#: includes/admin/class-settings.php:1014
 msgid "Search Meta"
 msgstr ""
 
-#: includes/admin/class-settings.php:1012
+#: includes/admin/class-settings.php:1015
 msgid "Select to include posts where meta values match the search term(s)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1018
+#: includes/admin/class-settings.php:1021
 msgid "Search Authors"
 msgstr ""
 
-#: includes/admin/class-settings.php:1019
+#: includes/admin/class-settings.php:1022
 msgid "Select to include posts from authors that match the search term(s)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1025
+#: includes/admin/class-settings.php:1028
 msgid "Search Comments"
 msgstr ""
 
-#: includes/admin/class-settings.php:1026
+#: includes/admin/class-settings.php:1029
 msgid "Select to include posts where comments include the search term(s)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1048
+#: includes/admin/class-settings.php:1051
 msgid "Exclusion options"
 msgstr ""
 
-#: includes/admin/class-settings.php:1054
+#: includes/admin/class-settings.php:1057
 msgid "Exclude password protected posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:1055
+#: includes/admin/class-settings.php:1058
 msgid "Enabling this option will remove password protected posts from the search results"
 msgstr ""
 
-#: includes/admin/class-settings.php:1077
+#: includes/admin/class-settings.php:1080
 msgid "Exclude post IDs"
 msgstr ""
 
-#: includes/admin/class-settings.php:1078
+#: includes/admin/class-settings.php:1081
 msgid "Enter a comma separated list of post/page/custom post type IDs e.g. 188,1024,50"
 msgstr ""
 
-#: includes/admin/class-settings.php:1084
+#: includes/admin/class-settings.php:1087
 msgid "Exclude Categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:1039
-#: includes/admin/class-settings.php:1085
+#: includes/admin/class-settings.php:1042
+#: includes/admin/class-settings.php:1088
 msgid "The field above has an autocomplete. Start typing in the starting letters, and it will prompt you with options. This field requires a specific format as displayed by the autocomplete."
 msgstr ""
 
-#: includes/admin/class-settings.php:1094
+#: includes/admin/class-settings.php:1097
 msgid "Banned words options"
 msgstr ""
 
-#: includes/admin/class-settings.php:1100
+#: includes/admin/class-settings.php:1103
 msgid "Filter these words"
 msgstr ""
 
-#: includes/admin/class-settings.php:1107
+#: includes/admin/class-settings.php:1110
 msgid "Match whole words only"
 msgstr ""
 
-#: includes/admin/class-settings.php:1114
+#: includes/admin/class-settings.php:1117
 msgid "Block searches containing banned words"
 msgstr ""
 
-#: includes/admin/class-settings.php:1243
+#: includes/admin/class-settings.php:1246
 msgid "Include heatmap on the search results"
 msgstr ""
 
-#: includes/admin/class-settings.php:1244
+#: includes/admin/class-settings.php:1247
 msgid "This option will display the heatmaps at the bottom of the search results page. Display popular searches to your visitors. Does not apply when Seamless mode is enabled."
 msgstr ""
 
-#: includes/admin/class-settings.php:1250
+#: includes/admin/class-settings.php:1253
 msgid "Heading of Overall Popular Searches"
 msgstr ""
 
-#: includes/admin/class-settings.php:1251
-#: includes/admin/class-settings.php:1259
+#: includes/admin/class-settings.php:1254
+#: includes/admin/class-settings.php:1262
 msgid "Displayed before the list of the searches as a the master heading"
 msgstr ""
 
-#: includes/admin/class-settings.php:1253
+#: includes/admin/class-settings.php:1256
 msgid "Popular searches:"
 msgstr ""
 
-#: includes/admin/class-settings.php:1258
+#: includes/admin/class-settings.php:1261
 msgid "Heading of Daily Popular Searches"
 msgstr ""
 
-#: includes/admin/class-settings.php:1261
+#: includes/admin/class-settings.php:1264
 msgid "Currently trending searches:"
 msgstr ""
 
-#: includes/admin/class-settings.php:1266
+#: includes/admin/class-settings.php:1269
 msgid "Currently trending should contain searches of how many days?"
 msgstr ""
 
-#: includes/admin/class-settings.php:1267
+#: includes/admin/class-settings.php:1270
 msgid "This settings allows you to change the number of days for the currently trending heatmap. This used to be called Daily popular in previous versions."
 msgstr ""
 
-#: includes/admin/class-settings.php:1274
+#: includes/admin/class-settings.php:1277
 msgid "Number of search terms to display"
 msgstr ""
 
-#: includes/admin/class-settings.php:1282
+#: includes/admin/class-settings.php:1285
 msgid "Font size of least popular search term"
 msgstr ""
 
-#: includes/admin/class-settings.php:1290
+#: includes/admin/class-settings.php:1293
 msgid "Font size of most popular search term"
 msgstr ""
 
-#: includes/admin/class-settings.php:1298
+#: includes/admin/class-settings.php:1301
 msgid "Color of least popular search term"
 msgstr ""
 
-#: includes/admin/class-settings.php:1309
+#: includes/admin/class-settings.php:1312
 msgid "Color of most popular search term"
 msgstr ""
 
-#: includes/admin/class-settings.php:1320
+#: includes/admin/class-settings.php:1323
 msgid "Text to include before each search term"
 msgstr ""
 
-#: includes/admin/class-settings.php:1327
+#: includes/admin/class-settings.php:1330
 msgid "Text to include after each search term"
 msgstr ""
 
-#: includes/admin/class-settings.php:1334
+#: includes/admin/class-settings.php:1337
 msgid "Open links in new window"
 msgstr ""
 
-#: includes/admin/class-settings.php:1341
+#: includes/admin/class-settings.php:1344
 msgid "Add nofollow to links"
 msgstr ""
 
-#: includes/admin/class-settings.php:1370
+#: includes/admin/class-settings.php:1373
 msgid "Display options"
 msgstr ""
 
-#: includes/admin/class-settings.php:1371
+#: includes/admin/class-settings.php:1374
 msgid "These settings allow you to customize the output of the search results page. Except for the highlight setting, these only apply when Seamless mode is off."
 msgstr ""
 
-#: includes/admin/class-settings.php:1376
+#: includes/admin/class-settings.php:1379
 msgid "Highlight search terms"
 msgstr ""
 
-#: includes/admin/class-settings.php:1377
+#: includes/admin/class-settings.php:1380
 msgid "If enabled, the search terms are wrapped with the class \"bsearch_highlight\" on the search results page. The default stylesheet includes CSS to add some colour."
 msgstr ""
 
-#: includes/admin/class-settings.php:1383
+#: includes/admin/class-settings.php:1386
 msgid "Highlight followed links"
 msgstr ""
 
-#: includes/admin/class-settings.php:1390
+#: includes/admin/class-settings.php:1393
 msgid "Display thumbnail"
 msgstr ""
 
-#: includes/admin/class-settings.php:1397
+#: includes/admin/class-settings.php:1400
 msgid "Display relevance"
 msgstr ""
 
-#: includes/admin/class-settings.php:1404
+#: includes/admin/class-settings.php:1407
 msgid "Display post type"
 msgstr ""
 
-#: includes/admin/class-settings.php:1411
+#: includes/admin/class-settings.php:1414
 msgid "Display author"
 msgstr ""
 
-#: includes/admin/class-settings.php:1418
+#: includes/admin/class-settings.php:1421
 msgid "Display date"
 msgstr ""
 
-#: includes/admin/class-settings.php:1425
+#: includes/admin/class-settings.php:1428
 msgid "Display taxonomies"
 msgstr ""
 
-#: includes/admin/class-settings.php:1432
+#: includes/admin/class-settings.php:1435
 msgid "Styles options"
 msgstr ""
 
-#: includes/admin/class-settings.php:1438
+#: includes/admin/class-settings.php:1441
 msgid "Length of excerpt (in words)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1446
+#: includes/admin/class-settings.php:1449
 msgid "Include inbuilt styles"
 msgstr ""
 
-#: includes/admin/class-settings.php:1447
+#: includes/admin/class-settings.php:1450
 msgid "Uncheck this to disable this plugin from adding the inbuilt styles. You will need to add your own CSS styles if you disable this option"
 msgstr ""
 
-#: includes/admin/class-settings.php:1453
+#: includes/admin/class-settings.php:1456
 msgid "Custom CSS"
 msgstr ""
 
 #. translators: 1: Opening a tag, 2: Closing a tag, 3: Opening code tag, 4: Closing code tag.
-#: includes/admin/class-settings.php:1455
+#: includes/admin/class-settings.php:1458
 #, php-format
 msgid "Do not include %3$sstyle%4$s tags. Check out the %1$sFAQ%2$s for available CSS classes to style."
 msgstr ""
 
-#: includes/admin/class-settings.php:1597
+#: includes/admin/class-settings.php:1600
 #: includes/admin/sidebar.php:30
 msgid "Support"
 msgstr ""
 
-#: includes/admin/class-settings.php:1598
+#: includes/admin/class-settings.php:1601
 msgid "Donate"
 msgstr ""
 
-#: includes/admin/class-settings.php:1599
+#: includes/admin/class-settings.php:1602
 msgid "Contribute"
 msgstr ""
 
 #. translators: 1: Plugin support site link.
-#: includes/admin/class-settings.php:1615
+#: includes/admin/class-settings.php:1618
 #, php-format
 msgid "For more information or how to get support visit the <a href=\"%s\">support site</a>."
 msgstr ""
 
 #. translators: 1: WordPress.org support forums link.
-#: includes/admin/class-settings.php:1617
+#: includes/admin/class-settings.php:1620
 #, php-format
 msgid "Support queries should be posted in the <a href=\"%s\">WordPress.org support forums</a>."
 msgstr ""
 
-#: includes/admin/class-settings.php:1646
+#: includes/admin/class-settings.php:1649
 msgid "This screen provides the basic settings for configuring Better Search."
 msgstr ""
 
-#: includes/admin/class-settings.php:1647
+#: includes/admin/class-settings.php:1650
 msgid "Enable tracking, seamless mode and the cache, configure basic tracker and uninstall settings."
 msgstr ""
 
-#: includes/admin/class-settings.php:1653
+#: includes/admin/class-settings.php:1656
 msgid "This screen provides settings to tweak the search algorithm."
 msgstr ""
 
-#: includes/admin/class-settings.php:1654
+#: includes/admin/class-settings.php:1657
 msgid "Configure number of search results, enable FULLTEXT and BOOLEAN mode, tweak the weight of title and content and block words."
 msgstr ""
 
-#: includes/admin/class-settings.php:1660
+#: includes/admin/class-settings.php:1663
 msgid "This screen provides settings to tweak the output of the search heatmap to display popular searches."
 msgstr ""
 
-#: includes/admin/class-settings.php:1661
+#: includes/admin/class-settings.php:1664
 msgid "Configure title of the searches, period of trending searches, color and font sizes of the heatmap."
 msgstr ""
 
-#: includes/admin/class-settings.php:1665
+#: includes/admin/class-settings.php:1668
 msgid "Styles"
 msgstr ""
 
-#: includes/admin/class-settings.php:1667
+#: includes/admin/class-settings.php:1670
 msgid "This screen provides options to control the look and feel of the search page."
 msgstr ""
 
-#: includes/admin/class-settings.php:1668
+#: includes/admin/class-settings.php:1671
 msgid "Choose for default set of styles or add your own custom CSS to tweak the display of the search results page."
 msgstr ""
 
 #. translators: 1: Opening achor tag with Plugin page link, 2: Closing anchor tag, 3: Opening anchor tag with review link.
-#: includes/admin/class-settings.php:1691
+#: includes/admin/class-settings.php:1694
 #, php-format
 msgid "Thank you for using %1$sWebberZone Better_Search%2$s! Please %3$srate us%2$s on %3$sWordPress.org%2$s"
 msgstr ""
 
-#: includes/admin/class-settings.php:1720
-#: includes/admin/class-tools-page.php:86
+#: includes/admin/class-settings.php:1723
+#: includes/admin/class-tools-page.php:87
 #: includes/admin/network/class-admin.php:80
 msgid "Are you sure you want to clear the cache?"
 msgstr ""
 
-#: includes/admin/class-settings.php:1721
-#: includes/admin/class-tools-page.php:87
+#: includes/admin/class-settings.php:1724
+#: includes/admin/class-tools-page.php:91
 #: includes/admin/network/class-admin.php:81
 msgid "Failed to clear cache. Please try again."
 msgstr ""
 
-#: includes/admin/class-settings.php:1722
-#: includes/admin/class-tools-page.php:88
+#: includes/admin/class-settings.php:1725
+#: includes/admin/class-tools-page.php:92
 #: includes/admin/network/class-admin.php:82
 msgid "Request failed: "
 msgstr ""
 
 #: includes/admin/class-dashboard.php:521
-#: includes/admin/class-settings.php:1840
-#: includes/admin/class-settings.php:1841
+#: includes/admin/class-settings.php:1843
+#: includes/admin/class-settings.php:1844
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: includes/admin/class-settings.php:1856
-#: includes/admin/class-settings.php:1858
 #: includes/admin/class-settings.php:1859
+#: includes/admin/class-settings.php:1861
+#: includes/admin/class-settings.php:1862
 msgid "Start Settings Wizard"
 msgstr ""
 
-#: includes/admin/class-settings.php:1896
+#: includes/admin/class-settings.php:1899
 msgctxt "tag delimiter"
 msgid ","
 msgstr ""
@@ -1124,203 +1121,196 @@ msgid "Popular Searches per page"
 msgstr ""
 
 #: includes/admin/class-tools-page.php:57
-#: includes/admin/class-tools-page.php:178
+#: includes/admin/class-tools-page.php:191
 msgid "Better Search Tools"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:112
+#: includes/admin/class-tools-page.php:125
 msgid "Indices have been recreated"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:118
+#: includes/admin/class-tools-page.php:131
 msgid "Better Search popular searches table reset"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:124
+#: includes/admin/class-tools-page.php:137
 msgid "Better Search daily searches table reset"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:131
+#: includes/admin/class-tools-page.php:144
 msgid "Tables have been created"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:138
+#: includes/admin/class-tools-page.php:151
 msgid "Overall tables have been recreated"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:143
+#: includes/admin/class-tools-page.php:156
 msgid "Daily tables have been recreated"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:150
-#: includes/admin/class-tools-page.php:158
+#: includes/admin/class-tools-page.php:163
+#: includes/admin/class-tools-page.php:171
 msgid "Backup tables do not exist"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:152
-#: includes/admin/class-tools-page.php:160
+#: includes/admin/class-tools-page.php:165
+#: includes/admin/class-tools-page.php:173
 msgid "Backup tables have been restored"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:167
+#: includes/admin/class-tools-page.php:180
 msgid "Backup tables have been deleted"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:172
+#: includes/admin/class-tools-page.php:185
 msgid "Settings have been imported successfully"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:196
-#: includes/admin/class-tools-page.php:202
+#: includes/admin/class-tools-page.php:89
+#: includes/admin/class-tools-page.php:209
+#: includes/admin/class-tools-page.php:215
 msgid "Clear cache"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:207
+#: includes/admin/class-tools-page.php:220
 msgid "Clear the Better Search cache. This will also be cleared automatically when you save the settings page."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:217
+#: includes/admin/class-tools-page.php:230
 msgid "Recreate FULLTEXT index"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:223
+#: includes/admin/class-tools-page.php:236
 msgid "Are you sure you want to recreate the index?"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:224
+#: includes/admin/class-tools-page.php:237
 msgid "Recreate Index"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:229
+#: includes/admin/class-tools-page.php:243
 msgid "Recreate the FULLTEXT index that Better Search uses to get the relevant search results. This might take a lot of time to regenerate if you have a lot of posts."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:231
+#: includes/admin/class-tools-page.php:245
 msgid "If the Recreate Index button fails, please run the following queries in phpMyAdmin or Adminer"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:246
+#: includes/admin/class-tools-page.php:260
 msgid "Create tables"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:249
+#: includes/admin/class-tools-page.php:263
 msgid "These buttons will create the tables in which Better Search stores its data."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:255
+#: includes/admin/class-tools-page.php:269
 msgid "This will create the overall tables. Have you backed up your database?"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:256
+#: includes/admin/class-tools-page.php:270
 msgid "Create overall tables"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:268
+#: includes/admin/class-tools-page.php:283
 msgid "Recreate Tables"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:271
+#: includes/admin/class-tools-page.php:286
 msgid "These buttons will recreate the tables in which Better Search stores its data. This is particularly useful if you are noticing issues with tracking or if there was a problem with the database upgrade"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:277
+#: includes/admin/class-tools-page.php:292
 msgid "This will recreate the overall tables. Have you backed up your database?"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:278
+#: includes/admin/class-tools-page.php:293
 msgid "Recreate overall tables"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:282
+#: includes/admin/class-tools-page.php:298
 msgid "This will recreate the daily tables. Have you backed up your database?"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:283
+#: includes/admin/class-tools-page.php:299
 msgid "Recreate daily tables"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:295
+#: includes/admin/class-tools-page.php:312
 msgid "Reset database"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:301
+#: includes/admin/class-tools-page.php:318
 msgid "Are you sure you want to reset the popular searches?"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:302
+#: includes/admin/class-tools-page.php:319
 msgid "Reset Popular searches table"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:306
+#: includes/admin/class-tools-page.php:324
 msgid "Are you sure you want to reset the daily popular searches?"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:307
+#: includes/admin/class-tools-page.php:325
 msgid "Reset Daily Popular searches table"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:312
+#: includes/admin/class-tools-page.php:331
 msgid "This will reset the Better Search tables. If you are running Better Search on multisite then it will delete the popular posts across the entire network. This cannot be reversed. Make sure that your database has been backed up before proceeding"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:322
+#: includes/admin/class-tools-page.php:341
 msgid "Backup Tables"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:325
+#: includes/admin/class-tools-page.php:344
 msgid "From v3.3, Better Search uses a new database table format."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:328
+#: includes/admin/class-tools-page.php:347
 msgid "As part of the upgrade process, the plugin backed up the older tables. Restoring any of the tables will also reset the database version so you will once again be prompted to upgrade the tables."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:331
+#: includes/admin/class-tools-page.php:350
 msgid "You will need to restore both tables and delete the backup tables before you can begin the upgrade process."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:334
-msgid "Are you sure you want to restore the popular searches table from the backup?"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:334
+#: includes/admin/class-tools-page.php:353
 msgid "Restore Popular searches table"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:335
-msgid "Are you sure you want to restore the daily popular searches table from the backup?"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:335
+#: includes/admin/class-tools-page.php:354
 msgid "Restore Daily Popular searches table"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:339
+#: includes/admin/class-tools-page.php:358
 msgid "If your site has been working fine and populating with new information, then you can delete these backed up tables to save database space."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:345
+#: includes/admin/class-tools-page.php:364
 msgid "This will delete the backup tables of Better Search. Have you backed up your database?"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:346
+#: includes/admin/class-tools-page.php:365
 msgid "Delete backup tables"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:632
-#: includes/admin/class-tools-page.php:644
+#: includes/admin/class-tools-page.php:652
+#: includes/admin/class-tools-page.php:664
 msgid "Please upload a valid .json file"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:638
+#: includes/admin/class-tools-page.php:658
 msgid "Please upload a file to import"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:697
+#: includes/admin/class-tools-page.php:717
 msgid "This screen provides some tools that help maintain certain features of Better Search."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:698
+#: includes/admin/class-tools-page.php:718
 msgid "Clear the cache, reset the popular posts tables plus some miscellaneous fixes for older versions of Better Search."
 msgstr ""
 
@@ -1508,8 +1498,8 @@ msgctxt "Comma-separated list of search stopwords in your language"
 msgid "about,an,are,as,at,be,by,com,for,from,how,in,is,it,of,on,or,that,the,this,to,was,what,when,where,who,will,with,www"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:423
-#: includes/admin/class-tools-page.php:432
+#: includes/admin/class-tools-page.php:443
+#: includes/admin/class-tools-page.php:452
 #: includes/class-db.php:345
 msgid "Installed"
 msgstr ""
@@ -1784,19 +1774,19 @@ msgstr ""
 msgid "No results found."
 msgstr ""
 
-#: includes/admin/class-settings.php:1061
+#: includes/admin/class-settings.php:1064
 msgid "Exclude Front page"
 msgstr ""
 
-#: includes/admin/class-settings.php:1062
+#: includes/admin/class-settings.php:1065
 msgid "If you have designated a specific page for your Front page via Settings > Reading, enable this option to exclude it from appearing in the search results."
 msgstr ""
 
-#: includes/admin/class-settings.php:1069
+#: includes/admin/class-settings.php:1072
 msgid "Exclude Posts page"
 msgstr ""
 
-#: includes/admin/class-settings.php:1070
+#: includes/admin/class-settings.php:1073
 msgid "If you have designated a specific page for your Posts page via Settings > Reading, enable this option to exclude it from appearing in the search results."
 msgstr ""
 
@@ -1804,19 +1794,19 @@ msgstr ""
 msgid "Searches in period"
 msgstr ""
 
-#: includes/admin/class-settings.php:984
+#: includes/admin/class-settings.php:987
 msgid "These options control which parts of posts are searched explicitly irrespective of the weight settings above."
 msgstr ""
 
-#: includes/admin/class-settings.php:1049
+#: includes/admin/class-settings.php:1052
 msgid "These options control which posts are excluded from search results."
 msgstr ""
 
-#: includes/admin/class-settings.php:1095
+#: includes/admin/class-settings.php:1098
 msgid "These options control which words are filtered out of search results."
 msgstr ""
 
-#: includes/admin/class-settings.php:1384
+#: includes/admin/class-settings.php:1387
 msgid "If enabled, search terms are highlighted on posts/pages visited from the search results page. A JavaScript fallback ensures highlighting works even when the page is served from a full-page cache (e.g. LiteSpeed Cache)."
 msgstr ""
 
@@ -1840,288 +1830,288 @@ msgstr ""
 msgid "Custom index tables are not in use. Turn on \"Use Custom Tables\" on the Performance tab of the settings page, then index your content from the Tools page."
 msgstr ""
 
-#: includes/admin/class-settings.php:129
+#: includes/admin/class-settings.php:132
 msgid "Setting modified from its default value"
 msgstr ""
 
-#: includes/admin/class-settings.php:130
+#: includes/admin/class-settings.php:133
 msgid "Default"
 msgstr ""
 
-#: includes/admin/class-settings.php:131
+#: includes/admin/class-settings.php:134
 msgid "None"
 msgstr ""
 
-#: includes/admin/class-settings.php:177
-#: includes/admin/class-settings.php:489
+#: includes/admin/class-settings.php:180
+#: includes/admin/class-settings.php:492
 msgid "Features"
 msgstr ""
 
-#: includes/admin/class-settings.php:181
+#: includes/admin/class-settings.php:184
 msgid "Redirects"
 msgstr ""
 
-#: includes/admin/class-settings.php:366
+#: includes/admin/class-settings.php:369
 msgid "This has no effect while the feature is turned off on the Features tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:399
+#: includes/admin/class-settings.php:402
 msgid "Use your theme's native search template instead of the plugin's own layout, while still sorting results by relevance."
 msgstr ""
 
-#: includes/admin/class-settings.php:459
+#: includes/admin/class-settings.php:462
 msgid "Adds a nofollow link to the Better Search plugin page at the bottom of the popular searches list."
 msgstr ""
 
-#: includes/admin/class-settings.php:490
+#: includes/admin/class-settings.php:493
 msgid "Turn off any features you do not use and the plugin will not load their code."
 msgstr ""
 
-#: includes/admin/class-settings.php:495
+#: includes/admin/class-settings.php:498
 msgid "Classic widgets"
 msgstr ""
 
-#: includes/admin/class-settings.php:496
+#: includes/admin/class-settings.php:499
 msgid "Registers the classic Search Box and Search Heatmap widgets."
 msgstr ""
 
-#: includes/admin/class-settings.php:502
+#: includes/admin/class-settings.php:505
 msgid "Shortcodes"
 msgstr ""
 
-#: includes/admin/class-settings.php:503
+#: includes/admin/class-settings.php:506
 msgid "Registers the [bsearch_form] and [bsearch_heatmap] shortcodes."
 msgstr ""
 
-#: includes/admin/class-settings.php:509
+#: includes/admin/class-settings.php:512
 msgid "Block patterns"
 msgstr ""
 
-#: includes/admin/class-settings.php:510
+#: includes/admin/class-settings.php:513
 msgid "Registers the Better Search block patterns (search form, search results, query loop) for the block editor."
 msgstr ""
 
-#: includes/admin/class-settings.php:516
+#: includes/admin/class-settings.php:519
 msgid "Live search"
 msgstr ""
 
-#: includes/admin/class-settings.php:517
+#: includes/admin/class-settings.php:520
 msgid "Enables the live search feature on the search form, including its AJAX endpoint."
 msgstr ""
 
-#: includes/admin/class-settings.php:544
+#: includes/admin/class-settings.php:547
 msgid "Pro Features"
 msgstr ""
 
-#: includes/admin/class-settings.php:550
-#: includes/admin/class-settings.php:783
+#: includes/admin/class-settings.php:553
+#: includes/admin/class-settings.php:786
 msgid "Fuzzy search"
 msgstr ""
 
-#: includes/admin/class-settings.php:551
+#: includes/admin/class-settings.php:554
 msgid "Loads the fuzzy search subsystem (MySQL functions, index tools and admin notices). Use the Fuzzy search level setting on the Search tab to control how loosely it matches."
 msgstr ""
 
-#: includes/admin/class-settings.php:558
+#: includes/admin/class-settings.php:561
 msgid "\"Did you mean\" suggestions"
 msgstr ""
 
-#: includes/admin/class-settings.php:559
+#: includes/admin/class-settings.php:562
 msgid "Suggest a corrected search term, drawn from your own search log, when a search returns zero results. Configure the mode and thresholds on the Search tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:566
+#: includes/admin/class-settings.php:569
 msgid "Search redirects"
 msgstr ""
 
-#: includes/admin/class-settings.php:567
+#: includes/admin/class-settings.php:570
 msgid "Lets you send searches for chosen keywords straight to a specific post, page or URL. Configure the rules on the Redirects tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:574
+#: includes/admin/class-settings.php:577
 msgid "Custom index tables (ECSI)"
 msgstr ""
 
-#: includes/admin/class-settings.php:575
+#: includes/admin/class-settings.php:578
 msgid "Enables the dedicated search index table subsystem, including the Tools tab reindexing and InnoDB conversion tools."
 msgstr ""
 
-#: includes/admin/class-settings.php:582
+#: includes/admin/class-settings.php:585
 msgid "Multisite search"
 msgstr ""
 
-#: includes/admin/class-settings.php:583
+#: includes/admin/class-settings.php:586
 msgid "Enables cross-site search across multiple blogs in a WordPress Multisite network."
 msgstr ""
 
-#: includes/admin/class-settings.php:590
+#: includes/admin/class-settings.php:593
 msgid "Network admin dashboard & stats"
 msgstr ""
 
-#: includes/admin/class-settings.php:591
+#: includes/admin/class-settings.php:594
 msgid "Adds the network admin dashboard and statistics pages on Multisite installs."
 msgstr ""
 
-#: includes/admin/class-settings.php:598
+#: includes/admin/class-settings.php:601
 msgid "Dashboard chart drill-down"
 msgstr ""
 
-#: includes/admin/class-settings.php:599
+#: includes/admin/class-settings.php:602
 msgid "Lets you click a bar in the daily searches chart to view the top searches for that day."
 msgstr ""
 
-#: includes/admin/class-settings.php:606
+#: includes/admin/class-settings.php:609
 msgid "WP-CLI commands"
 msgstr ""
 
-#: includes/admin/class-settings.php:607
+#: includes/admin/class-settings.php:610
 msgid "Registers the bsearch WP-CLI commands."
 msgstr ""
 
-#: includes/admin/class-settings.php:688
+#: includes/admin/class-settings.php:691
 msgid "Maximum time (in milliseconds) allowed for MySQL queries to execute. Setting to 0 disables this limit. If a query exceeds this time, Better Search will terminate it and display no results. Setting this value too low may prevent legitimate searches from completing."
 msgstr ""
 
-#: includes/admin/class-settings.php:791
+#: includes/admin/class-settings.php:794
 msgid "How loosely to match misspelled search terms; higher levels catch more typos but cost more to compute, so enable caching on high-traffic sites. Automatically disabled for queries using boolean operators (+, -, ~, >, <, *)."
 msgstr ""
 
-#: includes/admin/class-settings.php:807
+#: includes/admin/class-settings.php:810
 msgid "Minimum searches to qualify as a suggestion"
 msgstr ""
 
-#: includes/admin/class-settings.php:808
+#: includes/admin/class-settings.php:811
 msgid "A term must have been searched at least this many times before it can be suggested as a correction."
 msgstr ""
 
-#: includes/admin/class-settings.php:820
+#: includes/admin/class-settings.php:823
 msgid "\"Did you mean\" mode"
 msgstr ""
 
-#: includes/admin/class-settings.php:821
+#: includes/admin/class-settings.php:824
 msgid "Suggest shows a \"Did you mean\" link but still displays the original (empty) results. Auto-correct transparently re-runs the search with the corrected term when it actually returns results, showing a link back to the original query."
 msgstr ""
 
-#: includes/admin/class-settings.php:824
+#: includes/admin/class-settings.php:827
 msgid "Suggest (\"Did you mean\")"
 msgstr ""
 
-#: includes/admin/class-settings.php:825
+#: includes/admin/class-settings.php:828
 msgid "Auto-correct"
 msgstr ""
 
-#: includes/admin/class-settings.php:835
+#: includes/admin/class-settings.php:838
 msgid "Use enchant as a fallback"
 msgstr ""
 
-#: includes/admin/class-settings.php:836
+#: includes/admin/class-settings.php:839
 msgid "Falls back to the server's enchant spellchecker if your search log and site content have no close match."
 msgstr ""
 
-#: includes/admin/class-settings.php:853
+#: includes/admin/class-settings.php:856
 msgid "Weight given to the post title in the relevance calculation. Set higher than Post content to prioritize title matches."
 msgstr ""
 
-#: includes/admin/class-settings.php:1108
+#: includes/admin/class-settings.php:1111
 msgid "When enabled, banned words must match as complete words (e.g. blocks \"grow\" but not \"grown\"). When disabled, they can also match inside longer words."
 msgstr ""
 
-#: includes/admin/class-settings.php:1115
+#: includes/admin/class-settings.php:1118
 msgid "When enabled, if the search query contains any banned words, Better Search will stop and return no results."
 msgstr ""
 
-#: includes/admin/class-settings.php:1143
+#: includes/admin/class-settings.php:1146
 msgid "Search Redirects"
 msgstr ""
 
-#: includes/admin/class-settings.php:1144
+#: includes/admin/class-settings.php:1147
 msgid "Send searches for specific keywords straight to a post, page or URL instead of showing the results page. Redirected searches are still recorded in your search statistics."
 msgstr ""
 
-#: includes/admin/class-settings.php:1150
+#: includes/admin/class-settings.php:1153
 msgid "Redirect rules"
 msgstr ""
 
-#: includes/admin/class-settings.php:1156
+#: includes/admin/class-settings.php:1159
 msgid "New redirect"
 msgstr ""
 
-#: includes/admin/class-settings.php:1157
+#: includes/admin/class-settings.php:1160
 msgid "Add redirect"
 msgstr ""
 
-#: includes/admin/class-settings.php:1162
+#: includes/admin/class-settings.php:1165
 msgid "Keywords"
 msgstr ""
 
-#: includes/admin/class-settings.php:1163
+#: includes/admin/class-settings.php:1166
 msgid "Comma-separated list of search terms that trigger this redirect. e.g. support, help, contact us"
 msgstr ""
 
-#: includes/admin/class-settings.php:1171
+#: includes/admin/class-settings.php:1174
 msgid "Send visitors to this post or page"
 msgstr ""
 
-#: includes/admin/class-settings.php:1172
+#: includes/admin/class-settings.php:1175
 msgid "Enter the ID of the post or page. You can see it in the address bar while editing it, as post=123. The post must be published and not password protected. Leave this blank to use the URL below instead."
 msgstr ""
 
-#: includes/admin/class-settings.php:1179
+#: includes/admin/class-settings.php:1182
 msgid "Or send them to this URL"
 msgstr ""
 
-#: includes/admin/class-settings.php:1180
+#: includes/admin/class-settings.php:1183
 msgid "Only used when the post or page above is blank. Enter a full address such as https://example.com/help/, or a path on this site such as /contact/."
 msgstr ""
 
-#: includes/admin/class-settings.php:1187
+#: includes/admin/class-settings.php:1190
 msgid "Match type"
 msgstr ""
 
-#: includes/admin/class-settings.php:1192
+#: includes/admin/class-settings.php:1195
 msgid "Exact match"
 msgstr ""
 
-#: includes/admin/class-settings.php:1194
+#: includes/admin/class-settings.php:1197
 msgid "Contains"
 msgstr ""
 
-#: includes/admin/class-settings.php:1199
+#: includes/admin/class-settings.php:1202
 msgid "Redirect type"
 msgstr ""
 
-#: includes/admin/class-settings.php:1200
+#: includes/admin/class-settings.php:1203
 msgid "Use a temporary redirect unless you are certain the rule is permanent, because browsers cache permanent redirects aggressively."
 msgstr ""
 
-#: includes/admin/class-settings.php:1204
+#: includes/admin/class-settings.php:1207
 msgid "302 - Temporary"
 msgstr ""
 
-#: includes/admin/class-settings.php:1205
+#: includes/admin/class-settings.php:1208
 msgid "301 - Permanent"
 msgstr ""
 
-#: includes/admin/class-settings.php:1210
+#: includes/admin/class-settings.php:1213
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/class-settings.php:1211
+#: includes/admin/class-settings.php:1214
 msgid "Uncheck to switch this rule off without deleting it."
 msgstr ""
 
-#: includes/admin/class-settings.php:1433
+#: includes/admin/class-settings.php:1436
 msgid "These settings only apply when Seamless mode is off."
 msgstr ""
 
 #. translators: 1: repeater field name, 2: row position, 3: comma-separated list of missing subfield names.
-#: includes/admin/class-settings.php:1812
+#: includes/admin/class-settings.php:1815
 #, php-format
 msgid "%1$s row %2$d is missing %3$s, so it will be ignored."
 msgstr ""
 
 #. translators: 1: repeater field name, 2: row position, 3: comma/or-separated list of alternative subfield names.
-#: includes/admin/class-settings.php:1821
+#: includes/admin/class-settings.php:1824
 #, php-format
 msgid "%1$s row %2$d needs at least one of %3$s, so it will be ignored."
 msgstr ""
@@ -2138,156 +2128,156 @@ msgstr ""
 msgid "Showing results for %1$s — search instead for %2$s"
 msgstr ""
 
-#: includes/admin/class-settings.php:132
+#: includes/admin/class-settings.php:135
 msgid "Move item up"
 msgstr ""
 
-#: includes/admin/class-settings.php:133
+#: includes/admin/class-settings.php:136
 msgid "Move item down"
 msgstr ""
 
-#: includes/admin/class-settings.php:134
+#: includes/admin/class-settings.php:137
 msgid "Remove item"
 msgstr ""
 
-#: includes/admin/class-settings.php:384
+#: includes/admin/class-settings.php:387
 msgid "Unavailable on SQLite: the date calculation this uses is not supported, so the setting is ignored."
 msgstr ""
 
-#: includes/admin/class-settings.php:523
+#: includes/admin/class-settings.php:526
 msgid "API integrations"
 msgstr ""
 
-#: includes/admin/class-settings.php:524
+#: includes/admin/class-settings.php:527
 msgid "Control Better Search integrations exposed through WordPress APIs."
 msgstr ""
 
-#: includes/admin/class-settings.php:529
+#: includes/admin/class-settings.php:532
 msgid "REST API search integration"
 msgstr ""
 
-#: includes/admin/class-settings.php:530
+#: includes/admin/class-settings.php:533
 msgid "Uses Better Search relevance for WordPress REST API search requests."
 msgstr ""
 
-#: includes/admin/class-settings.php:537
+#: includes/admin/class-settings.php:540
 msgid "WordPress Abilities API"
 msgstr ""
 
-#: includes/admin/class-settings.php:538
+#: includes/admin/class-settings.php:541
 msgid "Registers Better Search abilities with WordPress when the Abilities API is available."
 msgstr ""
 
-#: includes/admin/class-settings.php:908
+#: includes/admin/class-settings.php:911
 msgid "Post slug"
 msgstr ""
 
-#: includes/admin/class-settings.php:909
+#: includes/admin/class-settings.php:912
 msgid "Score added when the post slug matches. Requires Search Post slug below. Unlike the title and content weights, this adds a flat score to any post whose slug matches."
 msgstr ""
 
-#: includes/admin/class-settings.php:918
+#: includes/admin/class-settings.php:921
 msgid "Meta fields"
 msgstr ""
 
-#: includes/admin/class-settings.php:919
+#: includes/admin/class-settings.php:922
 msgid "Score added when a meta value matches. Requires Search Meta below. Scoring meta matches adds a subquery for every candidate post, so leave this at 0 on sites with a large postmeta table."
 msgstr ""
 
-#: includes/admin/class-settings.php:928
+#: includes/admin/class-settings.php:931
 msgid "Authors"
 msgstr ""
 
-#: includes/admin/class-settings.php:929
+#: includes/admin/class-settings.php:932
 msgid "Score added when the author name matches. Requires Search Authors below."
 msgstr ""
 
-#: includes/admin/class-settings.php:938
+#: includes/admin/class-settings.php:941
 msgid "Comments"
 msgstr ""
 
-#: includes/admin/class-settings.php:939
+#: includes/admin/class-settings.php:942
 msgid "Score added when a comment matches. Requires Search Comments below. Scoring comment matches adds a subquery for every candidate post, so leave this at 0 on sites with a large comments table."
 msgstr ""
 
-#: includes/admin/class-settings.php:948
+#: includes/admin/class-settings.php:951
 msgid "Recency boost (%)"
 msgstr ""
 
-#: includes/admin/class-settings.php:949
+#: includes/admin/class-settings.php:952
 msgid "Blend post age into the ranking. 0 ranks purely by relevance. Raise it to favor fresher content: at a high enough boost a newer result with lower relevance will outrank an older, more relevant one. A strongly relevant old result can still outrank a weakly relevant new one, so raise the boost to favor freshness and raise the half-life below to keep older content competitive for longer. Relevance percentages and the minimum relevance filter keep using the unboosted score."
 msgstr ""
 
-#: includes/admin/class-settings.php:960
+#: includes/admin/class-settings.php:963
 msgid "Recency half-life (days)"
 msgstr ""
 
-#: includes/admin/class-settings.php:961
+#: includes/admin/class-settings.php:964
 msgid "Post age at which half of the recency boost has decayed. Larger values keep older content competitive for longer. Minimum 1 day. Values below 7 days recalculate hourly instead of daily."
 msgstr ""
 
-#: includes/admin/class-settings.php:1033
+#: includes/admin/class-settings.php:1036
 msgid "These options restrict search results to the selected terms. Leave blank to search everything."
 msgstr ""
 
-#: includes/admin/class-settings.php:1038
+#: includes/admin/class-settings.php:1041
 msgid "Only include Categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:1101
+#: includes/admin/class-settings.php:1104
 msgid "Words in this list will be stripped out of the search results. Enter these as a comma-separated list. Use * as a wildcard for any run of letters or digits, e.g. spam* also matches spammer."
 msgstr ""
 
-#: includes/admin/class-settings.php:1151
+#: includes/admin/class-settings.php:1154
 msgid "Rules are checked in order, with exact matches taking priority over wildcard matches, and wildcard matches over \"contains\" matches. Matching ignores case, leading and trailing spaces, and repeated spaces. The same keyword may appear in more than one rule; the first rule that matches wins, so put the rule you want to take precedence higher up the list. Add bsearch_no_redirect=1 to a search URL to see the results page instead; this works for administrators only."
 msgstr ""
 
-#: includes/admin/class-settings.php:1163
+#: includes/admin/class-settings.php:1166
 msgid "With the wildcard match type, * stands for any characters, so help* matches \"help me\" and *help* matches \"please help me\"."
 msgstr ""
 
-#: includes/admin/class-settings.php:1188
+#: includes/admin/class-settings.php:1191
 msgid "Exact matches the whole search phrase. Wildcard matches the whole search phrase with * standing for any characters. Contains matches when the keyword appears anywhere in the search phrase."
 msgstr ""
 
-#: includes/admin/class-settings.php:1193
+#: includes/admin/class-settings.php:1196
 msgid "Wildcard (*)"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:187
+#: includes/admin/class-tools-page.php:200
 msgid "Status"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:397
+#: includes/admin/class-tools-page.php:417
 msgid "Popular searches"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:398
+#: includes/admin/class-tools-page.php:418
 msgid "Daily searches"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:408
+#: includes/admin/class-tools-page.php:428
 msgid "Database version"
 msgstr ""
 
 #. translators: 1: installed database version, 2: current database version.
-#: includes/admin/class-tools-page.php:409
+#: includes/admin/class-tools-page.php:429
 #, php-format
 msgid "Installed version: %1$s / Current version: %2$s"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:423
-#: includes/admin/class-tools-page.php:432
+#: includes/admin/class-tools-page.php:443
+#: includes/admin/class-tools-page.php:452
 msgid "Not installed"
 msgstr ""
 
 #. translators: 1: estimated number of rows, 2: estimated table size.
-#: includes/admin/class-tools-page.php:425
+#: includes/admin/class-tools-page.php:445
 #, php-format
 msgid "Estimated entries: %1$s | Estimated size: %2$s"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:431
+#: includes/admin/class-tools-page.php:451
 msgid "FULLTEXT indexes"
 msgstr ""
 
@@ -2387,86 +2377,167 @@ msgstr ""
 msgid "Searches with no results"
 msgstr ""
 
-#: includes/admin/class-settings.php:412
+#: includes/admin/class-settings.php:415
 msgid "Search tracking limit per minute"
 msgstr ""
 
-#: includes/admin/class-settings.php:413
+#: includes/admin/class-settings.php:416
 msgid "Maximum search terms added to the popular-search log per minute across this site. Searches still work after the limit is reached, but are not logged until the next minute. Increase this value on high-traffic sites."
 msgstr ""
 
-#: includes/admin/class-settings.php:423
+#: includes/admin/class-settings.php:426
 msgid "Exclude bots from search tracking"
 msgstr ""
 
-#: includes/admin/class-settings.php:424
+#: includes/admin/class-settings.php:427
 msgid "Do not add searches from known crawler and script user agents to popular searches."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:399
+#: includes/admin/class-tools-page.php:419
 msgid "Daily count of searches with no results"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:649
+#: includes/admin/class-tools-page.php:669
 msgid "Settings can only be imported from the Tools page."
 msgstr ""
 
-#: includes/frontend/class-live-search.php:57
+#: includes/frontend/class-live-search.php:59
 msgid "No results found"
 msgstr ""
 
-#: includes/frontend/class-live-search.php:58
+#: includes/frontend/class-live-search.php:60
 msgid "Searching..."
 msgstr ""
 
-#: includes/frontend/class-live-search.php:59
-msgid "Please enter at least 3 characters to search"
-msgstr ""
-
-#: includes/frontend/class-live-search.php:60
+#: includes/frontend/class-live-search.php:66
 msgid "Search suggestions closed"
 msgstr ""
 
-#: includes/frontend/class-live-search.php:61
+#: includes/frontend/class-live-search.php:67
 msgid "Back to search"
 msgstr ""
 
-#: includes/frontend/class-live-search.php:62
+#: includes/frontend/class-live-search.php:68
 msgid "Back to search input"
 msgstr ""
 
-#: includes/frontend/class-live-search.php:63
+#: includes/frontend/class-live-search.php:69
 msgid "Error loading search results"
 msgstr ""
 
-#: includes/frontend/class-live-search.php:64
+#: includes/frontend/class-live-search.php:70
 msgid "No search suggestions found"
 msgstr ""
 
 #. translators: %d is the number of suggestions found
-#: includes/frontend/class-live-search.php:66
+#: includes/frontend/class-live-search.php:72
 #, php-format
 msgid "%d search suggestions found. Use up and down arrow keys to navigate."
 msgstr ""
 
 #. translators: %s is the destination being navigated to
-#: includes/frontend/class-live-search.php:68
+#: includes/frontend/class-live-search.php:74
 #, php-format
 msgid "Navigating to %s"
 msgstr ""
 
-#: includes/frontend/class-live-search.php:69
+#: includes/frontend/class-live-search.php:75
 msgid "Submitting search"
 msgstr ""
 
 #. translators: %1$d is the current result number, %2$d is the total number of results
-#: includes/frontend/class-live-search.php:71
+#: includes/frontend/class-live-search.php:77
 #, php-format
 msgid "Result %1$d of %2$d"
 msgstr ""
 
 #. translators: %s is the post title
-#: includes/frontend/class-live-search.php:73
+#: includes/frontend/class-live-search.php:79
 #, php-format
 msgid "View post: %s"
 msgstr ""
+
+#: includes/admin/class-settings.php:128
+msgid "Reset settings?"
+msgstr ""
+
+#: includes/admin/class-settings.php:750
+msgid "Minimum characters required for a fulltext search. If the search term has fewer characters, a LIKE search will be performed instead. Live search also waits for this many characters before it sends a request."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:88
+msgid "Clear the cache?"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:90
+#: includes/admin/class-tools-page.php:238
+#: includes/admin/class-tools-page.php:271
+#: includes/admin/class-tools-page.php:294
+#: includes/admin/class-tools-page.php:300
+#: includes/admin/class-tools-page.php:320
+#: includes/admin/class-tools-page.php:326
+#: includes/admin/class-tools-page.php:353
+#: includes/admin/class-tools-page.php:354
+#: includes/admin/class-tools-page.php:366
+msgid "Cancel"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:93
+msgid "Cache clear complete"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:94
+msgid "The action could not be completed"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:95
+msgid "Repair the database collation?"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:96
+msgid "This operation may take time. Back up your database before proceeding."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:97
+msgid "Repair collation"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:98
+msgid "Collation updated successfully."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:99
+msgid "Failed to update collation."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:100
+msgid "Running…"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:101
+msgid "Fixed"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:353
+msgid "Restore the popular searches table from the backup?"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:353
+msgid "Restore the popular searches table?"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:354
+msgid "Restore the daily popular searches table from the backup?"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:354
+msgid "Restore the daily popular searches table?"
+msgstr ""
+
+#. translators: %d is the minimum number of characters required to search
+#: includes/frontend/class-live-search.php:63
+#, php-format
+msgid "Please enter at least %d character to search"
+msgid_plural "Please enter at least %d characters to search"
+msgstr[0] ""
+msgstr[1] ""
