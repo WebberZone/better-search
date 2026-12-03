@@ -134,6 +134,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 4.6.3 =
 
+**Added**
+
+* Expiration dates and dismissal scopes for admin notices.
+
 **Fixed**
 
 * Deleting individual popular searches containing plus signs or special characters.
