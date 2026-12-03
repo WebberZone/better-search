@@ -43,6 +43,7 @@ class Admin_Notices_API {
 
 		Hook_Registry::add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 		Hook_Registry::add_action( 'admin_notices', array( $this, 'display_notices' ) );
+		Hook_Registry::add_action( 'network_admin_notices', array( $this, 'display_notices' ) );
 		Hook_Registry::add_action( "wp_ajax_{$this->prefix}_dismiss_notice", array( $this, 'handle_notice_dismissal' ) );
 	}
 
@@ -95,6 +96,7 @@ class Admin_Notices_API {
 	 *     @type array   $screens      Array of screens to show notice on. Empty means all screens.
 	 *     @type string  $capability   Capability required to see the notice.
 	 *     @type array   $conditions   Array of callbacks to determine if notice should show.
+	 *     @type bool    $network      Whether to also show the notice on network admin screens. Default false.
 	 * }
 	 */
 	public function register_notice( array $notice ) {
@@ -109,6 +111,7 @@ class Admin_Notices_API {
 			'screens'       => array(),
 			'capability'    => 'manage_options',
 			'conditions'    => array(),
+			'network'       => false,
 		);
 
 		$notice = wp_parse_args( $notice, $default_notice );
@@ -142,6 +145,10 @@ class Admin_Notices_API {
 
 			// Skip if user doesn't have capability.
 			if ( ! current_user_can( $notice['capability'] ) ) {
+				continue;
+			}
+
+			if ( is_network_admin() && ! $notice['network'] ) {
 				continue;
 			}
 

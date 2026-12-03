@@ -115,24 +115,16 @@ class Admin_Notices {
 		);
 
 		if ( is_multisite() ) {
-			Hook_Registry::add_action(
-				'network_admin_notices',
-				function () use ( $message ) {
-					// Check if admin_notices_api is available.
-					if ( ! $this->admin_notices_api ) {
-						return;
-					}
-
-					$this->admin_notices_api->register_notice(
-						array(
-							'id'          => 'bsearch_update_db_network',
-							'message'     => $message,
-							'type'        => 'warning',
-							'dismissible' => false,
-							'capability'  => 'manage_network_options',
-						)
-					);
-				}
+			$this->admin_notices_api->register_notice(
+				array(
+					'id'          => 'bsearch_update_db_network',
+					'message'     => $message,
+					'type'        => 'warning',
+					'dismissible' => false,
+					'capability'  => 'manage_network_options',
+					'network'     => true,
+					'conditions'  => array( 'is_network_admin' ),
+				)
 			);
 		}
 	}
