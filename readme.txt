@@ -143,7 +143,8 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 * Admin notices can now appear on network admin screens.
 * [Pro] Site targeting in WP-CLI commands uses `--site-url` to avoid WP-CLI's global `--url` option.
-* [Pro] Fuzzy search no longer runs per-row similarity matching when every search word is already a whole word in a post title, which makes those searches several times faster. Loosely similar posts are no longer blended into the results of correctly spelled searches; add `add_filter( 'bsearch_fuzzy_skip_known_words', '__return_false' );` to restore the previous behaviour.
+* [Pro] Fuzzy search is several times faster for correctly spelled words, which no longer blend in loosely similar posts. Return `false` from `bsearch_fuzzy_skip_known_words` to restore the previous behavior.
+* [Pro] Fuzzy search matches both a misspelled word and its closest spelling-dictionary word, ranking the typed word first, which makes typo searches several times faster. Enable Did you mean to build the dictionary. Return `false` from `bsearch_fuzzy_expand_typos` to restore the previous behavior.
 
 **Fixed**
 
