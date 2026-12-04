@@ -142,7 +142,7 @@ class Display {
 		$search_query = get_bsearch_query();
 
 		if ( ! empty( $search_query ) ) {
-			$keys = self::extract_highlight_terms( $search_query );
+			$keys = self::extract_highlight_terms( $search_query, true );
 			if ( ! empty( $keys ) ) {
 				$content = Helpers::highlight( $content, $keys );
 			}
@@ -161,9 +161,10 @@ class Display {
 	 * @since 4.3.2
 	 *
 	 * @param string $search_query Search query.
+	 * @param bool   $preserve_quotes Whether to preserve phrase quotes.
 	 * @return string[] Terms and phrases to highlight.
 	 */
-	public static function extract_highlight_terms( $search_query ) {
+	public static function extract_highlight_terms( $search_query, $preserve_quotes = false ) {
 		$search_query = wp_specialchars_decode( stripslashes( $search_query ), ENT_QUOTES );
 
 		$keys = array();
@@ -183,7 +184,7 @@ class Display {
 			if ( '"' === $token[0] ) {
 				$phrase = trim( $token, '" ' );
 				if ( '' !== $phrase ) {
-					$keys[] = $phrase;
+					$keys[] = $preserve_quotes ? '"' . $phrase . '"' : $phrase;
 				}
 				continue;
 			}

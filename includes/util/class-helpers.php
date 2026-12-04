@@ -554,6 +554,14 @@ class Helpers {
 			$terms = array( $terms );
 		}
 
+		$quoted_terms = array();
+		foreach ( $terms as $term ) {
+			$trimmed = trim( $term, " \t\n\r\0\x0B" );
+			if ( strlen( $trimmed ) > 1 && '"' === $trimmed[0] && '"' === substr( $trimmed, -1 ) ) {
+				$quoted_terms[] = trim( $trimmed, " \t\n\r\0\x0B\"'" );
+			}
+		}
+
 		// Clean quotes from terms and trim whitespace.
 		$terms = array_map(
 			function ( $term ) {
@@ -601,6 +609,16 @@ class Helpers {
 		} else {
 			// No boundaries for CJK and emoji support.
 			$pattern = '/(' . implode( '|', $escaped_terms ) . ')/iu';
+		}
+
+		$phrases = array_filter(
+			$terms,
+			static function ( $term ) use ( $quoted_terms ) {
+				return in_array( $term, $quoted_terms, true ) || (bool) preg_match( '/\s/u', $term );
+			}
+		);
+		if ( $phrases && false !== strpos( $content, '<' ) ) {
+			$content = self::highlight_inline_phrases( $content, $phrases, $use_boundaries );
 		}
 
 		// Early exit if no terms match in content (performance optimization).
@@ -674,6 +692,150 @@ class Helpers {
 		}
 
 		return implode( '', $parts );
+	}
+
+
+	/**
+	 * Highlight phrases spanning inline markup.
+	 *
+	 * @since 4.6.3
+	 * @param string   $content HTML content.
+	 * @param string[] $phrases Search phrases.
+	 * @param bool     $use_boundaries Whether to require word boundaries.
+	 * @return string Content with highlighted phrases.
+	 */
+	private static function highlight_inline_phrases( $content, $phrases, $use_boundaries ) {
+		$inline   = array_flip( array( 'a', 'abbr', 'b', 'bdi', 'bdo', 'cite', 'code', 'del', 'dfn', 'em', 'i', 'ins', 'kbd', 'mark', 'q', 's', 'samp', 'small', 'span', 'strong', 'sub', 'sup', 'time', 'u', 'var' ) );
+		$excluded = array_flip( array( 'script', 'style', 'noscript', 'textarea', 'select', 'option', 'svg', 'math' ) );
+		$tag      = apply_filters( 'bsearch_highlight_tag', 'mark' );
+		$tag      = in_array( $tag, array( 'mark', 'span', 'strong', 'em' ), true ) ? $tag : 'mark';
+		$class    = sanitize_html_class( apply_filters( 'bsearch_highlight_class', 'bsearch_highlight' ) );
+		$tokens   = wp_html_split( $content );
+		$groups   = array();
+		$group    = array();
+		$skip     = array();
+		foreach ( $tokens as $index => $token ) {
+			if ( '' === $token ) {
+				continue;
+			}
+			if ( '<' !== $token[0] ) {
+				if ( ! $skip ) {
+					$group[] = $index;
+				}
+				continue;
+			}
+			if ( ! preg_match( '/^<\s*(\/?)\s*([a-z][a-z0-9:-]*)\b/is', $token, $match ) ) {
+				if ( $group ) {
+					$groups[] = $group;
+					$group    = array();
+				}
+				continue;
+			}
+			$name       = strtolower( $match[2] );
+			$closing    = '/' === $match[1];
+			$is_wrapper = false;
+			if ( ! $closing && $name === $tag ) {
+				$processor  = new \WP_HTML_Tag_Processor( $token );
+				$is_wrapper = $processor->next_tag() && $processor->has_class( $class );
+			}
+			if ( $skip ) {
+				if ( $closing && end( $skip ) === $name ) {
+					array_pop( $skip );
+				} elseif ( ! $closing && isset( $excluded[ $name ] ) ) {
+					$skip[] = $name;
+				}
+					continue;
+			}
+			if ( isset( $excluded[ $name ] ) || $is_wrapper || ! isset( $inline[ $name ] ) ) {
+				if ( $group ) {
+					$groups[] = $group;
+					$group    = array();
+				}
+			}
+			if ( ! $closing && ( isset( $excluded[ $name ] ) || $is_wrapper ) && ! preg_match( '/\/\s*>$/', $token ) ) {
+				$skip[] = $name;
+			}
+		}
+		if ( $group ) {
+			$groups[] = $group;
+		}
+		$escaped = array_map(
+			static function ( $phrase ) {
+				return preg_replace( '/\s+/', '(?:\s|\x{00a0})+', preg_quote( $phrase, '/' ) );
+			},
+			$phrases
+		);
+		usort(
+			$escaped,
+			static function ( $a, $b ) {
+				return strlen( $b ) - strlen( $a );
+			}
+		);
+		$pattern = $use_boundaries ? '/(^|[\s\p{P}\p{Z}])(' . implode( '|', $escaped ) . ')(?=[\s\p{P}\p{Z}]|$)/iu' : '/(' . implode( '|', $escaped ) . ')/iu';
+		$ranges  = array();
+		foreach ( $groups as $indices ) {
+			if ( count( $indices ) < 2 ) {
+				continue;
+			}
+			$text  = '';
+			$atoms = array();
+			foreach ( $indices as $index ) {
+				preg_match_all( '/&(?:#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]+);|[^&]+|&/u', $tokens[ $index ], $pieces, PREG_OFFSET_CAPTURE );
+				foreach ( $pieces[0] as $piece ) {
+					$raw     = $piece[0];
+					$decoded = '&' === $raw[0] ? html_entity_decode( $raw, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : $raw;
+					$atoms[] = array( $index, $piece[1], strlen( $raw ), strlen( $text ), strlen( $decoded ), $raw !== $decoded );
+					$text   .= $decoded;
+				}
+			}
+			if ( ! preg_match_all( $pattern, $text, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
+				continue;
+			}
+			$cursor = 0;
+			$count  = count( $atoms );
+			foreach ( $matches as $match ) {
+				$hit    = $match[ $use_boundaries ? 2 : 1 ];
+				$start  = $hit[1];
+				$end    = $start + strlen( $hit[0] );
+				$mapped = array();
+				$valid  = true;
+				while ( $cursor < $count && $atoms[ $cursor ][3] + $atoms[ $cursor ][4] <= $start ) {
+					++$cursor;
+				}
+				for ( $i = $cursor; $i < $count && $atoms[ $i ][3] < $end; ++$i ) {
+					$atom = $atoms[ $i ];
+					$from = max( $start, $atom[3] );
+					$to   = min( $end, $atom[3] + $atom[4] );
+					if ( $from >= $to ) {
+						continue;
+					}
+					if ( $atom[5] && ( $from !== $atom[3] || $to !== $atom[3] + $atom[4] ) ) {
+						$valid = false;
+						break;
+					}
+					$raw_start = $atom[1] + ( $atom[5] ? 0 : $from - $atom[3] );
+					$raw_end   = $atom[1] + ( $atom[5] ? $atom[2] : $to - $atom[3] );
+					if ( ! isset( $mapped[ $atom[0] ] ) ) {
+						$mapped[ $atom[0] ] = array( $raw_start, $raw_end );
+					} else {
+						$mapped[ $atom[0] ][1] = $raw_end;
+					}
+				}
+				if ( ! $valid || count( $mapped ) < 2 ) {
+					continue;
+				}
+				foreach ( $mapped as $index => $range ) {
+					$ranges[ $index ][] = $range;
+				}
+			}
+		}
+		foreach ( $ranges as $index => $token_ranges ) {
+			foreach ( array_reverse( $token_ranges ) as $range ) {
+				$tokens[ $index ] = substr_replace( $tokens[ $index ], '</' . $tag . '>', $range[1], 0 );
+				$tokens[ $index ] = substr_replace( $tokens[ $index ], '<' . $tag . ' class="' . $class . '">', $range[0], 0 );
+			}
+		}
+		return implode( '', $tokens );
 	}
 
 	/**

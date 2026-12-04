@@ -16,7 +16,7 @@
 	 * @param {string} searchQuery Raw search query.
 	 * @return {string[]} Unique, non-empty terms/phrases.
 	 */
-	function extractHighlightTerms(searchQuery) {
+	function extractHighlightTerms(searchQuery, quotedTerms) {
 		if (!searchQuery) {
 			return [];
 		}
@@ -60,6 +60,9 @@
 			// Quoted phrase — keep as a single term.
 			if (token.charAt(0) === '"') {
 				var phrase = token.replace(/^"+|"+$/g, '').replace(/^\s+|\s+$/g, '');
+				if (phrase !== '') {
+					quotedTerms.push(phrase);
+				}
 				if (phrase !== '' && !seen[phrase]) {
 					seen[phrase] = true;
 					keys.push(phrase);
@@ -231,6 +234,76 @@
 		}
 	}
 
+	function highlightInlinePhrases(root, pattern, tag, cls, useBoundaries) {
+		var inline = { A: 1, ABBR: 1, B: 1, BDI: 1, BDO: 1, CITE: 1, CODE: 1, DEL: 1, DFN: 1, EM: 1, I: 1, INS: 1, KBD: 1, MARK: 1, Q: 1, S: 1, SAMP: 1, SMALL: 1, SPAN: 1, STRONG: 1, SUB: 1, SUP: 1, TIME: 1, U: 1, VAR: 1 };
+		var excluded = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, SELECT: 1, OPTION: 1, SVG: 1, MATH: 1 };
+		var groups = [];
+		var current = [];
+		function flush() {
+			if (current.length) {
+				groups.push(current);
+				current = [];
+			}
+		}
+		function visit(node) {
+			if (node.nodeType === 3) {
+				current.push(node);
+				return;
+			}
+			if (node.nodeType !== 1) {
+				return;
+			}
+			if (excluded[node.nodeName] || (node.nodeName === tag.toUpperCase() && node.classList.contains(cls))) {
+				flush();
+				return;
+			}
+			var boundary = node !== root && !inline[node.nodeName];
+			if (boundary) { flush(); }
+			Array.prototype.forEach.call(node.childNodes, visit);
+			if (boundary) { flush(); }
+		}
+		visit(root);
+		flush();
+		groups.forEach(function (nodes) {
+			if (nodes.length < 2) { return; }
+			var text = '';
+			var offsets = nodes.map(function (node) {
+				var start = text.length;
+				text += node.nodeValue;
+				return start;
+			});
+			var ranges = nodes.map(function () { return []; });
+			pattern.lastIndex = 0;
+			var match;
+			var cursor = 0;
+			while ((match = pattern.exec(text)) !== null) {
+				var start = useBoundaries ? match.index + match[1].length : match.index;
+				var end = start + (useBoundaries ? match[2].length : match[0].length);
+				var touched = [];
+				while (cursor < nodes.length && offsets[cursor] + nodes[cursor].nodeValue.length <= start) { cursor++; }
+				for (var i = cursor; i < nodes.length && offsets[i] < end; i++) {
+					var from = Math.max(start, offsets[i]);
+					var to = Math.min(end, offsets[i] + nodes[i].nodeValue.length);
+					if (from < to) { touched.push([i, from - offsets[i], to - offsets[i]]); }
+				}
+				if (touched.length > 1) {
+					touched.forEach(function (part) { ranges[part[0]].push([part[1], part[2]]); });
+				}
+				if (!match[0].length) { pattern.lastIndex++; }
+			}
+			nodes.forEach(function (node, i) {
+				ranges[i].reverse().forEach(function (range) {
+					var matched = node.splitText(range[0]);
+					matched.splitText(range[1] - range[0]);
+					var wrapper = document.createElement(tag);
+					wrapper.className = cls;
+					matched.parentNode.replaceChild(wrapper, matched);
+					wrapper.appendChild(matched);
+				});
+			});
+		});
+	}
+
 	/**
 	 * Main entry point.
 	 *
@@ -266,7 +339,8 @@
 		}
 
 		// 3. Extract individual terms.
-		var terms = extractHighlightTerms(rawQuery);
+		var quotedTerms = [];
+		var terms = extractHighlightTerms(rawQuery, quotedTerms);
 		if (terms.length === 0) {
 			return;
 		}
@@ -328,7 +402,16 @@
 				return other !== el && other.contains(el);
 			});
 		});
+		var phraseTerms = terms.filter(function (term) { return /\s/.test(term) || quotedTerms.indexOf(term) !== -1; });
+		var phrasePattern = null;
+		if (phraseTerms.length) {
+			var phrases = phraseTerms.map(function (term) { return escapeRegExp(term).replace(/\s+/g, '\\s+'); });
+			phrasePattern = useBoundaries
+				? new RegExp('(^|[\\s\\p{P}\\p{Z}])(' + phrases.join('|') + ')(?=[\\s\\p{P}\\p{Z}]|$)', 'giu')
+				: new RegExp(phrases.join('|'), 'gi');
+		}
 		for (var i = 0; i < roots.length; i++) {
+			if (phrasePattern) { highlightInlinePhrases(roots[i], phrasePattern, tag, cls, useBoundaries); }
 			highlightInElement(roots[i], pattern, tag, cls, useBoundaries);
 		}
 	}

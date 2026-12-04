@@ -33,6 +33,13 @@ class Statistics_Table extends \WP_List_Table {
 	public $network_wide;
 
 	/**
+	 * Deletion outcomes for the current request.
+	 *
+	 * @var array
+	 */
+	private $delete_results = array();
+
+	/**
 	 * In-request cache of network UNION fragments.
 	 *
 	 * @since 4.4.3
@@ -300,11 +307,12 @@ class Statistics_Table extends \WP_List_Table {
 	 * Delete search result.
 	 *
 	 * @param string $id Search result.
+	 * @return string Deletion outcome.
 	 */
 	public static function delete_search_entry( $id ) {
 		global $wpdb;
 
-		$wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$overall = $wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			"{$wpdb->prefix}bsearch",
 			array(
 				'searchvar' => $id,
@@ -312,7 +320,7 @@ class Statistics_Table extends \WP_List_Table {
 			array( '%s' )
 		);
 
-		$wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$daily = $wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			"{$wpdb->prefix}bsearch_daily",
 			array(
 				'searchvar' => $id,
@@ -328,6 +336,12 @@ class Statistics_Table extends \WP_List_Table {
 		 * @param string $id Search term.
 		 */
 		do_action( 'bsearch_delete_search_entry', (string) $id );
+
+		if ( false === $overall || false === $daily || ( 0 === $overall && 0 < $daily ) ) {
+			return 'error';
+		}
+
+		return 0 < $overall ? 'deleted' : 'not_found';
 	}
 
 	/**
@@ -416,7 +430,7 @@ class Statistics_Table extends \WP_List_Table {
 		return sprintf(
 			'<input type="checkbox" name="%1$s[]" value="%2$s" />',
 			'search',
-			esc_attr( $item['title'] )
+			esc_attr( str_replace( '&', '&amp;', $item['title'] ) )
 		);
 	}
 
@@ -558,21 +572,46 @@ class Statistics_Table extends \WP_List_Table {
 			}
 
 			check_admin_referer( 'bsearch_delete_entry' );
-			self::delete_search_entry( wp_unslash( $_POST['bsearch_delete_term'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$this->delete_results[] = self::delete_search_entry( wp_unslash( $_POST['bsearch_delete_term'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		}
 
 		// If the delete bulk action is triggered.
 		if ( ( isset( $_REQUEST['action'] ) && 'bulk-delete' === $_REQUEST['action'] )
 			|| ( isset( $_REQUEST['action2'] ) && 'bulk-delete' === $_REQUEST['action2'] )
 		) {
+			if ( ! current_user_can( 'manage_options' ) || $this->network_wide ) {
+				wp_die( esc_html__( 'Sorry, you are not allowed to delete search terms.', 'better-search' ), '', array( 'response' => 403 ) );
+			}
 			check_admin_referer( 'bulk-' . $this->_args['plural'] );
 
-			$delete_ids = isset( $_REQUEST['search'] ) ? array_map( 'wp_kses_post', (array) wp_unslash( $_REQUEST['search'] ) ) : array();
+			$delete_ids = isset( $_REQUEST['search'] ) && is_array( $_REQUEST['search'] ) ? wp_unslash( $_REQUEST['search'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
 			// Loop over the array of record IDs and delete them.
 			foreach ( $delete_ids as $id ) {
-				self::delete_search_entry( $id );
+				if ( is_string( $id ) ) {
+					$this->delete_results[] = self::delete_search_entry( $id );
+				}
 			}
+			if ( empty( $this->delete_results ) ) {
+				$this->delete_results[] = 'not_selected';
+			}
+		}
+	}
+
+	/** Display deletion outcomes for the current request. */
+	public function display_delete_notices() {
+		$counts = array_count_values( $this->delete_results );
+		if ( ! empty( $counts['deleted'] ) ) {
+			wp_admin_notice( esc_html( sprintf( /* translators: %d: Number of search terms. */ _n( '%d search term removed from Popular Searches.', '%d search terms removed from Popular Searches.', $counts['deleted'], 'better-search' ), $counts['deleted'] ) ), array( 'type' => 'success' ) );
+		}
+		if ( ! empty( $counts['not_found'] ) ) {
+			wp_admin_notice( esc_html( sprintf( /* translators: %d: Number of search terms. */ _n( '%d search term was not found.', '%d search terms were not found.', $counts['not_found'], 'better-search' ), $counts['not_found'] ) ), array( 'type' => 'warning' ) );
+		}
+		if ( ! empty( $counts['error'] ) ) {
+			wp_admin_notice( esc_html( sprintf( /* translators: %d: Number of search terms. */ _n( '%d search term could not be fully deleted. Some records may have been removed.', '%d search terms could not be fully deleted. Some records may have been removed.', $counts['error'], 'better-search' ), $counts['error'] ) ), array( 'type' => 'error' ) );
+		}
+		if ( ! empty( $counts['not_selected'] ) ) {
+			wp_admin_notice( esc_html__( 'Select at least one search term to delete.', 'better-search' ), array( 'type' => 'warning' ) );
 		}
 	}
 

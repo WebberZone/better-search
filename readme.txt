@@ -137,15 +137,18 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 **Added**
 
 * Expiration dates and dismissal scopes for admin notices.
+* Result notices when deleting popular search terms.
 
 **Changed**
 
 * Admin notices can now appear on network admin screens.
 * [Pro] Site targeting in WP-CLI commands uses `--site-url` to avoid WP-CLI's global `--url` option.
+* [Pro] Fuzzy search no longer runs per-row similarity matching when every search word is already a whole word in a post title, which makes those searches several times faster. Loosely similar posts are no longer blended into the results of correctly spelled searches; add `add_filter( 'bsearch_fuzzy_skip_known_words', '__return_false' );` to restore the previous behaviour.
 
 **Fixed**
 
-* Deleting individual popular searches containing plus signs or special characters.
+* Quoted search terms were not highlighted when inline formatting split them across HTML elements.
+* Deleting individual or bulk popular searches containing plus signs or special characters.
 * Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt, and stay disabled when JavaScript is off.
 * Searches could go uncounted when WP Rocket cached the results page and delayed the search tracker.
 

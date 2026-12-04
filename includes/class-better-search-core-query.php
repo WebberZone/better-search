@@ -2183,6 +2183,17 @@ class Better_Search_Core_Query extends \WP_Query {
 			unset( $cache_attr['weight_recency'], $cache_attr['recency_halflife'] );
 		}
 
+		/**
+		 * Filters the attributes that make up the cache key.
+		 *
+		 * @since 4.6.3
+		 *
+		 * @param array                    $cache_attr Attributes hashed into the cache key.
+		 * @param Better_Search_Core_Query $instance   The Better_Search_Core_Query instance.
+		 * @param string                   $context    Context of the cache key: 'query' or 'ts'.
+		 */
+		$cache_attr = apply_filters( 'better_search_query_cache_attributes', $cache_attr, $this, $context );
+
 		return Cache::get_key( $cache_attr, $context );
 	}
 
