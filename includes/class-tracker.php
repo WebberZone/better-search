@@ -27,10 +27,24 @@ class Tracker {
 	 * @since 3.3.0
 	 */
 	public function __construct() {
+		Hook_Registry::add_filter( 'rocket_delay_js_exclusions', array( $this, 'exclude_tracker_from_rocket_delay' ) );
 		Hook_Registry::add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 		Hook_Registry::add_action( 'wp_loaded', array( $this, 'handle_request' ) );
 		Hook_Registry::add_action( 'wp_ajax_nopriv_bsearch_tracker', array( $this, 'tracker_parser' ) );
 		Hook_Registry::add_action( 'wp_ajax_bsearch_tracker', array( $this, 'tracker_parser' ) );
+	}
+
+	/**
+	 * Keep the tracker from waiting for visitor interaction in WP Rocket.
+	 *
+	 * @since 4.6.3
+	 *
+	 * @param string[] $exclusions Existing script exclusion patterns.
+	 * @return string[] Updated script exclusion patterns.
+	 */
+	public static function exclude_tracker_from_rocket_delay( $exclusions ) {
+		$exclusions[] = 'better-search-tracker\.min\.js';
+		return $exclusions;
 	}
 
 	/**
