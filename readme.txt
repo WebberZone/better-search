@@ -138,16 +138,16 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 * Expiration dates and dismissal scopes for admin notices.
 
-**Fixed**
-
-* Deleting individual popular searches containing plus signs or special characters.
-* Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt, and stay disabled when JavaScript is off.
-
 **Changed**
 
 * Admin notices can now appear on network admin screens.
 * [Pro] Site targeting in WP-CLI commands uses `--site-url` to avoid WP-CLI's global `--url` option.
 
+**Fixed**
+
+* Deleting individual popular searches containing plus signs or special characters.
+* Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt, and stay disabled when JavaScript is off.
+* Searches could go uncounted when WP Rocket cached the results page and delayed the search tracker.
 
 = 4.6.2 =
 
