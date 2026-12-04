@@ -146,6 +146,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 **Changed**
 
 * Admin notices can now appear on network admin screens.
+* [Pro] Site targeting in WP-CLI commands uses `--site-url` to avoid WP-CLI's global `--url` option.
 
 
 = 4.6.2 =
