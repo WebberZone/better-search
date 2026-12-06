@@ -134,6 +134,8 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 4.6.3 =
 
+Release date: 6 December 2026
+
 **Added**
 
 * Expiration dates and dismissal scopes for admin notices.
@@ -215,8 +217,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.6.1 =
-Hardens the search statistics table. No action needed on existing sites.
-
-= 4.6.0 =
-Adds a count of searches with no results to the dashboard, and in Pro the terms behind it, new Abilities API tools and a daily AI cap for anonymous visitors. Search tracking is also hardened and rate limited. No action needed on existing sites.
+= 4.6.3 =
+Improves search tracking with WP Rocket, admin confirmation fallbacks, and popular search deletion. Pro: faster fuzzy and taxonomy search. No action needed on existing sites.
