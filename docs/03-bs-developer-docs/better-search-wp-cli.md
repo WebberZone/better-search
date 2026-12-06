@@ -74,7 +74,7 @@ wp bsearch status
 Options:
 
 - `--format=<format>`: Output format: table, json, csv. Default: table
-- `--url=<url>`: Show status for a specific site URL (multisite only)
+- `--site-url=<url>`: Show status for a specific site URL (multisite only)
 - `--network`: Show status for all sites in the network
 - `--blog-id=<id>`: Show status for a specific blog ID (multisite only)
 
@@ -119,7 +119,7 @@ wp bsearch cache status
 Options:
 
 - `--format=<format>`: Output format: table, json, csv
-- `--url=<url>`: Show cache status for a specific site URL (multisite only)
+- `--site-url=<url>`: Show cache status for a specific site URL (multisite only)
 - `--network`: Show cache status for all sites in the network
 - `--blog-id=<id>`: Show cache status for a specific blog ID (multisite only)
 
@@ -142,7 +142,7 @@ Options:
 - `--orderby=<field>`: Sort field: `searchvar`, `cntaccess`, or `dp_date`. Default: `cntaccess`
 - `--order=<direction>`: Sort order: `asc` or `desc`. Default: `desc`
 - `--format=<format>`: Output format: table, json, csv. Default: table
-- `--url=<url>`: Show statistics for a specific site URL (multisite only)
+- `--site-url=<url>`: Show statistics for a specific site URL (multisite only)
 - `--network`: Show statistics for all sites in the network
 - `--blog-id=<id>`: Show statistics for a specific blog ID (multisite only)
 
@@ -153,7 +153,7 @@ wp bsearch stats top
 wp bsearch stats top --limit=50 --network
 ```
 
-Shows the most frequent search queries. It accepts `--limit` (default: 20), `--format`, `--url`, `--network`, and `--blog-id`.
+Shows the most frequent search queries. It accepts `--limit` (default: 20), `--format`, `--site-url`, `--network`, and `--blog-id`.
 
 #### Clear statistics
 
