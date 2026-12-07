@@ -104,6 +104,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 			'weight_taxonomy_post_tag',
 			'weight_taxonomy_default',
 			'fuzzy_search_level',
+			'woocommerce_search_mode',
 		);
 
 		$steps = array(

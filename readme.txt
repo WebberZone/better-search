@@ -132,84 +132,12 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 4.6.3 =
-
-Release date: 6 December 2026
+= 4.7.0 =
 
 **Added**
 
-* Expiration dates and dismissal scopes for admin notices.
-* Result notices when deleting popular search terms.
-
-**Changed**
-
-* Admin notices can now appear on network admin screens.
-* Searching taxonomy terms is about twice as fast on large sites.
-* [Pro] Site targeting in WP-CLI commands uses `--site-url` to avoid WP-CLI's global `--url` option.
-* [Pro] Fuzzy search is several times faster for correctly spelled words, which no longer blend in loosely similar posts. Return `false` from `bsearch_fuzzy_skip_known_words` to restore the previous behavior.
-* [Pro] Fuzzy search matches both a misspelled word and its closest spelling-dictionary word, ranking the typed word first, which makes typo searches several times faster. The dictionary is now built whenever fuzzy search is on. Return `false` from `bsearch_fuzzy_expand_typos` to restore the previous behavior.
-* [Pro] Fuzzy search across multiple sites ranks matches without a per-row similarity function, which makes those searches several times faster.
-
-**Fixed**
-
-* Quoted search terms were not highlighted when inline formatting split them across HTML elements.
-* Deleting individual or bulk popular searches containing plus signs or special characters.
-* Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt, and stay disabled when JavaScript is off.
-* Searches could go uncounted when WP Rocket cached the results page and delayed the search tracker.
-
-= 4.6.2 =
-
-**Changed**
-
-* Admin confirmations and operation results now use accessible dialogs.
-
-**Fixed**
-
-* Live search sent queries shorter than the Minimum characters setting and showed no explanation. The browser check and the message now use the same value as the server.
-* The live search message asking for more characters was cleared before screen readers could announce it.
-* Live search used a minimum of three characters, instead of the default of four, when the Minimum characters setting was missing from the saved settings.
-
-= 4.6.1 =
-
-Release date: 21 November 2026
-
-**Security**
-
-* Hardened the View link in the statistics table so search terms are URL-encoded and escaped for the link.
-
-= 4.6.0 =
-
-Release date: 18 November 2026
-Release post: https://webberzone.com/announcements/better-search-v4-6/
-
-**Added**
-
-* Save Changes button in settings navigation.
-* Zero-result search counts on the dashboard for each period.
-* [Pro] Top zero-result search terms on the dashboard, chart drill-down and network reports, stored in `bsearch_no_results` from this version onward.
-* [Pro] Abilities API abilities for cache, database, custom index, statistics, settings and stopwords.
-* [Pro] Daily cap for anonymous AI answers, reserving the rest of the daily limit for logged-in users. Off by default.
-
-**Changed**
-
-* [Pro] `wp bsearch settings set` and `wp bsearch settings import` validate and sanitize like the settings page, skipping unknown keys with a warning.
-* [Pro] Anonymous AI answers limited to one quarter of the daily cap in any hour. Use `bsearch_ai_hourly_share` to change it.
-
-**Security**
-
-* Hardened search tracking with banned-word checks, the tracking setting, a 100-character term limit and bot exclusion by default.
-* Limited search tracking to 20 searches a minute per site by default. Use `tracker_limit` or `bsearch_tracker_rate_limit_per_minute` to change it.
-* Excluded banned terms already in the log from heatmaps.
-* [Pro] Excluded banned terms already in the log from Did You Mean suggestions.
-
-**Fixed**
-
-* Thumbnails without alt text now output an empty `alt` attribute so screen readers skip decorative images.
-* Backslashes in Custom CSS and other settings, such as icon font codes, were removed on save and on the front end.
-* Quotes in Custom CSS were converted to HTML entities in Search Box widget styles.
-* Partial settings imports deleted keys missing from the file.
-* Settings imports were not sanitized like the settings page, and invalid files were accepted.
-* Live search messages used the wrong text domain and could not be translated.
+* [Pro] Optional WooCommerce product search form for finding products by name, attribute, or SKU.
+* [Pro] Exact SKU matches appear first in search results and live suggestions, with variations preselected.
 
 = Earlier versions =
 
@@ -217,5 +145,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.6.3 =
-Improves search tracking with WP Rocket, admin confirmation fallbacks, and popular search deletion. Pro: faster fuzzy and taxonomy search. No action needed on existing sites.
+= 4.7.0 =
+Pro stores can enable a dedicated WooCommerce product search with exact SKU matching. Existing search stays unchanged.

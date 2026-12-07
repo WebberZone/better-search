@@ -116,8 +116,20 @@ class Live_Search {
 			wp_send_json( array() );
 		}
 
-		$cache_key = 'bsearch_ls_' . md5( $search_query . '|' . $language . '|' . get_locale() . '|' . get_current_blog_id() );
-		$cached    = get_transient( $cache_key );
+		// Public live search is read-only and uses no session state, so it intentionally does not require a nonce.
+		$product_requested = isset( $_POST['bsearch_woocommerce_search'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['bsearch_woocommerce_search'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		/**
+		 * Supplies a cache revision when WooCommerce live search is available.
+		 *
+		 * @since 4.7.0
+		 *
+		 * @param string $product_version Cache revision. Empty disables product-only mode.
+		 */
+		$product_version = $product_requested ? (string) apply_filters( 'bsearch_woocommerce_live_search_version', '' ) : '';
+		$product_search  = '' !== $product_version;
+		$cache_suffix    = $product_search ? '|product|' . $product_version : '';
+		$cache_key       = 'bsearch_ls_' . md5( $search_query . '|' . $language . '|' . get_locale() . '|' . get_current_blog_id() . $cache_suffix );
+		$cached          = get_transient( $cache_key );
 
 		if ( false !== $cached ) {
 			wp_send_json( $cached );
@@ -134,12 +146,13 @@ class Live_Search {
 
 		$query = new \Better_Search_Query(
 			array(
-				'better_search_query' => true,
-				's'                   => $search_query,
-				'posts_per_page'      => $posts_per_page,
-				'post_type'           => wp_parse_list( \bsearch_get_option( 'post_types' ) ),
-				'post_status'         => 'publish',
-				'no_found_rows'       => true,
+				'better_search_query'        => true,
+				'bsearch_woocommerce_search' => $product_search ? 1 : 0,
+				's'                          => $search_query,
+				'posts_per_page'             => $posts_per_page,
+				'post_type'                  => $product_search ? 'product' : wp_parse_list( \bsearch_get_option( 'post_types' ) ),
+				'post_status'                => 'publish',
+				'no_found_rows'              => ! $product_search,
 			)
 		);
 
@@ -149,6 +162,17 @@ class Live_Search {
 				$query->the_post();
 				$title = html_entity_decode( get_the_title(), ENT_QUOTES, 'UTF-8' );
 				$link  = (string) get_permalink();
+				if ( $product_search ) {
+					/**
+					 * Filters a WooCommerce live search result's link.
+					 *
+					 * @since 4.7.0
+					 *
+					 * @param string        $link Product permalink.
+					 * @param \WP_Post|null $post Product post.
+					 */
+					$link = (string) apply_filters( 'bsearch_woocommerce_live_search_result_url', $link, get_post() );
+				}
 				if ( '' !== $language ) {
 					$title = Language_Handler::trp_translate_content( $title, $language );
 					$link  = Language_Handler::trp_translate_url( $link, $language );

@@ -108,6 +108,7 @@ div.bsearch-autocomplete-results ul li a.bsearch-result-link {
 	text-decoration: none;
 	color: var(--bsearch-link-color);
 	line-height: 1.4;
+	overflow-wrap: anywhere;
 	transition: all 0.2s ease;
 	position: static;
 }
