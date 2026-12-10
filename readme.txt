@@ -137,6 +137,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 **Added**
 
 * Opt-in sharing of tracked on-site searches with WordPress AI Content Gap Suggestions. Pro prefers searches with no results.
+* Optional plain text Search hint below Better Search shortcode and widget forms.
 * A Feature Manager switch for the WordPress AI integration and the Pro Content gaps report.
 * [Pro] A unified Content gaps report for no-result searches and unanswered Ask AI questions, with article idea generation. Open it from the dashboard to keep the selected date range.
 * [Pro] Optional WooCommerce product search form for finding products by name, attribute, or SKU.

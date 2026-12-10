@@ -305,6 +305,7 @@ class Settings {
 			'styles_header'             => '',
 			'excerpt_length'            => '100',
 			'include_styles'            => 1,
+			'search_hint'               => '',
 			'custom_css'                => '',
 			'include_heatmap'           => 0,
 			'title'                     => '<h3>Popular searches:</h3>',
@@ -1448,6 +1449,16 @@ class Settings {
 				'desc'    => '',
 				'type'    => 'checkbox',
 				'default' => true,
+			),
+			'search_hint'              => array(
+				'id'                => 'search_hint',
+				'name'              => esc_html__( 'Search hint', 'better-search' ),
+				'desc'              => esc_html__( 'Optional plain text shown below Better Search shortcode and widget forms. Try searching by title, name, or topic.', 'better-search' ),
+				'type'              => 'text',
+				'sanitize_callback' => static function ( $value ) {
+					return is_scalar( $value ) ? sanitize_text_field( wp_unslash( (string) $value ) ) : '';
+				},
+				'default'           => '',
 			),
 			'styles_header'            => array(
 				'id'   => 'styles_header',

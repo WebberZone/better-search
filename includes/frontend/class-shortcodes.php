@@ -88,6 +88,8 @@ class Shortcodes {
 				'show_post_types'     => false,
 				'ai_mode'             => 'default',
 				'ai_text'             => '',
+				'show_search_hint'    => true,
+				'aria_describedby'    => '',
 			),
 			$atts,
 			'bsearch_form'
