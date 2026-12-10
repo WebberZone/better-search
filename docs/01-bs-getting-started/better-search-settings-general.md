@@ -36,6 +36,10 @@ This option allows Better Search to track and display popular search terms. If d
 
 Tracked searches are cleaned first. A search is not recorded if it contains a banned word, if the term is longer than 100 characters, or if the tracking limit below has been reached. Banned terms that are already in the log are left out of the heatmaps.
 
+## Share search statistics with WordPress AI
+
+Off by default. Enable this option to let WordPress AI's Content Gap Suggestions experiment use aggregate search terms and counts from Better Search. This requires **Enable search tracking**. Review provider selection, edition differences, and what data the experiment can send before enabling it. [Use Better Search data for WordPress AI Content Gap Suggestions](https://webberzone.com/support/knowledgebase/wordpress-ai-content-gap-suggestions/)
+
 ## Search Tracking Limit per Minute
 
 Sets the maximum number of search terms added to the popular-search log per minute across the whole site. The default is `20`, and the accepted range is 1 to 1,000,000. Searches still work after the limit is reached, but they are not logged until the next minute. Increase the value on high-traffic sites.

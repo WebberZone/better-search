@@ -96,9 +96,12 @@ The hourly limit identifies visitors by a salted hash of their IP address, kept 
 
 ## Content gaps
 
-Turn on **Record questions for Content gaps** to see which questions your site could not answer. Only the question text is stored, without IP addresses or user details. Turning it off stops new records; existing ones expire after the retention period.
+Open **Better Search → Content gaps** when search tracking or Ask AI question logging is enabled. The date filter applies to both sections.
 
-Open **Better Search → Content gaps** to review grouped unanswered questions. Filter by date, export the report as CSV, or use **Empty log** to permanently delete every recorded question, answered or not.
+- **Searches with no results** lists search terms and counts, including one-off searches. When recurring terms are available, administrators can review the terms and click **Generate** to send them and their counts to the configured Better Search Pro AI provider for article ideas.
+- **Unanswered AI questions** groups questions your site could not answer. Turn on **Record questions for Content gaps** in Better Search's AI settings to collect them. The question log stores question text without IP addresses or user details. Turning logging off stops new records. Existing ones expire after the retention period. Use **Export CSV** to download unanswered questions for the date range or **Empty log** to permanently delete all recorded questions, including answered ones.
+
+The WordPress AI dashboard widget uses a separate opt-in setting, **Share search statistics with WordPress AI**. [Use Better Search data for WordPress AI Content Gap Suggestions](https://webberzone.com/support/knowledgebase/wordpress-ai-content-gap-suggestions/)
 
 ## Troubleshooting
 

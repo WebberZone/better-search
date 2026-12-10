@@ -230,6 +230,7 @@ class Settings {
 			'seamless'                  => 1,
 			'enable_rest_api'           => 0,
 			'track_popular'             => 1,
+			'wpai_content_gap_stats'    => 0,
 			'tracker_limit'             => 20,
 			'no_bots'                   => 1,
 			'track_admins'              => 1,
@@ -396,21 +397,28 @@ class Settings {
 	 */
 	public static function settings_general() {
 		$settings = array(
-			'seamless'            => array(
+			'seamless'               => array(
 				'id'      => 'seamless',
 				'name'    => esc_html__( 'Enable seamless integration', 'better-search' ),
 				'desc'    => esc_html__( "Use your theme's native search template instead of the plugin's own layout, while still sorting results by relevance.", 'better-search' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'track_popular'       => array(
+			'track_popular'          => array(
 				'id'      => 'track_popular',
 				'name'    => esc_html__( 'Enable search tracking', 'better-search' ),
 				'desc'    => esc_html__( 'If you turn this off, then the plugin will no longer track and display the popular search terms.', 'better-search' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'tracker_limit'       => array(
+			'wpai_content_gap_stats' => array(
+				'id'      => 'wpai_content_gap_stats',
+				'name'    => esc_html__( 'Share search statistics with WordPress AI', 'better-search' ),
+				'desc'    => esc_html__( 'Allow the WordPress AI plugin to use tracked search terms and counts for Content Gap Suggestions. When you generate suggestions, WordPress AI can send those terms and counts to its configured AI provider. Requires search tracking.', 'better-search' ),
+				'type'    => 'checkbox',
+				'default' => false,
+			),
+			'tracker_limit'          => array(
 				'id'      => 'tracker_limit',
 				'name'    => esc_html__( 'Search tracking limit per minute', 'better-search' ),
 				'desc'    => esc_html__( 'Maximum search terms added to the popular-search log per minute across this site. Searches still work after the limit is reached, but are not logged until the next minute. Increase this value on high-traffic sites.', 'better-search' ),
@@ -421,42 +429,42 @@ class Settings {
 				'step'    => 1,
 				'size'    => 'small',
 			),
-			'no_bots'             => array(
+			'no_bots'                => array(
 				'id'      => 'no_bots',
 				'name'    => esc_html__( 'Exclude bots from search tracking', 'better-search' ),
 				'desc'    => esc_html__( 'Do not add searches from known crawler and script user agents to popular searches.', 'better-search' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'track_admins'        => array(
+			'track_admins'           => array(
 				'id'      => 'track_admins',
 				'name'    => esc_html__( 'Track admin searches', 'better-search' ),
 				'desc'    => esc_html__( 'Disabling this option will stop searches made by admins from being tracked.', 'better-search' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'track_editors'       => array(
+			'track_editors'          => array(
 				'id'      => 'track_editors',
 				'name'    => esc_html__( 'Track editor user group searches', 'better-search' ),
 				'desc'    => esc_html__( 'Disabling this option will stop searches made by editors from being tracked.', 'better-search' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'meta_noindex'        => array(
+			'meta_noindex'           => array(
 				'id'      => 'meta_noindex',
 				'name'    => esc_html__( 'Stop search engines from indexing search results pages', 'better-search' ),
 				'desc'    => esc_html__( 'This is a recommended option to turn ON. Adds noindex,follow meta tag to the head of the page', 'better-search' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'number_format_count' => array(
+			'number_format_count'    => array(
 				'id'      => 'number_format_count',
 				'name'    => esc_html__( 'Number format count', 'better-search' ),
 				'desc'    => esc_html__( 'Activating this option will convert the search counts into a number format based on the locale', 'better-search' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'show_credit'         => array(
+			'show_credit'            => array(
 				'id'      => 'show_credit',
 				'name'    => esc_html__( 'Link to Better Search plugin page', 'better-search' ),
 				'desc'    => esc_html__( 'Adds a nofollow link to the Better Search plugin page at the bottom of the popular searches list.', 'better-search' ),

@@ -104,7 +104,7 @@ class Dashboard {
 				</form>
 
 				<h2><?php esc_html_e( 'Historical searches', 'better-search' ); ?></h2>
-				<ul class="nav-tab-wrapper" style="padding:0; border-bottom: 1px solid #ccc;">
+				<ul class="nav-tab-wrapper bsearch-history-tabs">
 					<?php
 					foreach ( $this->get_tabs() as $tab_id => $tab_name ) {
 							$tab_class = 'nav-tab';
@@ -120,7 +120,7 @@ class Dashboard {
 							$tab_class .= ' ' . $tab_name['class'];
 						}
 
-						echo '<li style="padding:0; border:0; margin:0;"><a href="#' . esc_attr( $tab_id ) . '" title="' . esc_attr( $tab_name['title'] ) . '" class="' . esc_attr( $tab_class ) . '" style="' . esc_attr( $tab_style ) . '">';
+						echo '<li><a href="#' . esc_attr( $tab_id ) . '" title="' . esc_attr( $tab_name['title'] ) . '" class="' . esc_attr( $tab_class ) . '" style="' . esc_attr( $tab_style ) . '">';
 							echo esc_html( $tab_name['title'] );
 						echo '</a></li>';
 
@@ -128,53 +128,11 @@ class Dashboard {
 					?>
 				</ul>
 
-				<form method="post" action="options.php">
-
-					<?php foreach ( $this->get_tabs() as $tab_id => $tab_name ) : ?>
-
-					<div id="<?php echo esc_attr( $tab_id ); ?>">
-						<table class="form-table">
-						<?php
-							$output = $this->display_popular_searches( $tab_name );
-							echo $output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						?>
-						</table>
-
-						<div style="font-weight:bold;padding:5px;">
-
-							<?php
-							$query_args = array(
-								'order' => 'desc',
-							);
-							$daily      = ( isset( $tab_name['daily'] ) ) ? $tab_name['daily'] : true;
-
-							if ( $daily ) {
-								$query_args['orderby'] = 'daily_count';
-
-								if ( ! empty( $tab_name['from_date'] ) ) {
-									$query_args['search-date-filter-from'] = gmdate( 'd+M+Y', strtotime( $tab_name['from_date'] ) );
-								}
-								if ( ! empty( $tab_name['to_date'] ) ) {
-									$query_args['search-date-filter-to'] = gmdate( 'd+M+Y', strtotime( $tab_name['to_date'] ) );
-								}
-							} else {
-								$query_args['orderby'] = 'total_count';
-							}
-							$url = add_query_arg( $query_args, admin_url( 'admin.php?page=bsearch_popular_searches' ) );
-
-							?>
-
-							<a href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'View all popular searches', 'better-search' ); ?> &raquo;</a>
-
-						</div>
-
-						<?php echo $this->display_no_result_searches( $tab_name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-
-					</div><!-- /#tab_id-->
-
-					<?php endforeach; ?>
-
-				</form>
+				<?php foreach ( $this->get_tabs() as $tab_id => $tab_name ) : ?>
+					<div id="<?php echo esc_attr( $tab_id ); ?>" class="bsearch-history-panel">
+						<?php echo $this->get_search_period_html( $tab_name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</div>
+				<?php endforeach; ?>
 
 			</div><!-- /#post-body-content -->
 
@@ -400,6 +358,61 @@ class Dashboard {
 	}
 
 	/**
+	 * Renders both reports for a dashboard tab or a day selected on the chart.
+	 *
+	 * @since 4.7.0
+	 *
+	 * @param array $args Search period and scope.
+	 * @return string Report markup.
+	 */
+	public function get_search_period_html( array $args ): string {
+		$from        = empty( $args['from_date'] ) ? false : strtotime( $args['from_date'] );
+		$to          = empty( $args['to_date'] ) ? false : strtotime( $args['to_date'] );
+		$daily       = $args['daily'] ?? true;
+		$query_args  = array(
+			'page'    => empty( $args['network'] ) ? 'bsearch_popular_searches' : 'bsearch_network_popular_searches',
+			'order'   => 'desc',
+			'orderby' => $daily ? 'daily_count' : 'total_count',
+		);
+		$date_format = get_option( 'date_format' );
+		$timezone    = new \DateTimeZone( 'UTC' );
+		$from_label  = false === $from ? '' : wp_date( $date_format, $from, $timezone );
+		$to_label    = false === $to ? '' : wp_date( $date_format, $to, $timezone );
+
+		if ( $daily && false !== $from ) {
+			$query_args['search-date-filter-from'] = gmdate( 'd+M+Y', $from );
+		}
+		if ( $daily && false !== $to ) {
+			$query_args['search-date-filter-to'] = gmdate( 'd+M+Y', $to );
+		}
+
+		if ( $from_label && $to_label && $from_label !== $to_label ) {
+			/* translators: 1: Start date. 2: End date. */
+			$period = sprintf( __( '%1$s to %2$s', 'better-search' ), $from_label, $to_label );
+		} elseif ( $from_label || $to_label ) {
+			$period = $from_label ? $from_label : $to_label;
+		} else {
+			$period = __( 'All time', 'better-search' );
+		}
+
+		$admin_url = empty( $args['network'] ) ? admin_url( 'admin.php' ) : network_admin_url( 'admin.php' );
+
+		ob_start();
+		?>
+		<p class="bsearch-history-period"><strong><?php echo esc_html( $period ); ?></strong></p>
+		<section class="bsearch-history-summary">
+			<h3><?php esc_html_e( 'Popular searches', 'better-search' ); ?></h3>
+			<?php echo $this->display_popular_searches( $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<p><a href="<?php echo esc_url( add_query_arg( $query_args, $admin_url ) ); ?>"><?php esc_html_e( 'View all popular searches', 'better-search' ); ?></a></p>
+		</section>
+		<section class="bsearch-history-summary bsearch-history-no-results">
+			<?php echo $this->display_no_result_searches( $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</section>
+		<?php
+		return (string) ob_get_clean();
+	}
+
+	/**
 	 * Get popular searches for a date range.
 	 *
 	 * @since 3.3.0
@@ -448,7 +461,7 @@ class Dashboard {
 
 		<?php else : ?>
 
-				<?php esc_html_e( 'Sorry, no popular searches found.', 'better-search' ); ?>
+				<p><?php esc_html_e( 'No popular searches found for this period.', 'better-search' ); ?></p>
 
 		<?php endif; ?>
 

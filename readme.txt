@@ -136,8 +136,14 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 **Added**
 
+* Opt-in sharing of tracked on-site searches with WordPress AI Content Gap Suggestions. Pro prefers searches with no results.
+* [Pro] A unified Content gaps report for no-result searches and unanswered Ask AI questions, with article idea generation. Open it from the dashboard to keep the selected date range.
 * [Pro] Optional WooCommerce product search form for finding products by name, attribute, or SKU.
 * [Pro] Exact SKU matches appear first in search results and live suggestions, with variations preselected.
+
+**Changed**
+
+* The dashboard groups popular searches and searches with no results under the selected period.
 
 = Earlier versions =
 
@@ -146,4 +152,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 4.7.0 =
-Pro stores can enable a dedicated WooCommerce product search with exact SKU matching. Existing search stays unchanged.
+Share on-site search statistics with WordPress AI by opting in. Pro adds article ideas to Content gaps and a dedicated WooCommerce search form with exact SKU matching.
