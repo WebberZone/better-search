@@ -35,6 +35,10 @@ Registers the Better Search block patterns (search form, search results, query l
 
 Enables the live search feature on the search form, including its AJAX endpoint. Default: off.
 
+### Content gaps
+
+Controls the WordPress AI integration and, in Pro, the Content gaps report and Ask AI question logging. Default: on. Turning it off skips loading these features. The sharing opt-in and question logging settings are preserved. Searches that return no results still count toward regular search statistics, and previously recorded AI questions still expire on schedule. [Use Better Search data for WordPress AI Content Gap Suggestions](https://webberzone.com/support/knowledgebase/wordpress-ai-content-gap-suggestions/)
+
 ## API integrations
 
 These toggles control the Better Search integrations exposed through WordPress APIs.

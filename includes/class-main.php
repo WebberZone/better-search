@@ -169,7 +169,10 @@ final class Main {
 
 		new No_Results();
 
-		Hook_Registry::add_filter( 'wpai_stats_providers', array( $this, 'register_wordpress_ai_stats_provider' ) );
+		if ( Feature_Manager::is_enabled( 'content_gaps' ) ) {
+			Hook_Registry::add_filter( 'wpai_stats_providers', array( $this, 'register_wordpress_ai_stats_provider' ) );
+			Hook_Registry::add_action( 'admin_init', array( $this, 'add_wordpress_ai_privacy_policy_content' ) );
+		}
 
 		// Load all hooks.
 		new Hook_Loader();
@@ -187,7 +190,7 @@ final class Main {
 	 * @return array
 	 */
 	public function register_wordpress_ai_stats_provider( array $providers ): array {
-		if ( ! \bsearch_get_option( 'wpai_content_gap_stats' ) || ! interface_exists( \WordPress\AI\Stats\Stats_Provider_Interface::class ) ) {
+		if ( ! Feature_Manager::is_enabled( 'content_gaps' ) || ! \bsearch_get_option( 'wpai_content_gap_stats' ) || ! interface_exists( \WordPress\AI\Stats\Stats_Provider_Interface::class ) ) {
 			return $providers;
 		}
 
@@ -221,7 +224,6 @@ final class Main {
 	public function init_admin(): void {
 		if ( is_admin() ) {
 			$this->admin = new Admin\Admin();
-			Hook_Registry::add_action( 'admin_init', array( $this, 'add_wordpress_ai_privacy_policy_content' ) );
 			if ( is_multisite() ) {
 				$this->network_admin = new Admin\Network\Admin();
 			}

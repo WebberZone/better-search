@@ -7,6 +7,7 @@
 
 namespace WebberZone\Better_Search\Integrations;
 
+use WebberZone\Better_Search\Feature_Manager;
 use WebberZone\Better_Search\Main;
 use WebberZone\Better_Search\Pro\No_Result_Terms;
 use WebberZone\Better_Search\Util\Helpers;
@@ -36,7 +37,7 @@ final class WordPress_AI_Stats_Provider implements Stats_Provider_Interface {
 	 * @return bool
 	 */
 	public function is_available(): bool {
-		return \bsearch_get_option( 'wpai_content_gap_stats' ) && \bsearch_get_option( 'track_popular' );
+		return Feature_Manager::is_enabled( 'content_gaps' ) && \bsearch_get_option( 'wpai_content_gap_stats' ) && \bsearch_get_option( 'track_popular' );
 	}
 
 	/**

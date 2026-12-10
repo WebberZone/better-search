@@ -226,6 +226,7 @@ class Settings {
 			'enable_multisite_search'   => 1,
 			'enable_network_admin'      => 1,
 			'enable_chart_drilldown'    => 1,
+			'enable_content_gaps'       => 1,
 			'enable_cli'                => 1,
 			'seamless'                  => 1,
 			'enable_rest_api'           => 0,
@@ -411,12 +412,15 @@ class Settings {
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'wpai_content_gap_stats' => array(
-				'id'      => 'wpai_content_gap_stats',
-				'name'    => esc_html__( 'Share search statistics with WordPress AI', 'better-search' ),
-				'desc'    => esc_html__( 'Allow the WordPress AI plugin to use tracked search terms and counts for Content Gap Suggestions. When you generate suggestions, WordPress AI can send those terms and counts to its configured AI provider. Requires search tracking.', 'better-search' ),
-				'type'    => 'checkbox',
-				'default' => false,
+			'wpai_content_gap_stats' => self::gate_field_to_feature(
+				array(
+					'id'      => 'wpai_content_gap_stats',
+					'name'    => esc_html__( 'Share search statistics with WordPress AI', 'better-search' ),
+					'desc'    => esc_html__( 'Allow the WordPress AI plugin to use tracked search terms and counts for Content Gap Suggestions. When you generate suggestions, WordPress AI can send those terms and counts to its configured AI provider. Requires search tracking.', 'better-search' ),
+					'type'    => 'checkbox',
+					'default' => false,
+				),
+				'content_gaps'
 			),
 			'tracker_limit'          => array(
 				'id'      => 'tracker_limit',
@@ -528,6 +532,13 @@ class Settings {
 				'desc'    => esc_html__( 'Enables the live search feature on the search form, including its AJAX endpoint.', 'better-search' ),
 				'type'    => 'checkbox',
 				'default' => false,
+			),
+			'enable_content_gaps'     => array(
+				'id'      => 'enable_content_gaps',
+				'name'    => esc_html__( 'Content gaps', 'better-search' ),
+				'desc'    => esc_html__( 'Loads the WordPress AI integration and, in Pro, the Content gaps report and Ask AI question logging.', 'better-search' ),
+				'type'    => 'checkbox',
+				'default' => 1,
 			),
 			'features_api_header'     => array(
 				'id'   => 'features_api_header',

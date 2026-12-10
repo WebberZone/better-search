@@ -38,7 +38,7 @@ Tracked searches are cleaned first. A search is not recorded if it contains a ba
 
 ## Share search statistics with WordPress AI
 
-Off by default. Enable this option to let WordPress AI's Content Gap Suggestions experiment use aggregate search terms and counts from Better Search. This requires **Enable search tracking**. Review provider selection, edition differences, and what data the experiment can send before enabling it. [Use Better Search data for WordPress AI Content Gap Suggestions](https://webberzone.com/support/knowledgebase/wordpress-ai-content-gap-suggestions/)
+Off by default. Enable this option to let WordPress AI's Content Gap Suggestions experiment use aggregate search terms and counts from Better Search. This requires **Enable search tracking** and **Content gaps** under **Features**. Review provider selection, edition differences, and what data the experiment can send before enabling it. [Use Better Search data for WordPress AI Content Gap Suggestions](https://webberzone.com/support/knowledgebase/wordpress-ai-content-gap-suggestions/)
 
 ## Search Tracking Limit per Minute
 
