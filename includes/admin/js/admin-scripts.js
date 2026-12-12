@@ -102,6 +102,10 @@ jQuery(document).ready(
 		$(
 			function () {
 				const $dashboard = $("#post-body-content");
+				// The Settings API initializes its own tabs, including the URL fragment.
+				if ($dashboard.find("#bsearch-settings-form").length) {
+					return;
+				}
 				const $historyTabs = $dashboard.find("> .bsearch-history-tabs > li");
 				const $firstVisible = $historyTabs.find("a:visible").first().parent();
 				const initialTab = !window.location.hash && $firstVisible.length
