@@ -55,6 +55,10 @@ Better Search is free to use and replaces WordPress search with relevance-ranked
 | Dashboard search chart with daily drill-down | ❌ | ✅ |
 | [Dashboard count of searches with no results](https://webberzone.com/support/knowledgebase/better-search-dashboard/) | ✅ | ✅ |
 | Dashboard list of the search terms that returned no results | ❌ | ✅ |
+| [Content gaps report](https://webberzone.com/support/knowledgebase/better-search-ai-answers/#content-gaps) (no-result searches and unanswered Ask AI questions, with a link from the dashboard) | ❌ | ✅ |
+| [Share search statistics with WordPress AI Content Gap Suggestions](https://webberzone.com/support/knowledgebase/wordpress-ai-content-gap-suggestions/) | ✅ | ✅ |
+| [Search hint below shortcode and widget forms](https://webberzone.com/support/knowledgebase/better-search-settings-output/#search-hint) | ✅ | ✅ |
+| [WooCommerce product search form with exact SKU priority](https://webberzone.com/support/knowledgebase/better-search-woocommerce-search/) | ❌ | ✅ |
 | **Multisite** |  |  |
 | Per-site search | ✅ | ✅ |
 | Cross-site search across the entire network | ❌ | ✅ |

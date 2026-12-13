@@ -25,7 +25,7 @@ Registers the classic Search Box and Search Heatmap widgets. Turn this off if yo
 
 ### Shortcodes
 
-Registers the `[[bsearch_form]]` and `[[bsearch_heatmap]]` shortcodes.
+Registers the `[[bsearch_form]]` and `[[bsearch_heatmap]]` shortcodes. Better Search Pro also uses this switch for `[[bsearch_woocommerce_search]]`. That shortcode is registered when WooCommerce is active and Shortcodes is on. The WooCommerce Search mode setting is available only while WooCommerce is active.
 
 ### Block patterns
 
