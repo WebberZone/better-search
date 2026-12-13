@@ -18,14 +18,14 @@ WooCommerce Search is an optional product-only search form in [Better Search Pro
 1. Activate WooCommerce and Better Search Pro.
 2. Turn on **WooCommerce Search mode** under **Better Search → Settings → Search**. This setting appears only while WooCommerce is active.
 3. Make sure **Shortcodes** is on in the [Feature Manager](https://webberzone.com/support/knowledgebase/better-search-feature-manager/). It is on by default.
-4. Add `[[bsearch_woocommerce_search]]` to a page with a Shortcode block or the classic editor.
+4. Add <code>&#91;bsearch_woocommerce_search&#93;</code> to a page with a Shortcode block or the classic editor.
 5. Open the page and search by product name, attribute or exact SKU.
 
 ![WooCommerce Search mode turned on in the Search tab of Better Search Pro.](https://webberzone.com/wp-content/uploads/2026/12/better-search-woocommerce-search-mode-setting.webp)
 
 With **Live search** turned on, the form also shows live suggestions.
 
-## [[bsearch_woocommerce_search]] (Pro only)
+## &#91;bsearch_woocommerce_search&#93; (Pro only)
 
 The shortcode renders a search box with the results below it. Results are paginated, and nothing is shown when **WooCommerce Search mode** is off. The shortcode is registered only while WooCommerce is active and **Shortcodes** is on.
 
@@ -35,9 +35,7 @@ The shortcode renders a search box with the results below it. Results are pagina
 | `placeholder` | String | Placeholder text in the search box. Default: `Search products`. |
 | `label` | String | Screen reader label for the search box. Default: `Search products`. |
 
-```text
-[[bsearch_woocommerce_search limit="8" placeholder="Search the shop"]]
-```
+<pre><code>&#91;bsearch_woocommerce_search limit="8" placeholder="Search the shop"&#93;</code></pre>
 
 ## How products are matched
 
