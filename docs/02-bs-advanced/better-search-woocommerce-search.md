@@ -21,6 +21,8 @@ WooCommerce Search is an optional product-only search form in [Better Search Pro
 4. Add `[[bsearch_woocommerce_search]]` to a page with a Shortcode block or the classic editor.
 5. Open the page and search by product name, attribute or exact SKU.
 
+![WooCommerce Search mode turned on in the Search tab of Better Search Pro.](https://webberzone.com/wp-content/uploads/2026/12/better-search-woocommerce-search-mode-setting.webp)
+
 With **Live search** turned on, the form also shows live suggestions.
 
 ## [[bsearch_woocommerce_search]] (Pro only)

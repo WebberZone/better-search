@@ -101,6 +101,8 @@ Keep **Content gaps** enabled under **Better Search → Settings → Features** 
 - **Searches with no results** lists search terms and counts, including one-off searches. When recurring terms are available, administrators can review the terms and click **Generate** to send them and their counts to the configured Better Search Pro AI provider for article ideas.
 - **Unanswered AI questions** groups questions your site could not answer. Turn on **Record questions for Content gaps** in Better Search's AI settings to collect them. The question log stores question text without IP addresses or user details. Turning logging off stops new records. Existing ones expire after the retention period. Use **Export CSV** to download unanswered questions for the date range or **Empty log** to permanently delete all recorded questions, including answered ones.
 
+![Generate article ideas in Better Search Pro with the search terms and counts expanded above the Generate button.](https://webberzone.com/wp-content/uploads/2026/12/better-search-content-gaps-article-ideas.webp)
+
 The WordPress AI dashboard widget uses a separate opt-in setting, **Share search statistics with WordPress AI**. [Use Better Search data for WordPress AI Content Gap Suggestions](https://webberzone.com/support/knowledgebase/wordpress-ai-content-gap-suggestions/)
 
 ## Troubleshooting

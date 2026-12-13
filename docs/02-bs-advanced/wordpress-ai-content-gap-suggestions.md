@@ -18,6 +18,8 @@ order: 0
 4. Under **General**, turn on **Enable search tracking** and **Share search statistics with WordPress AI**, then save your changes.
 5. Open the main WordPress dashboard and click **Generate suggestions** in **Content Opportunities**.
 
+![Enable search tracking and Share search statistics with WordPress AI turned on in Better Search settings.](https://webberzone.com/wp-content/uploads/2026/12/better-search-wordpress-ai-sharing-setting.webp)
+
 WordPress AI 1.6.0 may still describe the experiment as Jetpack-only. The widget can use Better Search as its stats provider.
 
 ## Which searches inform suggestions
