@@ -2,7 +2,7 @@
 Contributors: webberzone, Ajay
 Tags: search, Better Search, related search, relevant search, relevance
 Donate link: https://wzn.io/donate-wz
-Stable tag: 4.6.3
+Stable tag: 4.7.0
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -133,6 +133,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 == Changelog ==
 
 = 4.7.0 =
+
+Release date: 13 December 2026
+Release post: https://webberzone.com/announcements/better-search-v4-7/
 
 **Added**
 
