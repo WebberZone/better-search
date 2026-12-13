@@ -150,6 +150,10 @@ Release post: https://webberzone.com/announcements/better-search-v4-7/
 
 * The dashboard groups popular searches and searches with no results under the selected period.
 
+**Fixed**
+
+* Switching settings tabs could leave the top of the new tab out of view.
+
 = Earlier versions =
 
 For the changelog of earlier versions, please refer to the [releases page on GitHub](https://github.com/WebberZone/better-search/releases).
