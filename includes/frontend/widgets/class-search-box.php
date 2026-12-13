@@ -80,9 +80,10 @@ class Search_Box extends \WP_Widget {
 			apply_filters(
 				'widget_bsearch_form_args',
 				array(
-					'post_types'      => $post_types,
-					'show_post_types' => $show_post_types,
-					'ai_mode'         => $ai_mode,
+					'post_types'       => $post_types,
+					'show_post_types'  => $show_post_types,
+					'ai_mode'          => $ai_mode,
+					'show_search_hint' => true,
 				),
 				$instance
 			)

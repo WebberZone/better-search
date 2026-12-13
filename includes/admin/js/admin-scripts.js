@@ -101,8 +101,20 @@ jQuery(document).ready(
 
 		$(
 			function () {
-				$("#post-body-content").tabs(
+				const $dashboard = $("#post-body-content");
+				// The Settings API initializes its own tabs, including the URL fragment.
+				if ($dashboard.find("#bsearch-settings-form").length) {
+					return;
+				}
+				const $historyTabs = $dashboard.find("> .bsearch-history-tabs > li");
+				const $firstVisible = $historyTabs.find("a:visible").first().parent();
+				const initialTab = !window.location.hash && $firstVisible.length
+					? $historyTabs.index($firstVisible)
+					: null;
+
+				$dashboard.tabs(
 					{
+						active: initialTab,
 						create: function (event, ui) {
 							$(ui.tab.find("a")).addClass("nav-tab-active");
 						},

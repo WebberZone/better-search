@@ -11,7 +11,7 @@ class SearchAutocomplete {
 
     constructor(form) {
         this.form = form;
-        this.searchInput = form.querySelector('input[name="s"]');
+        this.searchInput = form.querySelector('input[name="s"], input[name="bsearch_q"]');
         this.submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
         this.selectedIndex = -1;
         this.debounceTimer = null;
@@ -94,6 +94,30 @@ class SearchAutocomplete {
     positionResults() {
         const inputRect = this.searchInput.getBoundingClientRect();
         const formRect = this.form.getBoundingClientRect();
+
+        if (this.form.matches('[data-bsearch-product-search="1"]')) {
+            const buttonRect = this.submitButton?.getBoundingClientRect();
+            const maxHeight = window.matchMedia('(max-width: 600px)').matches ? 150 : 200;
+            const adminBar = document.getElementById('wpadminbar');
+            const adminBarRect = adminBar?.getBoundingClientRect();
+            const adminBarInset = adminBar && adminBarRect && 'fixed' === window.getComputedStyle(adminBar).position && adminBarRect.top <= 0 && adminBarRect.bottom > 0 ? adminBarRect.bottom : 0;
+            const buttonBelow = buttonRect && buttonRect.top >= inputRect.bottom && buttonRect.left < inputRect.right && buttonRect.right > inputRect.left;
+            const belowTop = Math.max(inputRect.bottom + 4, adminBarInset + 4);
+            const spaceBelow = buttonBelow ? buttonRect.top - belowTop - 4 : window.innerHeight - belowTop - 8;
+            const spaceAbove = inputRect.top - adminBarInset - 8;
+            const placeAbove = buttonBelow && spaceBelow < maxHeight && spaceAbove >= 48;
+            const placeAfterButton = buttonBelow && spaceBelow < 48 && spaceAbove < 48 && buttonRect.bottom < window.innerHeight - 48;
+            const resultsTop = placeAfterButton ? buttonRect.bottom + 4 : belowTop;
+            const availableHeight = placeAfterButton ? window.innerHeight - resultsTop - 8 : placeAbove ? spaceAbove : spaceBelow;
+
+            this.resultsContainer.style.position = 'fixed';
+            this.resultsContainer.style.left = `${inputRect.left}px`;
+            this.resultsContainer.style.width = `${inputRect.width}px`;
+            this.resultsContainer.style.top = placeAbove ? 'auto' : `${resultsTop}px`;
+            this.resultsContainer.style.bottom = placeAbove ? `${window.innerHeight - inputRect.top + 4}px` : 'auto';
+            this.resultsContainer.style.maxHeight = `${Math.max(1, Math.min(maxHeight, availableHeight))}px`;
+            return;
+        }
         
         // Calculate position relative to form container
         const top = inputRect.bottom - formRect.top + 4; // 4px margin
@@ -151,6 +175,9 @@ class SearchAutocomplete {
         
         // Reposition results on window resize
         window.addEventListener('resize', this.positionResults.bind(this));
+        if (this.form.matches('[data-bsearch-product-search="1"]')) {
+            window.addEventListener('scroll', this.positionResults.bind(this), true);
+        }
     }
 
     /**
@@ -567,6 +594,7 @@ class SearchAutocomplete {
                 body: new URLSearchParams({
                     action: 'bsearch_live_search',
                     s: searchTerm,
+                    bsearch_woocommerce_search: this.form.dataset.bsearchProductSearch || '',
                     lang: bsearch_live_search.language || ''
                 }).toString()
             });

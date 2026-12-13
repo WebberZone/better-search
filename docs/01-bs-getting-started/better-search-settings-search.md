@@ -237,3 +237,7 @@ When enabled, no results are returned if the search query includes any banned wo
 
 Banned terms are also left out of the heatmaps and, in Better Search Pro, out of fuzzy search and "Did you mean" suggestions, including terms that were logged before they were banned.
 If Seamless mode is disabled, an error message is displayed. With Seamless mode enabled, a “Nothing found” message is shown (customizable via your theme).
+
+## WooCommerce Search mode *(Pro only)*
+
+Off by default. Turns on product-only searches in the `[[bsearch_woocommerce_search]]` form, including exact product and variation SKU matches. An exact SKU match appears before text matches and skips fuzzy matching for that query. This is the last setting on the Search tab and appears only while WooCommerce is active. Regular site search forms keep their current behavior. Turning this setting off disables the product form and SKU matching without changing other search settings. See [WooCommerce Search in Better Search Pro](https://webberzone.com/support/knowledgebase/better-search-woocommerce-search/).

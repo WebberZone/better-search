@@ -19,19 +19,30 @@ The chart plots the number of searches for each day in a date range. Enter a sta
 
 ## Historical searches
 
-The tabs under **Historical searches** cover **Today**, **Yesterday**, **Last 7 days**, **Last 14 days**, **Last 30 days** and **All time**. Each tab lists the most popular searches for the period, with a link to **View all popular searches** for the full list.
+The tabs under **Historical searches** cover **Today**, **Yesterday**, **Last 7 days**, **Last 14 days**, **Last 30 days** and **All time**. Each tab shows the period in bold at the top, as a date or date range. The **All time** tab shows "All time".
+
+Each tab has two sections.
+
+- **Popular searches** lists the most popular searches, with a **View all popular searches** link to the full list for the same dates.
+- **Searches with no results** counts the searches that returned nothing.
+
+With [Better Search Pro](https://webberzone.com/plugins/better-search/pro/), clicking a bar in the chart adds a tab for that day with the same two sections.
 
 ## Searches with no results
 
-Each tab ends with a **Searches with no results** section that counts the searches in that period that returned nothing. Use it to find content gaps, spelling variants and terms worth a redirect.
+This section counts the searches in the period that returned nothing. Use it to find content gaps, spelling variants and terms worth a redirect. When nothing was recorded, it says so for the period.
 
 The free plugin stores only a daily total in the `bsearch_no_results_daily` table. It does not store the search terms.
 
 ### Terms behind the count *(Pro only)*
 
-Better Search Pro also lists the top 20 search terms that returned no results for the period, with the number of searches for each. Each term links to the search results page on your site.
+Better Search Pro also lists up to 20 of the most frequent search terms that returned no results for the period, in a table of **Search term** and **Searches**. Each term links to the search results page on your site.
 
 Terms are recorded from the day Pro is activated. If a period contains no-result searches from before that, the count is shown and a note explains that the terms were not recorded. Pro stores one row for each term per day in the `bsearch_no_results` table, so the table grows with the number of distinct terms rather than with traffic.
+
+### View full Content gaps report *(Pro only)*
+
+Below the terms, users who can access the report see a **View full Content gaps report** link. It opens [Content gaps](https://webberzone.com/support/knowledgebase/better-search-ai-answers/#content-gaps) with the tab's date range already selected. The link appears when the **Content gaps** feature is on and the report is available. It is not shown on the network dashboard.
 
 On a multisite network, the network dashboard shows the same section across the network when **Network admin dashboard & stats** is on.
 

@@ -1542,3 +1542,76 @@ button .spinner {
 .bsearch-copy-button.copied {
     color: #00a32a;
 }
+
+.bsearch-history-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding-inline: 0;
+	margin-block-end: 0;
+}
+
+.bsearch-history-tabs li {
+	margin: 0;
+}
+
+.bsearch-history-tabs .nav-tab {
+	display: block;
+	float: none;
+	margin: 0 0 -1px;
+}
+
+.bsearch-history-tabs .nav-tab-active,
+.bsearch-history-tabs .nav-tab-active:hover,
+.bsearch-history-tabs .nav-tab-active:focus {
+	background: #fff;
+	border-block-end-color: #fff;
+	box-shadow: inset 0 3px #2271b1;
+}
+
+.bsearch-history-panel {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-block-start: 0;
+	padding: 0 16px 16px;
+}
+
+.bsearch-history-period {
+	background: #f6f7f7;
+	border-block-end: 1px solid #dcdcde;
+	color: #2c3338;
+	margin: 0 -16px 16px;
+	padding: 10px 16px;
+}
+
+.bsearch-history-summary h3 {
+	margin-block: 0 8px;
+}
+
+.bsearch-history-summary .widefat {
+	box-shadow: none;
+}
+
+.bsearch-history-summary .widefat :is(th, td) {
+	padding: 8px 10px;
+}
+
+.bsearch-history-summary .widefat td {
+	overflow-wrap: anywhere;
+}
+
+.bsearch-history-summary .widefat .num {
+	inline-size: 7em;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.bsearch-history-no-results {
+	border-block-start: 1px solid #dcdcde;
+	margin-block-start: 16px;
+	padding-block-start: 16px;
+}
+
+.bsearch-history-summary p:last-child {
+	margin-block-end: 0;
+}

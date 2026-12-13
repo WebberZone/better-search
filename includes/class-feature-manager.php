@@ -91,6 +91,10 @@ class Feature_Manager {
 				'setting' => 'enable_network_admin',
 				'default' => true,
 			),
+			'content_gaps'     => array(
+				'setting' => 'enable_content_gaps',
+				'default' => true,
+			),
 			'chart_drilldown'  => array(
 				'setting' => 'enable_chart_drilldown',
 				'default' => true,

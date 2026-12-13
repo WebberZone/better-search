@@ -186,6 +186,8 @@ function get_bsearch_form( $search_query = '', $args = array() ) {
 		'after'               => '',
 		'echo'                => false,
 		'aria_label'          => '',
+		'aria_describedby'    => '',
+		'show_search_hint'    => false,
 		'post_types'          => bsearch_get_option( 'post_types' ),
 		'any_post_type_label' => '',
 		'selected_post_types' => '',
@@ -209,10 +211,19 @@ function get_bsearch_form( $search_query = '', $args = array() ) {
 	$args = apply_filters( 'bsearch_form_args', $args );
 
 	// Ensure that the filtered arguments contain all required default values.
-	$args = array_merge( $defaults, $args );
+	$args        = array_merge( $defaults, $args );
+	$hint_option = bsearch_get_option( 'search_hint', '' );
+	$search_hint = ! empty( $args['show_search_hint'] ) && is_scalar( $hint_option ) ? sanitize_text_field( (string) $hint_option ) : '';
+	$hint_id     = '';
+	if ( '' !== $search_hint ) {
+		$hint_id = wp_unique_id( 'bsearch-search-hint-' );
+	}
 
 	// Build a string containing an aria-label to use for the search form.
-	$aria_label = $args['aria_label'] ? 'aria-label="' . esc_attr( $args['aria_label'] ) . '" ' : '';
+	$aria_label            = $args['aria_label'] ? 'aria-label="' . esc_attr( $args['aria_label'] ) . '" ' : '';
+	$existing_descriptions = is_string( $args['aria_describedby'] ) ? sanitize_text_field( $args['aria_describedby'] ) : '';
+	$describedby_value     = trim( $existing_descriptions . ' ' . $hint_id, " \n\r\t\v\0" );
+	$describedby           = '' !== $describedby_value ? ' aria-describedby="' . esc_attr( $describedby_value ) . '"' : '';
 
 	// Parse post_types.
 	$post_types          = wp_parse_slug_list( $args['post_types'] );
@@ -261,11 +272,12 @@ function get_bsearch_form( $search_query = '', $args = array() ) {
 		<form role="search" ' . $aria_label . 'method="get" class="bsearchform" action="' . esc_url( home_url( '/' ) ) . '">
 			<div class="bsearch-form-search-field">
 				<span class="screen-reader-text">' . _x( 'Search for:', 'label', 'better-search' ) . '</span>
-				<input type="search" class="bsearch-field search-field" placeholder="' . esc_attr_x( 'Search &hellip;', 'placeholder', 'better-search' ) . '" value="' . $search_query . '" name="s" />
+				<input type="search" class="bsearch-field search-field"' . $describedby . ' placeholder="' . esc_attr_x( 'Search &hellip;', 'placeholder', 'better-search' ) . '" value="' . $search_query . '" name="s" />
 			</div>
 			' . $select . '
 			<input type="submit" class="bsearch-submit searchsubmit search-submit" value="' . esc_attr_x( 'Search', 'submit button', 'better-search' ) . '" />
 		</form>
+		' . ( $hint_id ? '<p class="bsearch-search-hint" id="' . esc_attr( $hint_id ) . '">' . esc_html( $search_hint ) . '</p>' : '' ) . '
 	</div>
 	';
 

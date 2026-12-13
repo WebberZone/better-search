@@ -209,3 +209,20 @@ namespace WordPress\AiClient\Providers\Http\DTO {
 		}
 	}
 }
+
+namespace WordPress\AI\Stats {
+	if ( ! interface_exists( Stats_Provider_Interface::class ) ) {
+		interface Stats_Provider_Interface {
+			/** @return non-empty-string */
+			public function get_id(): string;
+
+			public function is_available(): bool;
+
+			/**
+			 * @param array{limit?: int, days?: int} $args Query arguments.
+			 * @return array<int, array{term: string, count: int}>|\WP_Error
+			 */
+			public function get_search_queries( array $args = array() );
+		}
+	}
+}
