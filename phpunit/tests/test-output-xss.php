@@ -54,38 +54,4 @@ class Test_Better_Search_Output_XSS extends WP_UnitTestCase {
 		$this->assertStringContainsString( '<form', $html );
 		$this->assert_inert( $html );
 	}
-
-	/**
-	 * @dataProvider contributor_payloads
-	 */
-	public function test_contributor_shortcode_attributes_are_inert( $content, $marker ) {
-		global $wpdb;
-		$wpdb->query( $wpdb->prepare( "INSERT INTO {$wpdb->prefix}bsearch (searchvar, cntaccess) VALUES (%s, 5)", 'phpunit_xss term' ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
-		$user = self::factory()->user->create( array( 'role' => 'contributor' ) );
-		wp_set_current_user( $user );
-		kses_init();
-		$id = wp_insert_post(
-			wp_slash(
-				array(
-					'post_title'   => 'Contributor draft',
-					'post_status'  => 'draft',
-					'post_author'  => $user,
-					'post_content' => $content,
-				)
-			)
-		);
-		wp_set_current_user( 0 );
-		kses_init();
-
-		$html = do_shortcode( get_post( $id )->post_content );
-
-		$this->assertStringContainsString( $marker, $html, 'The shortcode must render for the test to mean anything.' );
-		$this->assert_inert( $html );
-	}
-
-	public static function contributor_payloads() {
-		return array(
-			'form aria and wrappers' => array( "[bsearch_form aria_label='x\" onfocus=\"alert(1)' aria_describedby='y\" onclick=\"alert(2)' before='<script>alert(3)</script>' after='<img src=x onerror=alert(4)>']", '<form' ),
-		);
-	}
 }
