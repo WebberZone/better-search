@@ -2,6 +2,9 @@
 
 use WebberZone\Better_Search\Frontend\Media_Handler;
 
+/**
+ * @group security
+ */
 class Test_BSEARCH_Media_Security extends WP_UnitTestCase {
 
 	public function test_locked_content_and_attachment_images_are_not_exposed() {

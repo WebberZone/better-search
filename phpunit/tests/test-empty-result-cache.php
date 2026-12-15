@@ -4,6 +4,9 @@ declare( strict_types=1 );
 
 use WebberZone\Better_Search\Util\Cache;
 
+/**
+ * @group security
+ */
 class EmptyResultCacheTest extends WP_UnitTestCase {
 
 	private function search( array $args = array() ): Better_Search_Query {
