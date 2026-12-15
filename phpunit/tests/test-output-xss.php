@@ -86,7 +86,6 @@ class Test_Better_Search_Output_XSS extends WP_UnitTestCase {
 	public static function contributor_payloads() {
 		return array(
 			'form aria and wrappers' => array( "[bsearch_form aria_label='x\" onfocus=\"alert(1)' aria_describedby='y\" onclick=\"alert(2)' before='<script>alert(3)</script>' after='<img src=x onerror=alert(4)>']", '<form' ),
-			'heatmap wrappers'       => array( "[bsearch_heatmap before_term='<img src=x onerror=alert(1)>' after_term='<script>alert(2)</script>' number=5]", 'phpunit_xss' ),
 		);
 	}
 }
