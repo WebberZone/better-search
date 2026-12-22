@@ -132,6 +132,12 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 4.7.1 =
+
+**Fixed**
+
+* Date-sorted search results retain their relevance percentages.
+
 = 4.7.0 =
 
 Release date: 13 December 2026
