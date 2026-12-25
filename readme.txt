@@ -136,6 +136,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 **Fixed**
 
+* Deactivating or uninstalling the plugin keeps the FULLTEXT indexes used by Contextual Related Posts.
 * Date-sorted search results retain their relevance percentages.
 
 = 4.7.0 =
