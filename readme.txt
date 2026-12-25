@@ -134,6 +134,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 4.7.1 =
 
+**Added**
+
+* [Pro] Shared ECSI indexing configuration and warnings when both Pro plugins use the index.
+
 **Fixed**
 
 * Deactivating or uninstalling the plugin keeps the FULLTEXT indexes used by Contextual Related Posts.
