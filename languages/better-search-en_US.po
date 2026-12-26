@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: WebberZone\n"
 "Last-Translator: Ajay D'Souza\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-13T15:44:15+00:00\n"
+"PO-Revision-Date: 2026-12-26T19:27:24+00:00\n"
 "POT-Creation-Date: 2026-03-24T14:17:36+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Better Search\n"
@@ -632,7 +632,7 @@ msgid "Exclude bots from search tracking"
 msgstr ""
 
 #: includes/admin/class-settings.php:440
-msgid "Do not add searches from known crawler and script user agents to popular searches."
+msgid "Do not add searches from known crawler and script user agents, or vulnerability scanner payloads, to popular searches."
 msgstr ""
 
 #: includes/admin/class-settings.php:446
@@ -1957,7 +1957,7 @@ msgstr ""
 
 #: includes/admin/class-tools-page.php:443
 #: includes/admin/class-tools-page.php:452
-#: includes/class-db.php:345
+#: includes/class-db.php:366
 msgid "Installed"
 msgstr ""
 
@@ -2237,18 +2237,18 @@ msgctxt "Comma-separated list of search stopwords in your language"
 msgid "about,an,are,as,at,be,by,com,for,from,how,in,is,it,of,on,or,that,the,this,to,was,what,when,where,who,will,with,www"
 msgstr ""
 
-#: includes/class-db.php:346
+#: includes/class-db.php:367
 msgid "Not Installed"
 msgstr ""
 
 #. translators: 1: Site number, 2: Error message
-#: includes/class-db.php:880
+#: includes/class-db.php:901
 #, php-format
 msgid "Database backup failed on site %1$s. Error message: %2$s"
 msgstr ""
 
 #. translators: 1: Site number, 2: Error message
-#: includes/class-db.php:896
+#: includes/class-db.php:917
 #, php-format
 msgid "Database insert failed on site %1$s. Error message: %2$s"
 msgstr ""
