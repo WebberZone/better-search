@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T05:27:00+00:00\n"
+"POT-Creation-Date: 2026-12-26T19:27:24+00:00\n"
 "Project-Id-Version: Better Search 4.7.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/better-search\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ecsi-release-bs-free\n"
 "X-Domain: better-search\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -626,7 +626,7 @@ msgid "Exclude bots from search tracking"
 msgstr ""
 
 #: includes/admin/class-settings.php:440
-msgid "Do not add searches from known crawler and script user agents to popular searches."
+msgid "Do not add searches from known crawler and script user agents, or vulnerability scanner payloads, to popular searches."
 msgstr ""
 
 #: includes/admin/class-settings.php:446

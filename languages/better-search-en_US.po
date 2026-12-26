@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: WebberZone\n"
 "Last-Translator: Ajay D'Souza\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-25T05:27:00+00:00\n"
+"PO-Revision-Date: 2026-12-26T19:27:24+00:00\n"
 "POT-Creation-Date: 2026-03-24T14:17:36+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Better Search\n"
@@ -632,7 +632,7 @@ msgid "Exclude bots from search tracking"
 msgstr ""
 
 #: includes/admin/class-settings.php:440
-msgid "Do not add searches from known crawler and script user agents to popular searches."
+msgid "Do not add searches from known crawler and script user agents, or vulnerability scanner payloads, to popular searches."
 msgstr ""
 
 #: includes/admin/class-settings.php:446
