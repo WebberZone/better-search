@@ -221,7 +221,7 @@ class Tracker {
 		global $bsearch_error;
 		$banned_term = isset( $bsearch_error ) && $bsearch_error instanceof \WP_Error && in_array( 'bsearch_banned', $bsearch_error->get_error_codes(), true );
 
-		if ( '' !== $search_query && ! $banned_term && mb_strlen( $search_query ) <= 100 && self::should_track() && ! self::is_rate_limited() ) {
+		if ( '' !== $search_query && ! $banned_term && mb_strlen( $search_query ) <= 100 && ! ( \bsearch_get_option( 'no_bots' ) && self::is_attack_string( $search_query ) ) && self::should_track() && ! self::is_rate_limited() ) {
 			$bst = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 				$wpdb->prepare(
 					"INSERT INTO $table_name (searchvar, cntaccess) VALUES (%s, 1) ON DUPLICATE KEY UPDATE cntaccess = cntaccess + 1", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -258,6 +258,49 @@ class Tracker {
 		 * @param string $search_query  Search query.
 		 */
 		return apply_filters( 'bsearch_update_count', $str, $search_query );
+	}
+
+	/**
+	 * Whether a term is a vulnerability scanner payload, left untracked when bots are excluded.
+	 *
+	 * @since 4.7.1
+	 *
+	 * @param string $term Cleaned search term.
+	 * @return bool Whether the term matches a known attack pattern.
+	 */
+	public static function is_attack_string( $term ) {
+		/**
+		 * Filter the patterns that keep a search term out of the popular searches.
+		 *
+		 * @since 4.7.1
+		 *
+		 * @param string[] $patterns Regular expressions matched against the search term.
+		 */
+		$patterns = apply_filters(
+			'bsearch_attack_string_patterns',
+			array(
+				'#(?:\.\.[\\\\/]+){2,}#',
+				'#/etc/(?:passwd|shells)|windows[\\\\/]+win\.ini#i',
+				'#javascript\s*:[^\s(]*\(#i',
+				'#bxss\.me|\$\{IFS\}|nslookup\s+-q#i',
+				'#(?:print\(md5|response\.write|base64_decode)\s*\(#i',
+				'#(?:\{\{|[$\#]\{)\s*\d+\s*[*+]\s*\d+|\$\{jndi:#i',
+				'#(?:\.{2,}/+){2,}|etc[\\\\/]*(?:passwd|hosts\b)|2fetc2f|^\.\./\d+$#i',
+				'#^\s*[|;&]|^`[^`]*`$|^\$\([^)]*\)$|@@version#',
+				'#php://filter|data:[\w/+-]*;base64,|169\.254\.169\.254#i',
+				'#<\s*script|scriptalert|<[^>]+\son\w+\s*=|alert\(document\.#i',
+				'#^[^\p{L}\p{N}]{3,}$|^[\'"]>#u',
+				'#([()\'"])\1{9}#',
+			)
+		);
+
+		foreach ( (array) $patterns as $pattern ) {
+			if ( preg_match( $pattern, $term ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**

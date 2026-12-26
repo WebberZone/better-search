@@ -134,6 +134,11 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 4.7.1 =
 
+**Changed**
+
+* "Exclude bots from search tracking" now also skips vulnerability scanner payloads.
+* [Pro] Ask AI rejects vulnerability scanner payloads before contacting the AI provider.
+
 **Fixed**
 
 * Date-sorted search results retain their relevance percentages.

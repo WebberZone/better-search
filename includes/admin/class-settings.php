@@ -437,7 +437,7 @@ class Settings {
 			'no_bots'                => array(
 				'id'      => 'no_bots',
 				'name'    => esc_html__( 'Exclude bots from search tracking', 'better-search' ),
-				'desc'    => esc_html__( 'Do not add searches from known crawler and script user agents to popular searches.', 'better-search' ),
+				'desc'    => esc_html__( 'Do not add searches from known crawler and script user agents, or vulnerability scanner payloads, to popular searches.', 'better-search' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
