@@ -136,7 +136,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 **Added**
 
-* [Pro] Shared ECSI indexing configuration and warnings when both Pro plugins use the index.
+* [Pro] Shared ECSI indexing configuration on both Tools pages when the Pro plugins use the index.
 
 **Changed**
 
@@ -177,4 +177,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 4.7.1 =
-Improves search tracking and shared indexing. Pro users running Contextual Related Posts can choose a shared indexing configuration in Tools.
+Improves search tracking and shared indexing. Pro users running Contextual Related Posts can choose a shared indexing configuration from either plugin’s Tools page, then run a normal reindex.

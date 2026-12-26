@@ -19,6 +19,12 @@ The Status section reports the installed and current database versions, whether 
 
 Better Search Pro also shows the custom search index and AI question-log tables when those modules are available. Use this information when troubleshooting search, indexing, or recorded-question problems.
 
+## Reindex Custom Tables *(Pro only)*
+
+Use this section to rebuild the ECSI index. When Contextual Related Posts Pro and Better Search Pro both enable ECSI on a site, this section and **Tools → Related Posts Tools → Custom Tables** show the same **Shared ECSI indexing configuration**. Review the configured fields and any mismatch warning, stop any running reindex, select a plugin, and save. Run a normal reindex afterwards; saving alone does not rewrite existing rows. Indexed custom-field text can affect matches in either plugin, and the field lists are not automatically combined.
+
+On multisite, choose a configuration on each site's Tools page. Network Admin provides guidance, and a network reindex uses each site's selection. For default behavior and upgrade guidance, see [Efficient Content Storage and Indexing](https://webberzone.com/support/knowledgebase/efficient-content-storage-and-indexing/).
+
 ## Clear cache
 
 Click **Clear cache** to remove cached Better Search results. Saving the settings page also clears this cache.
