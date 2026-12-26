@@ -98,18 +98,23 @@ function bsearch_delete_data() {
 	delete_option( 'bsearch_show_wizard' );
 
 	// Delete custom tables options.
-	delete_option( 'wz_posts_custom_tables_ready' );
+	if ( ! Db::has_index_partner( true ) ) {
+		delete_option( 'wz_posts_custom_tables_ready' );
+	}
 	delete_option( 'bsearch_last_reindex_result' );
 
 	// Drop custom tables if they exist and uninstall is enabled.
 	if ( ! empty( $settings['uninstall_tables'] ) && class_exists( 'WebberZone\\Better_Search\\Pro\\Custom_Tables\\Table_Manager' ) ) {
 		$table_manager = new \WebberZone\Better_Search\Pro\Custom_Tables\Table_Manager();
-		$table_manager->drop_tables();
-		delete_option( \WebberZone\Better_Search\Pro\Custom_Tables\Table_Manager::$db_version_option );
+		if ( true === $table_manager->drop_tables() ) {
+			delete_option( \WebberZone\Better_Search\Pro\Custom_Tables\Table_Manager::$db_version_option );
+		}
 	}
 
 	// Delete fulltext indexes.
-	Db::delete_fulltext_indexes();
+	if ( ! Db::has_index_partner() ) {
+		Db::delete_fulltext_indexes();
+	}
 
 	// Drop fuzzy functions.
 	$wpdb->query( 'DROP FUNCTION IF EXISTS wz_levenshtein' ); //phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.DirectQuery

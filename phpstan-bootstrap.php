@@ -46,7 +46,8 @@ namespace WebberZone\Better_Search\Pro\Custom_Tables {
 			public function get_indexing_percentage( int $blog_id = 0 ) { return 0; } // phpcs:ignore
 			public function get_content_count( int $blog_id = 0 ): int { return 0; } // phpcs:ignore
 			public function get_post_count( int $blog_id = 0 ): int { return 0; } // phpcs:ignore
-			public function drop_tables(): void {} // phpcs:ignore
+			/** @return true|\WP_Error */
+			public function drop_tables() { return true; } // phpcs:ignore
 		}
 		class Custom_Tables_Admin { // phpcs:ignore
 			public \WebberZone\Better_Search\Pro\Custom_Tables\Table_Manager $table_manager; // phpcs:ignore

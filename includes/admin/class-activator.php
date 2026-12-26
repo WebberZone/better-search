@@ -145,7 +145,7 @@ class Activator {
 		wp_clear_scheduled_hook( 'bsearch_ai_cleanup_log' );
 		$settings = get_option( 'bsearch_settings' );
 
-		if ( ! empty( $settings['uninstall_indices_deactivate'] ) ) {
+		if ( ! empty( $settings['uninstall_indices_deactivate'] ) && ! Db::has_index_partner() ) {
 			Db::delete_fulltext_indexes();
 			delete_option( 'bsearch_db_version' );
 		}

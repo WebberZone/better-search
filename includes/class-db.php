@@ -147,6 +147,27 @@ class Db {
 	}
 
 	/**
+	 * Check for Contextual Related Posts across the installation, including inactive copies.
+	 *
+	 * @since 4.7.1
+	 *
+	 * @param bool $pro_only Check only for the Pro edition that shares wz_posts.
+	 */
+	public static function has_index_partner( bool $pro_only = false ): bool {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		foreach ( get_plugins() as $file => $plugin ) {
+			if ( 'contextual-related-posts-pro/contextual-related-posts.php' === $file || 'Contextual Related Posts Pro' === $plugin['Name'] || ( ! $pro_only && 'Contextual Related Posts' === $plugin['Name'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * Delete the FULLTEXT index.
 	 *
 	 * @since 4.2.0
