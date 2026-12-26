@@ -176,5 +176,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.7.0 =
-Share on-site search statistics with WordPress AI by opting in. Pro adds article ideas to Content gaps and a dedicated WooCommerce search form with exact SKU matching.
+= 4.7.1 =
+Improves search tracking and shared indexing. Pro users running Contextual Related Posts can choose a shared indexing configuration in Tools.
