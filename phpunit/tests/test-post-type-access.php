@@ -6,6 +6,8 @@ use WebberZone\Better_Search\Util\Cache;
 
 /**
  * Front-end search must not expose revisions, internal post types or attachments of hidden parents.
+ *
+ * @group security
  */
 class PostTypeAccessTest extends WP_UnitTestCase {
 

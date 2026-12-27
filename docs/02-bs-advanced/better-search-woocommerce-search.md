@@ -49,6 +49,6 @@ Product search and live suggestion caches are cleared when a product, variation,
 ## Troubleshooting
 
 - If the form is missing, confirm that WooCommerce and Better Search Pro are active, **Shortcodes** is on and **WooCommerce Search mode** is checked.
-- If a product is found by SKU but not by name or attribute and you use ECSI, check the index status and reindex product content from [Tools](https://webberzone.com/support/knowledgebase/better-search-tools/).
+- If a product is found by SKU but not by name or attribute and you use ECSI, check the index status and reindex product content from [Tools](https://webberzone.com/support/knowledgebase/better-search-tools/). If both Pro plugins use ECSI, review the selected shared configuration and its product attribute settings before rebuilding.
 - If an exact SKU returns nothing, check that the product is published and visible in search. For a variation, confirm it is enabled and in stock when out-of-stock items are hidden.
 - To undo the setup, remove the shortcode and turn off **WooCommerce Search mode**. Other search settings stay as they were.

@@ -288,11 +288,11 @@ wp bsearch ecsi reindex --force
 wp bsearch ecsi reindex --batch-size=50 --post-type=post,page
 ```
 
-Indexes published posts into the custom tables.
+Indexes published posts into the custom tables. When both Pro plugins index the same site, the command uses the saved shared indexing configuration. If no configuration is selected, it warns that this rebuild can replace content indexed by the other plugin. Choose a configuration on either Tools page first.
 
 Options:
 
-- `--force`: Empty the tables before reindexing
+- `--force`: Clear indexed rows before reindexing. This is blocked when Contextual Related Posts Pro is installed; use a normal reindex instead.
 - `--batch-size=<size>`: Posts processed per batch, from 1 to 1000. Default: 100
 - `--post-type=<types>`: Comma-separated post types to index. Default: all public post types
 - `--dry-run`: Show what would be indexed without making changes
@@ -309,7 +309,7 @@ wp bsearch ecsi create --dry-run
 wp bsearch ecsi drop --force
 ```
 
-`create` creates the custom tables; `--dry-run` shows what would be created. `drop` permanently deletes the custom tables and asks for confirmation unless `--force` is supplied.
+`create` creates the custom tables; `--dry-run` shows what would be created. `drop` permanently deletes the custom tables and asks for confirmation unless `--force` is supplied. Dropping the table is blocked when Contextual Related Posts Pro is installed, including when `--force` is supplied.
 
 ### Settings
 

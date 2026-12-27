@@ -1,11 +1,10 @@
-# AGENTS.md
+# CLAUDE.md
 
 Guidance for AI coding agents working in this repository.
 
 ## Response Rules
 
 - Return only the changed function or section, not the full file
-- No explanation unless asked
 - No out-of-scope suggestions
 - Skip preamble and trailing summaries
 
@@ -37,7 +36,7 @@ Activating either plugin auto-deactivates the other; both share text domain `bet
 
 Namespace: `WebberZone\Better_Search`. Prefix: `bsearch`. Requires WordPress 6.9+, PHP 7.4+.
 
-Versions: `readme.txt`'s `Stable tag` is the released version; `BETTER_SEARCH_VERSION` in `better-search.php` is the working version — use it for new `@since` tags. If the working version equals `Stable tag`, it is already released — don't use it for new work. Follow the root versioning rule: next `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features, never `X+1.0.0` ([../AGENTS.md](../AGENTS.md#versioning)).
+Versions: `readme.txt`'s `Stable tag` is the released version; `BETTER_SEARCH_VERSION` in `better-search.php` is the working version — use it for new `@since` tags. If the working version equals `Stable tag`, it is already released — don't use it for new work. Follow the root versioning rule: next `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features, never `X+1.0.0` (see the `webberzone-release` skill).
 
 Pro-only code lives exclusively in `includes/pro/`, declared as `@fs_premium_only /includes/pro/` in the plugin header; all files outside it are identical in the two repos.
 
@@ -93,7 +92,7 @@ The copy list is derived from `composer.lock`'s non-dev `packages`, so adding a 
 
 A missing directory, an unreadable lock, or an empty derived list is a hard `exit 1`, never a warning: a warning ships a silently broken zip.
 
-Verify a change by building the zip and loading the classes from the extracted tree, not by reading the script. `composer zip` runs `composer install --no-dev`, so follow it with a plain `composer install` to restore dev dependencies.
+Verify a change to `build-zip.sh` or the runtime dependencies by building the zip and loading the classes from the extracted tree, not by reading the script. `composer zip` runs `composer install --no-dev`, so follow it with a plain `composer install` to restore dev dependencies.
 
 ## Architecture
 
@@ -133,7 +132,7 @@ Both plugins include a `bsearch_deactivate_other_instances()` function (in-file,
 
 ### Admin (`includes/admin/`)
 
-- **`Settings`** — Settings page (`bsearch_options_page`); tabs for General, Search, Output, Heatmap, etc. Uses the WebberZone Settings API framework in `includes/admin/settings/` (`Settings_API`, `Settings_Form`, `Settings_Sanitize`, `Metabox_API`, `Settings_Wizard_API`).
+- **`Settings`** — Settings page (`bsearch_options_page`); tabs for Features, General, Performance, Search, Redirects, Output and Heatmap. Uses the WebberZone Settings API framework in `includes/admin/settings/` (`Settings_API`, `Settings_Form`, `Settings_Sanitize`, `Metabox_API`, `Settings_Wizard_API`).
 - **`Dashboard`** / **`Dashboard_Widgets`** — Search statistics dashboard page; tabs support custom CSS classes and hide attributes, extensible via the `bsearch_admin_dashboard_tabs` filter.
 - **`Statistics`** / **`Statistics_Table`** — Search query log table.
 - **`Tools_Page`** — Utility actions (reindex, reset stats, etc.).
@@ -155,13 +154,17 @@ Both plugins include a `bsearch_deactivate_other_instances()` function (in-file,
 
 ### Pro Components (`includes/pro/`) [PRO ONLY]
 
-- **`Pro`** (`class-pro.php`) — Top-level pro orchestrator, instantiated as `Main::$pro`. Wires together all pro subsystems and registers additional hooks on `better_search_query_*` filters. Also handles minimum relevance threshold (`set_min_relevance`), LIKE fallback when FULLTEXT returns 0 results (`like_fallback_search`), "Did you mean" spelling suggestions (`suggest_did_you_mean`, registered at a later priority than `like_fallback_search` on the same `better_search_query_the_posts` filter so it isn't skipped by that method's early returns), slug search (`add_custom_clauses`), front/posts page exclusion (`exclude_special_pages` via `bsearch_exclude_post_ids` filter), and REST API search integration.
+- **`Pro`** (`class-pro.php`) — Top-level pro orchestrator, instantiated as `Main::$pro`. Wires together all pro subsystems and registers additional hooks on `better_search_query_*` filters. Also handles minimum relevance threshold (`set_min_relevance`), LIKE fallback when FULLTEXT returns 0 results (`like_fallback_search`), slug search (`add_custom_clauses`), front/posts page exclusion (`exclude_special_pages` via `bsearch_exclude_post_ids` filter), and REST API search integration.
 
 - **`Query_Modifier`** (`class-query-modifier.php`) — Extends the core query via filter hooks (`better_search_query_posts_fields`, `_join`, `_where_match`, `_groupby`, `_orderby_clauses`): custom table JOIN, cornerstone posts pinning (`the_posts` filter), max execution time hint, and additional `ORDER BY` clause control.
 
 - **`Fuzzy_Search`** (`class-fuzzy-search.php`) — Creates MySQL stored functions (`wz_phrase_similarity_soundex`, `wz_phrase_similarity_levenshtein`, `wz_levenshtein`) for phonetic/similarity matching and exposes `get_fuzzy_score_sql()`, which `Query_Modifier` injects into the FULLTEXT `posts_fields` / `posts_where_match` clauses. Shows an admin notice if the fuzzy index is missing. Also exposes `get_did_you_mean_suggestion()`, the search-log-corpus lookup for "Did you mean" (first-letter + length-window prefilter, then `wz_levenshtein` — not `SOUNDEX()`, which rejects some single-edit typos it should catch).
 
 - **`Spell_Dictionary`** (`class-spell-dictionary.php`) — Content-index corpus for "Did you mean": a `wp_bsearch_dictionary` table (word, frequency) built from published post titles + public taxonomy term names, rebuilt twicedaily via cron and on activation, kept additive-fresh via `save_post`. Same prefilter + `wz_levenshtein` lookup as `Fuzzy_Search`; used as the second-tier corpus when the search log has no match.
+
+- **`Did_You_Mean`** (`class-did-you-mean.php`) — Owns the "Did you mean" flow on `better_search_query_the_posts` (priority 20, after `Pro::like_fallback_search`). Resolves each zero-result token through `Fuzzy_Search` → `Spell_Dictionary` → optional enchant, then sets `$query->did_you_mean` (Suggest mode) or re-queries with the corrected phrase (Auto-correct mode).
+
+- **`Search_Redirects`** (`class-search-redirects.php`) — Redirects a matched search keyword to a post, page or URL. Hooks `template_redirect` (query resolved, nothing output yet); exact-match rules run before contains-match. `destination_post` wins over `destination_url` with no fallback if unresolved. Off-site redirects add only that host to `allowed_redirect_hosts`; disable via `add_filter( 'bsearch_allow_offsite_redirect', '__return_false' )` (recommended on Multisite). No JS tracker fires on redirect, so the hit is recorded via `Tracker::update_count()`. `?bsearch_no_redirect=1` bypasses redirection for testing. Pro upgrades `destination_post` to a Tom Select lookup (`bsearch_settings_redirects` filter).
 
 - **`Multisite_Search`** (`class-multisite-search.php`) — Cross-site search across multiple blogs in a WordPress Multisite network. Uses `Custom_Tables\Posts_Search` to query across sites.
 
@@ -173,11 +176,11 @@ Both plugins include a `bsearch_deactivate_other_instances()` function (in-file,
 
 - **`No_Result_Terms`** (`class-no-result-terms.php`) — Records *which* terms returned no results (`bsearch_no_results`, one row per term per day) by hooking `bsearch_no_result_search`, and adds the top-20 list under the free count on the dashboard, the day drill-down and the network dashboard (`bsearch_dashboard_no_result_details` / `bsearch_dashboard_no_result_count`).
 
-- **`Admin`** (`class-admin.php`) — Pro-specific admin additions (extra settings sections, tools). Includes dashboard chart drill-down: click a bar in the daily searches chart to view top 20 popular searches for that day (`bsearch_get_day_searches` AJAX action). Enqueues `includes/pro/js/chart-interactions.js` for Chart.js click/hover/tooltip handling.
+- **`Admin`** (`class-admin.php`) — Pro admin additions. Dashboard chart drill-down: click a bar to view top searches for that day (`bsearch_get_day_searches` AJAX, enqueues `chart-interactions.js`). Owns the redirect destination post lookup (`bsearch_destination_post_search` AJAX, admin-only, nonce + `manage_options`). Reuses the Settings API's Tom Select assets via a separate localised object (`window.BSEARCHREDIRECTSTomSelectSettings`, `data-wp-prefix="BSEARCHREDIRECTS"`) instead of the shared one, so saved post IDs preload with titles.
 
 - **`Network`** (`network/`) — Multisite network admin pages. `Dashboard` registers a network-admin dashboard page and reuses the base `Admin\Dashboard` internally. `Statistics` reuses `Statistics_Table` to display cross-network search stats under the network admin menu.
 
-- **`CLI`** (`cli/`) — WP-CLI integration. `CLI_Manager` registers all subcommands under the `bsearch` top-level command. Subcommands: `search`, `cache`, `db`, `stats`, `settings`, `ecsi`, `status`, `stopwords`. All extend `Base_Command`. The `ecsi` command manages the custom index table (create/reindex/delete).
+- **`CLI`** (`cli/`) — WP-CLI integration. `CLI_Manager` registers all subcommands under the `bsearch` top-level command. Subcommands: `search`, `cache`, `db`, `stats`, `settings`, `ecsi`, `status`, `stopwords`, `ai`, `ai cache`, `ai gaps`. All extend `Base_Command`. The `ecsi` command manages the custom index table (create/reindex/delete).
 
 ### Pro Settings
 
@@ -208,9 +211,10 @@ Pro settings are added to the existing `bsearch_settings` option; `Pro\Admin` re
 | Dashboard chart drill-down | No | Yes (`Pro\Admin` AJAX) |
 | InnoDB conversion tool | No | Yes (`Table_Manager`) |
 | Scheduled index reconciliation | No | Yes (`Sync_Manager` cron) |
-| WP-CLI commands | No | Yes (`CLI_Manager`, 8 subcommands incl. `ecsi`) |
+| WP-CLI commands | No | Yes (`CLI_Manager`) |
 | Network admin dashboard & stats | No | Yes (`Network\Dashboard`, `Network\Statistics`) |
-| "Did you mean" spelling suggestions | No | Yes (`Pro::suggest_did_you_mean`, `Fuzzy_Search`, `Spell_Dictionary`) |
+| "Did you mean" spelling suggestions | No | Yes (`Did_You_Mean`, `Fuzzy_Search`, `Spell_Dictionary`) |
+| Search redirects (keyword → page/URL) | No | Yes (`Search_Redirects`) |
 | No-result searches | Daily count only (`No_Results`) | Terms, day drill-down, network totals (`No_Result_Terms`) |
 
 **WordPress.org rule for free/Pro splits.** Free must never hold data or a capability that it caps or hides to sell Pro (guidelines 5 and 9: no artificial limits then upsell, no implying payment unlocks something included). Split by capability instead: free does a smaller thing completely, Pro adds code that free does not contain. Upgrade prompts stay inline on the plugin's own pages (guideline 11).

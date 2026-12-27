@@ -1962,14 +1962,14 @@ class Better_Search_Core_Query extends \WP_Query {
 		$is_relevance_ordered = empty( $orderby ) || in_array( $orderby, array( 'relevance', 'relatedness' ), true );
 		$paged                = max( 1, (int) $query->get( 'paged' ) );
 
-		// SQL-level topscore is required for min_relevance filtering, and for direct paged relevance display when page-1 topscore is unavailable.
+		// SQL-level topscore is required for min_relevance filtering, date-ordered relevance display, and direct paged relevance display when page-1 topscore is unavailable.
 		if ( (int) $min_relevance < 1 ) {
-			if ( ! $display_relevance || ! $is_relevance_ordered || $paged <= 1 ) {
+			if ( ! $display_relevance || ( $is_relevance_ordered && $paged <= 1 ) ) {
 				return $request;
 			}
 
-			// Cache enabled: try to serve topscore from the page-1 cache entry.
-			if ( ! empty( $this->query_args['cache'] ) ) {
+			// Relevance ordering can reuse the page-1 cache entry; date ordering must calculate its own topscore.
+			if ( $is_relevance_ordered && ! empty( $this->query_args['cache'] ) ) {
 				$ts_cache_key = $this->get_cache_key( $query, 'ts' );
 				$cached_ts    = Cache::get( $ts_cache_key );
 				if ( false !== $cached_ts ) {

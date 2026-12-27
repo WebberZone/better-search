@@ -5,7 +5,6 @@ Guidance for Claude Code (claude.ai/code) working in this repository.
 ## Response Rules
 
 - Return only the changed function or section, not the full file
-- No explanation unless asked
 - No out-of-scope suggestions
 - Skip preamble and trailing summaries
 
@@ -37,7 +36,7 @@ Activating either plugin auto-deactivates the other; both share text domain `bet
 
 Namespace: `WebberZone\Better_Search`. Prefix: `bsearch`. Requires WordPress 6.9+, PHP 7.4+.
 
-Versions: `readme.txt`'s `Stable tag` is the released version; `BETTER_SEARCH_VERSION` in `better-search.php` is the working version — use it for new `@since` tags. If the working version equals `Stable tag`, it is already released — don't use it for new work. Follow the root versioning rule: next `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features, never `X+1.0.0` ([../CLAUDE.md](../CLAUDE.md#versioning)).
+Versions: `readme.txt`'s `Stable tag` is the released version; `BETTER_SEARCH_VERSION` in `better-search.php` is the working version — use it for new `@since` tags. If the working version equals `Stable tag`, it is already released — don't use it for new work. Follow the root versioning rule: next `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features, never `X+1.0.0` (see the `webberzone-release` skill).
 
 Pro-only code lives exclusively in `includes/pro/`, declared as `@fs_premium_only /includes/pro/` in the plugin header; all files outside it are identical in the two repos.
 
@@ -93,7 +92,7 @@ The copy list is derived from `composer.lock`'s non-dev `packages`, so adding a 
 
 A missing directory, an unreadable lock, or an empty derived list is a hard `exit 1`, never a warning: a warning ships a silently broken zip.
 
-Verify a change by building the zip and loading the classes from the extracted tree, not by reading the script. `composer zip` runs `composer install --no-dev`, so follow it with a plain `composer install` to restore dev dependencies.
+Verify a change to `build-zip.sh` or the runtime dependencies by building the zip and loading the classes from the extracted tree, not by reading the script. `composer zip` runs `composer install --no-dev`, so follow it with a plain `composer install` to restore dev dependencies.
 
 ## Architecture
 
@@ -181,7 +180,7 @@ Both plugins include a `bsearch_deactivate_other_instances()` function (in-file,
 
 - **`Network`** (`network/`) — Multisite network admin pages. `Dashboard` registers a network-admin dashboard page and reuses the base `Admin\Dashboard` internally. `Statistics` reuses `Statistics_Table` to display cross-network search stats under the network admin menu.
 
-- **`CLI`** (`cli/`) — WP-CLI integration. `CLI_Manager` registers all subcommands under the `bsearch` top-level command. Subcommands: `search`, `cache`, `db`, `stats`, `settings`, `ecsi`, `status`, `stopwords`. All extend `Base_Command`. The `ecsi` command manages the custom index table (create/reindex/delete).
+- **`CLI`** (`cli/`) — WP-CLI integration. `CLI_Manager` registers all subcommands under the `bsearch` top-level command. Subcommands: `search`, `cache`, `db`, `stats`, `settings`, `ecsi`, `status`, `stopwords`, `ai`, `ai cache`, `ai gaps`. All extend `Base_Command`. The `ecsi` command manages the custom index table (create/reindex/delete).
 
 ### Pro Settings
 
@@ -212,7 +211,7 @@ Pro settings are added to the existing `bsearch_settings` option; `Pro\Admin` re
 | Dashboard chart drill-down | No | Yes (`Pro\Admin` AJAX) |
 | InnoDB conversion tool | No | Yes (`Table_Manager`) |
 | Scheduled index reconciliation | No | Yes (`Sync_Manager` cron) |
-| WP-CLI commands | No | Yes (`CLI_Manager`, 8 subcommands incl. `ecsi`) |
+| WP-CLI commands | No | Yes (`CLI_Manager`) |
 | Network admin dashboard & stats | No | Yes (`Network\Dashboard`, `Network\Statistics`) |
 | "Did you mean" spelling suggestions | No | Yes (`Did_You_Mean`, `Fuzzy_Search`, `Spell_Dictionary`) |
 | Search redirects (keyword → page/URL) | No | Yes (`Search_Redirects`) |

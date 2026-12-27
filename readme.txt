@@ -2,7 +2,7 @@
 Contributors: webberzone, Ajay
 Tags: search, Better Search, related search, relevant search, relevance
 Donate link: https://wzn.io/donate-wz
-Stable tag: 4.7.0
+Stable tag: 4.7.1
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -132,6 +132,22 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 4.7.1 =
+
+**Added**
+
+* [Pro] Shared ECSI indexing configuration on both Tools pages when the Pro plugins use the index.
+
+**Changed**
+
+* "Exclude bots from search tracking" now also skips vulnerability scanner payloads.
+* [Pro] Ask AI rejects vulnerability scanner payloads before contacting the AI provider.
+
+**Fixed**
+
+* Deactivating or uninstalling the plugin keeps the FULLTEXT indexes used by Contextual Related Posts.
+* Date-sorted search results retain their relevance percentages.
+
 = 4.7.0 =
 
 Release date: 13 December 2026
@@ -160,5 +176,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.7.0 =
-Share on-site search statistics with WordPress AI by opting in. Pro adds article ideas to Content gaps and a dedicated WooCommerce search form with exact SKU matching.
+= 4.7.1 =
+Improves search tracking and shared indexing. Pro users running Contextual Related Posts can choose a shared indexing configuration from either plugin’s Tools page, then run a normal reindex.

@@ -163,5 +163,30 @@ install_db() {
 	mysqladmin create $DB_NAME --user="$DB_USER" --password="$DB_PASS"$EXTRA
 }
 
+# Install WooCommerce so the WooCommerce search tests run. Set SKIP_WOOCOMMERCE=1 to skip it.
+install_woocommerce() {
+	if [ "${SKIP_WOOCOMMERCE:-}" = "1" ]; then
+		return 0
+	fi
+
+	local plugins_dir
+	plugins_dir="$(echo "$WP_CORE_DIR" | sed "s:/\+$::")/wp-content/plugins"
+	if [ -f "$plugins_dir/woocommerce/woocommerce.php" ]; then
+		return 0
+	fi
+
+	local archive_file
+	archive_file=$(mktemp)
+	if ! retry_run curl -sSL --fail https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip -o "$archive_file"; then
+		rm -f "$archive_file"
+		return 1
+	fi
+
+	mkdir -p "$plugins_dir"
+	unzip -q "$archive_file" -d "$plugins_dir"
+	rm -f "$archive_file"
+}
+
 install_wp_and_test_suite
+install_woocommerce
 install_db
