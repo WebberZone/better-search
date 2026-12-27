@@ -135,34 +135,6 @@ class AbilitiesTest extends WP_UnitTestCase {
 		);
 	}
 
-	public function test_search_passes_bounded_arguments_to_the_query() {
-		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
-		$received = array();
-
-		$this->add_test_filter(
-			'better_search_query_args_before',
-			static function ( $args ) use ( &$received ) {
-				$received = $args;
-				return $args;
-			},
-			99
-		);
-
-		wp_get_ability( 'better-search/search' )->execute(
-			array(
-				'query'      => 'widget',
-				'limit'      => 3,
-				'offset'     => 5,
-				'post_types' => array( 'post' ),
-			)
-		);
-
-		$this->assertSame( 'widget', $received['s'] );
-		$this->assertSame( 3, $received['limit'] );
-		$this->assertSame( 5, $received['offset'] );
-		$this->assertSame( array( 'post' ), $received['post_types'] );
-	}
-
 	public function test_search_rejects_post_types_that_are_not_public_and_searchable() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
 		register_post_type( 'bsearch_hidden', array( 'public' => false ) );

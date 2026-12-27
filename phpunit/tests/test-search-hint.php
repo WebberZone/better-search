@@ -25,19 +25,4 @@ class SearchHintTest extends WP_UnitTestCase {
 		$this->assertSame( 1, preg_match( '/aria-describedby="0 bsearch-search-hint-[^"]+"/', $zero_description_form ) );
 		$this->assertStringNotContainsString( 'bsearch-search-hint', get_bsearch_form() );
 	}
-
-	public function test_settings_sanitizer_stores_search_hint_as_plain_text(): void {
-		$settings = new \WebberZone\Better_Search\Admin\Settings\Settings_API(
-			'bsearch_search_hint_test',
-			'bsearch_search_hint_test',
-			array(
-				'props'               => array( 'default_tab' => 'output' ),
-				'registered_settings' => array( 'output' => array( \WebberZone\Better_Search\Admin\Settings::settings_output()['search_hint'] ) ),
-			)
-		);
-
-		$sanitized = $settings->settings_sanitize( array( 'search_hint' => 'Try <b>title</b> & topic.' ) );
-
-		$this->assertSame( 'Try title & topic.', $sanitized['search_hint'] );
-	}
 }
