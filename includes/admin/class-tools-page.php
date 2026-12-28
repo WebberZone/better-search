@@ -40,9 +40,6 @@ class Tools_Page {
 	public function __construct() {
 		Hook_Registry::add_action( 'admin_menu', array( $this, 'admin_menu' ) );
 		Hook_Registry::add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
-		Hook_Registry::add_action( 'admin_init', array( $this, 'process_settings_export' ) );
-		// After Settings_API::admin_init() (priority 10) registers the sanitize callback that update_option() applies.
-		Hook_Registry::add_action( 'admin_init', array( $this, 'process_settings_import' ), 11 );
 	}
 
 	/**
@@ -61,7 +58,11 @@ class Tools_Page {
 			array( $this, 'render_page' )
 		);
 
-		Hook_Registry::add_action( 'load-' . $this->parent_id, array( $this, 'help_tabs' ) );
+		if ( $this->parent_id ) {
+			Hook_Registry::add_action( 'load-' . $this->parent_id, array( $this, 'process_settings_export' ) );
+			Hook_Registry::add_action( 'load-' . $this->parent_id, array( $this, 'process_settings_import' ) );
+			Hook_Registry::add_action( 'load-' . $this->parent_id, array( $this, 'help_tabs' ) );
+		}
 	}
 
 	/**
@@ -200,6 +201,27 @@ class Tools_Page {
 				<h2><span><?php esc_html_e( 'Status', 'better-search' ); ?></span></h2>
 				<div class="inside">
 					<?php echo self::get_db_status_report(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the report. ?>
+				</div>
+			</div>
+
+			<div class="postbox">
+				<h2><span><?php esc_html_e( 'Export and import settings', 'better-search' ); ?></span></h2>
+				<div class="inside">
+					<form method="post">
+						<input type="hidden" name="bsearch_action" value="export_settings" />
+						<?php wp_nonce_field( 'bsearch_export_settings_nonce', 'bsearch_export_settings_nonce' ); ?>
+						<?php submit_button( __( 'Export Settings', 'better-search' ), 'secondary', 'bsearch_export_settings' ); ?>
+					</form>
+					<form method="post" enctype="multipart/form-data">
+						<p>
+							<label for="bsearch-import-settings-file"><?php esc_html_e( 'Settings JSON file', 'better-search' ); ?></label>
+							<input type="file" id="bsearch-import-settings-file" name="import_settings_file" accept=".json,application/json" required />
+						</p>
+						<p class="description"><?php esc_html_e( 'Import updates the settings in the file. Other settings keep their current values.', 'better-search' ); ?></p>
+						<input type="hidden" name="bsearch_action" value="import_settings" />
+						<?php wp_nonce_field( 'bsearch_import_settings_nonce', 'bsearch_import_settings_nonce' ); ?>
+						<?php submit_button( __( 'Import Settings', 'better-search' ), 'secondary', 'bsearch_import_settings' ); ?>
+					</form>
 				</div>
 			</div>
 
@@ -595,7 +617,7 @@ class Tools_Page {
 	}
 
 	/**
-	 * Process a settings export that generates a .json file of the shop settings
+	 * Process a settings export that generates a .json file of the plugin settings
 	 *
 	 * @since 3.3.0
 	 */
@@ -605,15 +627,13 @@ class Tools_Page {
 			return;
 		}
 
-		if ( ! isset( $_POST['bsearch_export_settings_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['bsearch_export_settings_nonce'] ), 'bsearch_export_settings_nonce' ) ) {
-			return;
-		}
-
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 
-		$settings = get_option( 'bsearch_settings' );
+		check_admin_referer( 'bsearch_export_settings_nonce', 'bsearch_export_settings_nonce' );
+
+		$settings = array_intersect_key( (array) get_option( 'bsearch_settings', array() ), self::get_portable_settings() );
 
 		ignore_user_abort( true );
 
@@ -622,7 +642,7 @@ class Tools_Page {
 		header( 'Content-Disposition: attachment; filename=bsearch-settings-export-' . gmdate( 'm-d-Y' ) . '.json' );
 		header( 'Expires: 0' );
 
-		echo wp_json_encode( $settings );
+		echo wp_json_encode( (object) $settings );
 		exit;
 	}
 
@@ -637,30 +657,29 @@ class Tools_Page {
 			return;
 		}
 
-		if ( ! isset( $_POST['bsearch_import_settings_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['bsearch_import_settings_nonce'] ), 'bsearch_import_settings_nonce' ) ) {
-			return;
-		}
-
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 
+		check_admin_referer( 'bsearch_import_settings_nonce', 'bsearch_import_settings_nonce' );
+
 		$filename  = 'import_settings_file';
-		$extension = isset( $_FILES[ $filename ]['name'] ) ? pathinfo( sanitize_file_name( wp_unslash( $_FILES[ $filename ]['name'] ) ), PATHINFO_EXTENSION ) : '';
+		$extension = isset( $_FILES[ $filename ]['name'] ) && is_string( $_FILES[ $filename ]['name'] ) ? pathinfo( sanitize_file_name( wp_unslash( $_FILES[ $filename ]['name'] ) ), PATHINFO_EXTENSION ) : '';
 
 		if ( 'json' !== $extension ) {
-			wp_die( esc_html__( 'Please upload a valid .json file', 'better-search' ) );
+			wp_die( esc_html__( 'Please upload a valid .json file', 'better-search' ), '', 400 );
 		}
 
-		$import_file = isset( $_FILES[ $filename ]['tmp_name'] ) ? ( wp_unslash( $_FILES[ $filename ]['tmp_name'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$import_file = isset( $_FILES[ $filename ]['tmp_name'] ) && is_string( $_FILES[ $filename ]['tmp_name'] ) ? ( wp_unslash( $_FILES[ $filename ]['tmp_name'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
 		if ( empty( $import_file ) || ! is_uploaded_file( $import_file ) ) {
 			wp_die( esc_html__( 'Please upload a file to import', 'better-search' ) );
 		}
 
 		$settings = json_decode( (string) file_get_contents( $import_file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$settings = is_array( $settings ) ? array_intersect_key( $settings, self::get_portable_settings() ) : array();
 
-		if ( empty( $settings ) || ! is_array( $settings ) || ! array_intersect_key( $settings, bsearch_settings_defaults() ) ) {
+		if ( empty( $settings ) ) {
 			wp_die( esc_html__( 'Please upload a valid .json file', 'better-search' ) );
 		}
 
@@ -669,12 +688,17 @@ class Tools_Page {
 			wp_die( esc_html__( 'Settings can only be imported from the Tools page.', 'better-search' ) );
 		}
 
-		// The sanitize callback drops registered keys missing from the input, so keep the current values.
-		$current  = get_option( 'bsearch_settings', array() );
-		$settings = array_merge( is_array( $current ) ? $current : array(), $settings );
+		if ( isset( $_POST['settings_reset'] ) ) {
+			wp_die( esc_html__( 'Invalid settings import request.', 'better-search' ) );
+		}
 
-		// The sanitize callback unslashes form input; JSON isn't slashed.
-		update_option( 'bsearch_settings', wp_slash( $settings ) );
+		// Merge after sanitization so omitted settings are not sanitized again.
+		$preserve_omitted = static function ( $value, $old_value ) {
+			return array_replace( (array) $old_value, $value );
+		};
+		add_filter( 'pre_update_option_bsearch_settings', $preserve_omitted, 10, 2 );
+		update_option( 'bsearch_settings', $settings );
+		remove_filter( 'pre_update_option_bsearch_settings', $preserve_omitted, 10 );
 
 		wp_safe_redirect(
 			add_query_arg(
@@ -686,6 +710,30 @@ class Tools_Page {
 			)
 		);
 		exit;
+	}
+
+	/**
+	 * Registered settings that can be transferred between sites.
+	 *
+	 * @since 4.7.2
+	 * @return array Map of transferable setting IDs.
+	 */
+	protected static function get_portable_settings(): array {
+		$portable     = array();
+		$secret_types = array( 'password', 'sensitive' );
+		$excluded     = array_merge( $secret_types, array( 'header', 'descriptive_text' ) );
+
+		foreach ( Settings::get_registered_settings() as $section ) {
+			foreach ( $section as $field ) {
+				if ( in_array( $field['type'], $excluded, true ) || array_intersect( $secret_types, array_column( $field['fields'] ?? array(), 'type' ) ) ) {
+					continue;
+				}
+
+				$portable[ $field['id'] ] = true;
+			}
+		}
+
+		return $portable;
 	}
 
 	/**

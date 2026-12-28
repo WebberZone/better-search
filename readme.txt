@@ -132,6 +132,12 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 4.7.2 =
+
+**Fixed**
+
+* Restored JSON settings export and import on the Better Search Tools page.
+
 = 4.7.1 =
 
 Release date: 28 December 2026
