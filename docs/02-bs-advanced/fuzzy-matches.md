@@ -18,7 +18,7 @@ Fuzzy search helps users find results even if their query contains typos, misspe
 ## Why Use Fuzzy Search?
 
 - **Handles errors**: Captures results for common misspellings or typos.
-- **Improves flexibility**: Matches variations of terms (e.g., “color” and “color”).
+- **Improves flexibility**: Matches variations of terms (e.g., `color` and `colour`).
 - **Boosts engagement**: Users find what they need even with imperfect queries.
 
 This is ideal for e-commerce sites, educational resources, or content-heavy platforms where users might not always type exact keywords.
@@ -52,7 +52,7 @@ Scoring every post for similarity is slow, so Better Search Pro only does it whe
 - **Misspelled words**: Each word not found in any title is paired with its closest word in the [spelling dictionary](https://webberzone.com/support/knowledgebase/did-you-mean-spelling-suggestions/), within one edit for words of up to eight characters and two edits for longer ones. The search matches both the typed word and the correction, and ranks the typed word first. For example, `wordpres` also finds posts containing `wordpress`.
 - **Everything else**: If a misspelled word has no close dictionary match, or the spelling dictionary has not been built, Better Search falls back to scoring every post. These searches are the slowest, so keep caching enabled.
 
-The spelling dictionary is built when **Enable Did you mean** is turned on. Without it, misspelled words use the slower fallback.
+The spelling dictionary is built when **"Did you mean" suggestions** is turned on in the [Feature Manager](https://webberzone.com/support/knowledgebase/better-search-feature-manager/). Without it, misspelled words use the slower fallback.
 
 Developers can turn either shortcut off to restore the previous behavior:
 
@@ -66,29 +66,4 @@ add_filter( 'bsearch_fuzzy_expand_typos', '__return_false' );
 
 ## Fuzzy Match Threshold (Custom Tables)
 
-When fuzzy search is enabled with [Custom Tables](https://webberzone.com/support/knowledgebase/efficient-content-storage-and-indexing/), Better Search applies a minimum fuzzy similarity threshold in the SQL WHERE clause:
-
-```text
-wz_phrase_similarity_soundex(title, <term>) * <multiplier> >= <threshold>
-```
-
-This gate controls recall vs precision:
-
-- Lower threshold: more fuzzy results (higher recall, more noise).
-- Higher threshold: fewer fuzzy results (lower noise, risk of missing valid misspellings).
-
-Current default threshold logic:
-
-```text
-max(0.5, fuzzy_multiplier * 0.15)
-```
-
-Where fuzzy_multiplier depends on fuzzy level:
-
-- Low: 2.0
-- Medium: 5.0
-- High: 10.0
-
-This avoids overly permissive matching (> 0) while retaining common typo matches (for example, spagheti matching spaghetti).
-
-Developers can override the threshold with: `better_search_custom_tables_fuzzy_where_threshold`
+> **Removed in v4.5.0.** Custom table searches no longer apply a fuzzy similarity threshold, and the `better_search_custom_tables_fuzzy_where_threshold` filter no longer exists. See [How Fuzzy Search Stays Fast](#how-fuzzy-search-stays-fast) for how misspelled words are matched. Multisite searches do not fall back to scoring every post: with FULLTEXT searching on, a misspelled word gets fuzzy matches only when the spelling dictionary has a correction for it.

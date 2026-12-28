@@ -25,6 +25,19 @@ Use this section to rebuild the ECSI index. When Contextual Related Posts Pro an
 
 On multisite, choose a configuration on each site's Tools page. Network Admin provides guidance, and a network reindex uses each site's selection. For default behavior and upgrade guidance, see [Efficient Content Storage and Indexing](https://webberzone.com/support/knowledgebase/efficient-content-storage-and-indexing/).
 
+## Custom table maintenance *(Pro only)*
+
+These tools appear when **Custom index tables (ECSI)** is on in the [Feature Manager](https://webberzone.com/support/knowledgebase/better-search-feature-manager/). Back up the database before changing the tables.
+
+- **Clean Up Orphaned Records** is a button under **Reindex Custom Tables**. It removes index rows for posts that no longer exist.
+- **Recency Ranking Backfill** fills in the publish dates that older index rows lack. Click **Run Backfill** once after upgrading an existing index. Recency boost stays off for custom table searches until the backfill finishes. On multisite, only a network administrator can run it. See [Recency ranking backfill](https://webberzone.com/support/knowledgebase/efficient-content-storage-and-indexing/#recency-ranking-backfill).
+- **Recreate Custom Table FULLTEXT Indexes** drops and recreates the indexes on the custom tables. Use it if you suspect the indexes are corrupted or performing poorly. The page also shows the SQL to run manually if the button fails.
+- **Convert Custom Table to InnoDB** shows the storage engine of the custom table. If it is not InnoDB, click **Convert to InnoDB & Regenerate Indexes**. This can take some time on large tables.
+
+## Rebuild spelling dictionary *(Pro only)*
+
+This tool appears when **"Did you mean" suggestions** is on in the [Feature Manager](https://webberzone.com/support/knowledgebase/better-search-feature-manager/). The spelling dictionary powers [“Did you mean” suggestions](https://webberzone.com/support/knowledgebase/did-you-mean-spelling-suggestions/) and typo correction in fuzzy search. It is built from your published post titles and public taxonomy terms, and rebuilt automatically twice a day. Click **Rebuild dictionary** to rebuild it now, or to create its table if it is missing.
+
 ## Clear cache
 
 Click **Clear cache** to remove cached Better Search results. Saving the settings page also clears this cache.
@@ -51,4 +64,6 @@ When backup tables exist, you can restore the overall or daily popular-search ta
 
 ## Export and import settings
 
-Export downloads the current Better Search settings as JSON. Import replaces the current settings with values from a previously exported JSON file, which is useful when moving configuration between sites.
+The **Tools** page does not currently have controls to export or import settings.
+
+In Better Search Pro, you can use `wp bsearch settings export` and `wp bsearch settings import <file>` with [WP-CLI](https://webberzone.com/support/knowledgebase/better-search-wp-cli/). On multisite, the **Copy Settings** tool in Network Admin copies settings between sites in the same network.

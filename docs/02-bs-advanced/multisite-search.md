@@ -28,7 +28,7 @@ Multisite search allows you to query posts, pages, and custom post types across 
 
 ## **How to Enable Multisite Search in Better Search Pro**
 
-Multisite search is a **Pro Multi** feature. Ensure you have the **Pro version of Better Search** installed and activated on your network and have purchased a multiple-site plan for at least the number of sites you need to search.
+Multisite search is a **Pro** feature. Activate **Better Search Pro** on your network with a license that covers the number of sites you use it on.
 
 ### 1. Enable Multisite Search
 
