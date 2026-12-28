@@ -140,8 +140,8 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 **Changed**
 
-* "Exclude bots from search tracking" now also skips vulnerability scanner payloads.
-* [Pro] Ask AI rejects vulnerability scanner payloads before contacting the AI provider.
+* "Exclude bots from search tracking" now also skips junk queries from scanner bots.
+* [Pro] Bot protection in Ask AI stops these junk queries before they reach your AI provider.
 
 **Fixed**
 
