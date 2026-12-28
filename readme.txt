@@ -134,8 +134,11 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 4.7.1 =
 
+Release date: 28 December 2026
+
 **Added**
 
+* `bsearch_settings_form_action` filter to change where the settings form posts.
 * [Pro] Shared ECSI indexing configuration on both Tools pages when the Pro plugins use the index.
 
 **Changed**
@@ -145,6 +148,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 **Fixed**
 
+* Saving settings with an unrecognized tab value now falls back to the default tab.
 * Deactivating or uninstalling the plugin keeps the FULLTEXT indexes used by Contextual Related Posts.
 * Date-sorted search results retain their relevance percentages.
 
