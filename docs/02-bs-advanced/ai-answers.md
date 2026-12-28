@@ -78,6 +78,8 @@ When your content does not answer the question, the visitor sees the fallback me
 
 Requests from bots, scripts and other sites are refused.
 
+From 4.7.1, questions that look like vulnerability scanner payloads are rejected before they reach your AI provider. The visitor sees "Your search query appears to be malicious. Please try a different search." This check applies whether or not **Exclude bots from search tracking** is on.
+
 ## Costs and limits
 
 Each uncached question costs one provider request. Cached answers cost nothing and do not count towards either limit. Rephrasings of a question share a cached answer: "How does the cache work?" and "how do caches work please" get the same answer, while question words and negations are kept apart, so "Why does X not work?" is asked separately from "Why does X work?". When several visitors ask the same new question at once, only one provider request is made.

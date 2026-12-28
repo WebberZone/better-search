@@ -40,7 +40,7 @@ Better Search is free to use and replaces WordPress search with relevance-ranked
 | [Recency weighting](https://webberzone.com/support/knowledgebase/better-search-algorithm-wordpress/) | ❌ | ✅ |
 | LIKE fallback when FULLTEXT returns no results | ❌ | ✅ |
 | Search post slugs | ❌ | ✅ |
-| Cornerstone / pinned posts (fixed top results) | ❌ | ✅ |
+| Cornerstone posts mixed into results (developers, with the `cornerstone_post_ids` query argument) | ❌ | ✅ |
 | Exclude front page and Posts page from results | ❌ | ✅ |
 | **Performance & Indexing** |  |  |
 | MySQL FULLTEXT indexes on `wp_posts` | ✅ | ✅ |
@@ -52,6 +52,7 @@ Better Search is free to use and replaces WordPress search with relevance-ranked
 | **Integration** |  |  |
 | Multilingual support (WPML, Polylang and TranslatePress) | ✅ | ✅ |
 | REST API search integration | ❌ | ✅ |
+| [AI answers from your published posts](https://webberzone.com/support/knowledgebase/better-search-ai-answers/) (beta) | ❌ | ✅ |
 | Dashboard search chart with daily drill-down | ❌ | ✅ |
 | [Dashboard count of searches with no results](https://webberzone.com/support/knowledgebase/better-search-dashboard/) | ✅ | ✅ |
 | Dashboard list of the search terms that returned no results | ❌ | ✅ |

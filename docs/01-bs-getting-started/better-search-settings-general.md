@@ -34,7 +34,7 @@ Disabling this will use the plugin’s in-built advanced search results page, wh
 
 This option allows Better Search to track and display popular search terms. If disabled, the plugin stops recording search queries, which will affect the heatmap and analytics features.
 
-Tracked searches are cleaned first. A search is not recorded if it contains a banned word, if the term is longer than 100 characters, or if the tracking limit below has been reached. Banned terms that are already in the log are left out of the heatmaps.
+Tracked searches are cleaned first. A search is not recorded if it contains a banned word, if the term is longer than 100 characters, or if the tracking limit below has been reached. With **Exclude bots from search tracking** on, queries that look like vulnerability scanner payloads are not recorded either. Banned terms that are already in the log are left out of the heatmaps.
 
 ## Share search statistics with WordPress AI
 
@@ -63,6 +63,19 @@ Similar to admin tracking, this setting logs searches performed by users in the 
 ## Exclude Bots from Search Tracking
 
 Does not add searches from known crawler and script user agents to popular searches. It is on by default.
+
+From 4.7.1, this setting also skips junk queries that vulnerability scanners send, such as path traversal or script injection strings. This affects tracking only.
+
+Use the `bsearch_attack_string_patterns` filter to change the list of regular expressions that identify these queries:
+
+```php
+add_filter( 'bsearch_attack_string_patterns', function ( $patterns ) {
+    $patterns[] = '#example-payload#i';
+    return $patterns;
+} );
+```
+
+The same patterns also block matching questions in [Ask AI](https://webberzone.com/support/knowledgebase/better-search-ai-answers/) (Pro), whether or not this setting is on.
 
 ## Stop Search Engines from Indexing Search Results Pages
 

@@ -19,6 +19,8 @@ Send a JSON body with `question`, a plain-language question of 3 to 300 characte
 
 The response contains `answered`, `answer`, `sources`, `sources_title`, `related`, `related_title`, `cached`, `message`, `search_url`, and `reason`. An unanswered response has `answered: false` and a fallback or unavailable message. Source and related entries contain an ID, title, and URL. `reason` can be `daily_cap`, `provider_error`, `provider_paused`, `provider_unavailable`, `provider_busy`, or `invalid_response`. `provider_busy` means another request for the same uncached question was still waiting on the provider; concurrent identical questions share one provider call instead of paying twice. Clients should display linked sources and preserve ordinary search as a fallback.
 
+From 4.7.1, a question that matches a known vulnerability scanner payload returns a `bsearch_ai_blocked_question` error with HTTP status 400, before any provider request. The same applies to the ability described below. Change the patterns with the `bsearch_attack_string_patterns` filter.
+
 ## WordPress ability
 
 `better-search/ask` accepts an object with a required `question` string and returns the same answer structure. It requires a logged-in user with the `read` capability. It does not accept the browser context token or post-type override. Use it through the WordPress Abilities API when an authenticated integration needs a grounded answer.
@@ -47,6 +49,17 @@ The module provides these filters:
 | `bsearch_ai_anonymous_daily_cap` | Adjust the daily cap for anonymous visitors. Receives the saved cap and the site-wide daily cap. |
 | [`bsearch_ai_is_bot`](https://webberzone.dev/better-search/hooks/bsearch_ai_is_bot/) | Adjust browser-client detection for the public REST route. |
 | [`bsearch_ai_allowed_origins`](https://webberzone.dev/better-search/hooks/bsearch_ai_allowed_origins/) | Extend the allowed browser origins for the REST route. |
+| `bsearch_ai_pre_ask` | Return a `WP_Error` to block a question before any provider request, for example after a CAPTCHA check. Receives `null` and the validated question. |
+| `bsearch_ai_response` | Adjust the response data returned to the caller. Receives the response and the question. |
+| `bsearch_ai_retriever_query_args` | Add query arguments to the local search that finds articles. Receives an empty array and the search terms. |
+| `bsearch_ai_stop_words` | Adjust the words dropped from a question before searching. |
+| `bsearch_ai_skipped_blocks` | Adjust the blocks left out of the article text sent to the provider. |
+| `bsearch_ai_post_is_public` | Exclude a post from being sent to the provider by returning `false`. It cannot make a non-public post eligible. |
+| `bsearch_ai_content_meta_keys` | Adjust the meta keys whose changes retire cached answers. Receives the keys and the post ID. |
+| `bsearch_ai_visitor_ip` | Change the IP address used for rate limiting, for example to read a trusted header behind a proxy or CDN. |
+| `bsearch_ai_log_question` | Decide whether a question is recorded for Content gaps. Receives the current choice, the question and the result. |
+| `bsearch_ai_ability_permission` | Change who can run the `better-search/ask` ability. Default: users with the `read` capability. |
+| `bsearch_ai_content_gaps_capability` | Change the capability needed to view the Content gaps report. Default: `manage_options`. |
 
 Use [`bsearch_ai_pre_prompt`](https://webberzone.dev/better-search/hooks/bsearch_ai_pre_prompt/) only for integrations that intentionally replace the provider response. It receives the provider ID after the prompt arguments. Returned answers still pass the module's source validation. Keep custom retrieval scoped to public, published content; the plugin rechecks article IDs, but custom integrations remain responsible for the content they send to a provider.
 

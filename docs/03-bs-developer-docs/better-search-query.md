@@ -96,8 +96,8 @@ $args = array(
     'orderby'                => 'relevance', // Order by relevance so recency can influence ranking.
     'order'                  => 'DESC', // Descending order of relevance.
     'boolean_mode'           => true, // Enable Boolean mode.
-    'weight_recency'         => 50, // Favor newer results while preserving relevance.
-    'recency_halflife'       => 180, // Decay period in days.
+    'weight_recency'         => 50, // Pro only. Favor newer results while preserving relevance.
+    'recency_halflife'       => 180, // Pro only. Decay period in days.
 );
 
 $better_search_query = new Better_Search_Query( $args );
