@@ -35,3 +35,15 @@ If you’re using [WP CLI](http://wp-cli.org/), you can install and activate thi
 This plugin can also be network activated using:
 
 `wp plugin install better-search --activate-network`
+
+
+## Configure Better Search
+
+Open the Setup Wizard when prompted after activation, or click **Start Settings Wizard** on the Better Search settings page to return later.
+
+1. In **Choose How Search Works**, keep seamless integration enabled to use your theme's search results layout. With a classic theme, turn it off to use Better Search's dedicated results layout. Block themes always use their native search template.
+2. In **Choose Searchable Content**, select the post types to search. Password-protected posts are excluded by default. Better Search Pro also offers the dedicated WooCommerce product search option here when WooCommerce is active.
+3. In Better Search Pro, choose whether to use the optional ECSI custom index. If you choose it, you can start indexing on the following step or index later from **Better Search → Tools**.
+4. Finish setup and enter a word from your published content in the **Try Your Search** form to try your chosen workflow.
+
+You can skip the wizard and use Better Search's settings at any time. The wizard changes only the settings it presents. Advanced search, relevance, performance, and feature options remain in **Better Search → Settings**.

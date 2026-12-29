@@ -692,7 +692,7 @@ class Settings {
 				array(
 					'id'      => 'use_custom_tables',
 					'name'    => esc_html__( 'Use Custom Tables', 'better-search' ),
-					'desc'    => esc_html__( 'Use dedicated custom tables for related posts queries. This can significantly improve performance on large sites with many posts.', 'better-search' ),
+					'desc'    => esc_html__( 'Use dedicated custom tables for search queries. This can significantly improve performance on large sites with many posts.', 'better-search' ),
 					'type'    => 'checkbox',
 					'default' => false,
 					'pro'     => true,
@@ -1901,7 +1901,7 @@ class Settings {
 		printf(
 			'<br /><a aria-label="%s" class="button button-secondary" href="%s" title="%s" style="margin-top: 10px;">%s</a>',
 			esc_attr__( 'Start Settings Wizard', 'better-search' ),
-			esc_url( admin_url( 'admin.php?page=bsearch_wizard' ) ),
+			esc_url( admin_url( 'admin.php?page=bsearch_wizard&step=1' ) ),
 			esc_attr__( 'Start Settings Wizard', 'better-search' ),
 			esc_html__( 'Start Settings Wizard', 'better-search' )
 		);

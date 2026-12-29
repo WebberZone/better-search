@@ -132,6 +132,13 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 4.8.0 =
+
+**Changed**
+
+* The setup wizard focuses on the search results layout and searchable content, keeps password-protected posts excluded by default, and lets you try search at the end.
+* [Pro] The setup wizard shows the WooCommerce search option when available and offers optional ECSI indexing only when custom tables are in use.
+
 = 4.7.2 =
 
 **Fixed**

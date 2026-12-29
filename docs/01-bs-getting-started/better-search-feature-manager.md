@@ -89,6 +89,6 @@ Registers the `bsearch` WP-CLI commands.
 
 ## How feature gating works
 
-When you turn off a feature, the plugin stops loading that feature's PHP classes on the next request. Settings that belong to a turned-off feature stay visible on the settings page and in the setup wizard: they are marked as having no effect and are not saved.
+When you turn off a feature, the plugin stops loading that feature's PHP classes on the next request. Settings that belong to a turned-off feature stay visible on the settings page and are marked as having no effect. The setup wizard focuses on the search workflow and searchable content; use the Features tab to manage optional features.
 
 Turning a feature back on restores all its settings and behavior immediately. You can change these toggles at any time.
