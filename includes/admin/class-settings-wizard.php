@@ -78,70 +78,40 @@ class Settings_Wizard extends Settings_Wizard_API {
 			$all_settings = array_merge( $all_settings, $section_settings );
 		}
 
-		$basic_search_keys = array(
-			'seamless',
-			'use_fulltext',
-			'limit',
-			'highlight',
-		);
+		$search_keys  = array( 'seamless' );
+		$content_keys = array( 'post_types', 'exclude_protected_posts' );
 
-		$content_tuning_keys = array(
-			'post_types',
-			'weight_title',
-			'weight_content',
-			'search_excerpt',
-			'search_taxonomies',
-			'search_meta',
-			'search_authors',
-			'search_comments',
-		);
-
-		$pro_features_keys = array(
-			'use_custom_tables',
-			'enable_like_fallback',
-			'weight_excerpt',
-			'weight_taxonomy_category',
-			'weight_taxonomy_post_tag',
-			'weight_taxonomy_default',
-			'fuzzy_search_level',
-			'woocommerce_search_mode',
-		);
+		// This field is registered only when the WooCommerce integration is available.
+		if ( isset( $all_settings['woocommerce_search_mode'] ) ) {
+			$content_keys[] = 'woocommerce_search_mode';
+		}
 
 		$steps = array(
-			'features'       => array(
-				'title'       => __( 'Choose Your Features', 'better-search' ),
-				'description' => __( "Turn off anything you do not need and the plugin will not load that feature's code. Settings that belong to a feature you turn off remain visible in this wizard and on the settings page - they simply have no effect, and are marked as such. You can change these anytime from the Features tab.", 'better-search' ),
-				'settings'    => $all_settings_grouped['features'] ?? array(),
-			),
-			'welcome'        => array(
-				'title'       => __( 'Welcome to Better Search', 'better-search' ),
-				'description' => __( 'Thank you for installing Better Search! This wizard will help you configure the essential settings to get started quickly.', 'better-search' ),
-				'settings'    => array(),
-			),
 			'basic_search'   => array(
-				'title'       => __( 'Basic Search Settings', 'better-search' ),
-				'description' => __( 'Configure the fundamental search behavior for your site.', 'better-search' ),
-				'settings'    => $this->build_step_settings( $basic_search_keys, $all_settings ),
+				'title'       => __( 'Choose How Search Works', 'better-search' ),
+				'description' => __( 'Keep seamless integration enabled to use your theme’s search results layout. Turn it off to use Better Search’s own results layout with a classic theme. Block themes always use their native search template. You can also add a Better Search form to a page with the Better Search Form block pattern or the <code>[bsearch_form]</code> shortcode (when Shortcodes are enabled).', 'better-search' ),
+				'settings'    => $this->build_step_settings( $search_keys, $all_settings ),
 			),
 			'content_tuning' => array(
-				'title'       => __( 'Content Tuning', 'better-search' ),
-				'description' => __( 'Fine-tune which content is included and how results are weighted.', 'better-search' ),
-				'settings'    => $this->build_step_settings( $content_tuning_keys, $all_settings ),
-			),
-			'pro_settings'   => array(
-				'title'       => __( 'Pro Settings', 'better-search' ),
-				'description' => __( 'Upgrade to Better Search Pro to unlock advanced features such as additional weighting, LIKE fallback, custom tables, and more. <strong>Take your site search to the next level!</strong>', 'better-search' ) . '<br /><br /><a href="https://webberzone.com/plugins/better-search/pro/" target="_blank" class="button button-primary">' . __( 'Learn more about Pro', 'better-search' ) . '</a>',
-				'settings'    => $this->build_step_settings( $pro_features_keys, $all_settings ),
+				'title'       => __( 'Choose Searchable Content', 'better-search' ),
+				'description' => __( 'Choose which types of content to include in your search results. Keep password-protected content out of search unless you specifically want it to appear.', 'better-search' ),
+				'settings'    => $this->build_step_settings( $content_keys, $all_settings ),
 			),
 		);
 
-		// Included whenever the pro indexer exists so the step count cannot change while the wizard is in progress.
-		if ( class_exists( '\WebberZone\Better_Search\Pro\Custom_Tables\Custom_Tables_Admin' ) ) {
+		// Keep both optional index steps present for an entitled Pro installation,
+		// even when ECSI is disabled, so saving a choice cannot alter step numbering.
+		if ( class_exists( '\WebberZone\Better_Search\Pro\Custom_Tables\Custom_Tables_Admin' ) && isset( $all_settings['use_custom_tables'] ) && empty( $all_settings['use_custom_tables']['pro'] ) ) {
+			$steps['pro_settings']        = array(
+				'title'       => __( 'Optional Search Index', 'better-search' ),
+				'description' => __( 'Better Search Pro can use Efficient Content Storage and Indexing (ECSI) for larger sites. This is optional. Keep it off to use the standard search index, or enable it and choose whether to index your content on the next step.', 'better-search' ),
+				'settings'    => $this->build_step_settings( array( 'use_custom_tables' ), $all_settings ),
+			);
 			$steps['custom_tables_index'] = array(
-				'title'       => __( 'Index Custom Tables', 'better-search' ),
-				'description' => __( 'Custom index tables (ECSI) store your content in a dedicated table for faster searches. If you are using them, index your content here.', 'better-search' ),
+				'title'       => __( 'Index Your Content', 'better-search' ),
+				'description' => __( 'If you chose to use ECSI, you may start indexing here. You can also continue without starting the index and use the Tools page later. Nothing is indexed by completing this step alone.', 'better-search' ),
 				'settings'    => array(),
-				'custom_step' => true, // Flag to indicate this needs custom rendering.
+				'custom_step' => true,
 			);
 		}
 
@@ -302,11 +272,12 @@ class Settings_Wizard extends Settings_Wizard_API {
 					'nonce'          => wp_create_nonce( 'bsearch_reindex_nonce' ),
 					'isNetworkAdmin' => is_network_admin(),
 					'strings'        => array(
-						'buttonText'  => __( 'Start Indexing', 'better-search' ),
-						'clickToStop' => __( 'Stop Indexing', 'better-search' ),
-						'starting'    => __( 'Starting indexing...', 'better-search' ),
-						'completed'   => __( 'Indexing completed successfully!', 'better-search' ),
-						'error'       => __( 'An error occurred during indexing.', 'better-search' ),
+						'buttonText'          => __( 'Start Indexing', 'better-search' ),
+						'clickToStop'         => __( 'Stop Indexing', 'better-search' ),
+						'starting'            => __( 'Starting indexing...', 'better-search' ),
+						'completed'           => __( 'Indexing completed successfully!', 'better-search' ),
+						'completedWithErrors' => __( 'Reindexing finished with failures. Refresh this page to review and retry the affected posts.', 'better-search' ),
+						'error'               => __( 'An error occurred during indexing.', 'better-search' ),
 					),
 				)
 			);
@@ -408,7 +379,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 		}
 
 		if ( ! bsearch_get_option( 'use_custom_tables', false ) ) {
-			return __( 'Custom index tables are not in use. Turn on "Use Custom Tables" on the Performance tab of the settings page, then index your content from the Tools page.', 'better-search' );
+			return __( 'Custom index tables are not in use. Continue with standard search, or go back to the previous step to enable them. You can also enable and index them later from Settings and Tools.', 'better-search' );
 		}
 
 		if ( ! ( better_search()->pro->custom_tables ?? null ) ) {
@@ -486,10 +457,6 @@ class Settings_Wizard extends Settings_Wizard_API {
 				<button type="button" id="bsearch-start-reindex" class="button button-primary">
 					<?php esc_html_e( 'Start Indexing', 'better-search' ); ?>
 				</button>
-				<label for="bsearch_force_reindex" style="margin-left: 15px;">
-					<input type="checkbox" id="bsearch_force_reindex" name="bsearch_force_reindex" value="1" />
-					<?php esc_html_e( 'Force reindex (clear existing data)', 'better-search' ); ?>
-				</label>
 			</div>
 
 			<!-- Progress container with exact IDs expected by reindex.js -->
@@ -590,11 +557,25 @@ class Settings_Wizard extends Settings_Wizard_API {
 				<div class="wizard-completion-features">
 					<h3><?php esc_html_e( "What's Next?", 'better-search' ); ?></h3>
 					<ul>
-						<li><?php esc_html_e( 'Test your search functionality on the frontend', 'better-search' ); ?></li>
-						<li><?php esc_html_e( 'Customize search templates if needed', 'better-search' ); ?></li>
+						<li><?php esc_html_e( 'Try searching for a word in your published content below.', 'better-search' ); ?></li>
+						<li><?php esc_html_e( 'Add the Better Search Form block pattern or the [bsearch_form] shortcode (when enabled) to a page for a dedicated search form.', 'better-search' ); ?></li>
 						<li><?php esc_html_e( 'Monitor search statistics in the dashboard', 'better-search' ); ?></li>
 						<li><?php esc_html_e( 'Fine-tune settings based on user behavior', 'better-search' ); ?></li>
 					</ul>
+				</div>
+
+				<div class="wizard-completion-features">
+					<h3><?php esc_html_e( 'Try Your Search', 'better-search' ); ?></h3>
+					<?php if ( bsearch_get_option( 'seamless', true ) || wp_is_block_theme() ) : ?>
+						<p><?php esc_html_e( 'Your theme displays search results from Better Search.', 'better-search' ); ?></p>
+					<?php else : ?>
+						<p><?php esc_html_e( 'Better Search displays your search results in its dedicated results layout.', 'better-search' ); ?></p>
+					<?php endif; ?>
+					<form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank">
+						<label for="bsearch-wizard-search"><?php esc_html_e( 'Search for:', 'better-search' ); ?></label>
+						<input type="search" id="bsearch-wizard-search" name="s" required />
+						<button type="submit" class="button button-secondary"><?php esc_html_e( 'Test Search', 'better-search' ); ?></button>
+					</form>
 				</div>
 
 				<div class="wizard-completion-actions">
@@ -603,9 +584,6 @@ class Settings_Wizard extends Settings_Wizard_API {
 					</a>
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=bsearch_dashboard' ) ); ?>" class="button button-secondary">
 						<?php esc_html_e( 'View Dashboard', 'better-search' ); ?>
-					</a>
-					<a href="<?php echo esc_url( home_url( '?s=about' ) ); ?>" class="button button-secondary" target="_blank">
-						<?php esc_html_e( 'Test Search', 'better-search' ); ?>
 					</a>
 				</div>
 			</div>
