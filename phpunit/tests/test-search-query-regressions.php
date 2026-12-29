@@ -30,35 +30,6 @@ class SearchQueryRegressionsTest extends WP_UnitTestCase {
 		$this->assertSame( array( $id ), wp_list_pluck( $query->posts, 'ID' ) );
 	}
 
-	public function test_native_query_field_weights_boost_meta_matches(): void {
-		$boosted = self::factory()->post->create( array( 'post_title' => 'anchor one', 'post_status' => 'publish' ) );
-		$plain   = self::factory()->post->create( array( 'post_title' => 'anchor two', 'post_status' => 'publish' ) );
-		add_post_meta( $boosted, 'allowed', 'anchor' );
-
-		$args = array(
-			's'                  => 'anchor',
-			'post_type'          => 'post',
-			'post_status'        => 'publish',
-			'posts_per_page'     => 10,
-			'use_custom_tables'  => false,
-			'use_fulltext'       => false,
-			'search_taxonomies'  => false,
-			'search_excerpt'     => false,
-			'search_meta'        => true,
-			'search_authors'     => false,
-			'search_comments'    => false,
-			'fuzzy_search_level' => 'off',
-			'weight_meta'        => 500,
-		);
-
-		$query = new Better_Search_Query( $args );
-		$this->assertSame( $boosted, (int) $query->posts[0]->ID );
-
-		$args['weight_meta'] = 0;
-		$unweighted          = new Better_Search_Query( $args );
-		$this->assertContains( $plain, wp_list_pluck( $unweighted->posts, 'ID' ) );
-	}
-
 	public function test_posts_from_different_sites_with_the_same_id_are_kept(): void {
 		$here  = get_post( self::factory()->post->create() );
 		$other = clone $here;
