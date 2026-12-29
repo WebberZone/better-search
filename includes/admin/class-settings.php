@@ -119,22 +119,36 @@ class Settings {
 	 */
 	public function get_translation_strings() {
 		$strings = array(
-			'page_header'          => esc_html__( 'Better Search Settings', 'better-search' ),
-			'reset_message'        => esc_html__( 'Settings have been reset to their default values. Reload this page to view the updated settings.', 'better-search' ),
-			'success_message'      => esc_html__( 'Settings updated.', 'better-search' ),
-			'save_changes'         => esc_html__( 'Save Changes', 'better-search' ),
-			'reset_settings'       => esc_html__( 'Reset all settings', 'better-search' ),
-			'reset_button_confirm' => esc_html__( 'Do you really want to reset all these settings to their default values?', 'better-search' ),
-			'reset_button_title'   => __( 'Reset settings?', 'better-search' ),
-			'reset_confirm_label'  => __( 'Reset all settings', 'better-search' ),
-			'cancel_label'         => __( 'Cancel' ),
-			'modified_field'       => esc_html__( 'Modified from default setting', 'better-search' ),
-			'modified_legend'      => esc_html__( 'Setting modified from its default value', 'better-search' ),
-			'default_label'        => esc_html__( 'Default', 'better-search' ),
-			'default_none'         => esc_html__( 'None', 'better-search' ),
-			'repeater_move_up'     => esc_html__( 'Move item up', 'better-search' ),
-			'repeater_move_down'   => esc_html__( 'Move item down', 'better-search' ),
-			'repeater_remove_item' => esc_html__( 'Remove item', 'better-search' ),
+			'page_header'           => esc_html__( 'Better Search Settings', 'better-search' ),
+			'reset_message'         => esc_html__( 'Settings have been reset to their default values. Reload this page to view the updated settings.', 'better-search' ),
+			'success_message'       => esc_html__( 'Settings updated.', 'better-search' ),
+			'save_changes'          => esc_html__( 'Save Changes', 'better-search' ),
+			'reset_settings'        => esc_html__( 'Reset all settings', 'better-search' ),
+			'reset_button_confirm'  => esc_html__( 'Do you really want to reset all these settings to their default values?', 'better-search' ),
+			'reset_button_title'    => __( 'Reset settings?', 'better-search' ),
+			'reset_confirm_label'   => __( 'Reset all settings', 'better-search' ),
+			'cancel_label'          => __( 'Cancel' ),
+			'modified_field'        => esc_html__( 'Modified from default setting', 'better-search' ),
+			'modified_legend'       => esc_html__( 'Setting modified from its default value', 'better-search' ),
+			'default_label'         => esc_html__( 'Default', 'better-search' ),
+			'default_none'          => esc_html__( 'None', 'better-search' ),
+			'repeater_move_up'      => esc_html__( 'Move item up', 'better-search' ),
+			'repeater_move_down'    => esc_html__( 'Move item down', 'better-search' ),
+			'repeater_remove_item'  => esc_html__( 'Remove item', 'better-search' ),
+			'button_label'          => esc_html__( 'Choose File', 'better-search' ),
+			'previous_saved'        => esc_html__( 'Previously saved', 'better-search' ),
+			'repeater_new_item'     => esc_html__( 'New Item', 'better-search' ),
+			'required_label'        => esc_html__( 'Required', 'better-search' ),
+			/* translators: %s: Search query. */
+			'tom_select_no_results' => __( 'No results found for "%s"', 'better-search' ),
+			'search_placeholder'    => esc_attr__( 'Search settings', 'better-search' ),
+			'search_no_results'     => esc_html__( 'No settings found. Try a different search term.', 'better-search' ),
+			'search_clear'          => esc_attr__( 'Clear search', 'better-search' ),
+			/* translators: %d: Number of settings. */
+			'search_results_single' => esc_html__( '%d setting found.', 'better-search' ),
+			/* translators: %d: Number of settings. */
+			'search_results_plural' => esc_html__( '%d settings found.', 'better-search' ),
+			'search_matches_label'  => esc_html__( 'matching settings', 'better-search' ),
 		);
 
 		/**
