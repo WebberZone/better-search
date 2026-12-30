@@ -136,6 +136,7 @@ class SearchAutocomplete {
      */
     configureSearchInput() {
         Object.entries({
+            role: 'combobox',
             autocomplete: 'off',
             'aria-autocomplete': 'list',
             'aria-controls': this.resultsContainer.id,
