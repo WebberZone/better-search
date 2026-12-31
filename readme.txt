@@ -132,18 +132,23 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 4.8.0 =
+= 4.7.2 =
 
 **Changed**
 
-* The setup wizard focuses on the search results layout and searchable content, keeps password-protected posts excluded by default, and lets you try search at the end.
-* [Pro] The setup wizard shows the WooCommerce search option when available and offers optional ECSI indexing only when custom tables are in use.
-
-= 4.7.2 =
+* Simplified the setup wizard to focus on the results layout and searchable content.
+* Moved feature toggles and result weighting out of the setup wizard; use Settings instead.
+* The setup wizard now ends with a search box for testing results.
+* [Pro] Made custom index tables a separate, optional setup wizard step.
 
 **Fixed**
 
-* Restored JSON settings export and import on the Better Search Tools page.
+* Searches with unbalanced brackets or stray symbols such as `+` or `@` caused a database error.
+* Settings export and import were missing from the Better Search Tools page.
+* Links to a specific settings tab did not open that tab.
+* Pressing Enter in the setup wizard went back to the previous step.
+* Some settings screen text could not be translated.
+* Screen readers did not announce the live search input as a combobox.
 
 = 4.7.1 =
 
@@ -191,5 +196,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.7.1 =
-Improves search tracking and shared indexing. Pro users running Contextual Related Posts can choose a shared indexing configuration from either plugin’s Tools page, then run a normal reindex.
+= 4.7.2 =
+Fixes a database error from some searches, restores settings export and import, and simplifies the setup wizard.

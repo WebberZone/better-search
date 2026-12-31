@@ -155,30 +155,34 @@ final class Main {
 	 * @since 3.3.0
 	 */
 	private function init(): void {
-		// Initialize components.
-		$this->language         = new Frontend\Language_Handler();
-		$this->styles           = new Frontend\Styles_Handler();
-		$this->tracker          = new Tracker();
-		$this->shortcodes       = new Frontend\Shortcodes();
-		$this->display          = new Frontend\Display();
-		$this->live_search      = new Frontend\Live_Search();
-		$this->template_handler = new Frontend\Template_Handler();
-		if ( Feature_Manager::is_enabled( 'abilities_api' ) ) {
-			$this->abilities = new Abilities();
+		if ( ! Hosted_Mode::enabled() ) {
+			// Initialize components.
+			$this->language         = new Frontend\Language_Handler();
+			$this->styles           = new Frontend\Styles_Handler();
+			$this->tracker          = new Tracker();
+			$this->shortcodes       = new Frontend\Shortcodes();
+			$this->display          = new Frontend\Display();
+			$this->live_search      = new Frontend\Live_Search();
+			$this->template_handler = new Frontend\Template_Handler();
+			if ( Feature_Manager::is_enabled( 'abilities_api' ) ) {
+				$this->abilities = new Abilities();
+			}
+
+			new No_Results();
+
+			if ( Feature_Manager::is_enabled( 'content_gaps' ) ) {
+				Hook_Registry::add_filter( 'wpai_stats_providers', array( $this, 'register_wordpress_ai_stats_provider' ) );
+				Hook_Registry::add_action( 'admin_init', array( $this, 'add_wordpress_ai_privacy_policy_content' ) );
+			}
+
+			// Load all hooks.
+			new Hook_Loader();
 		}
-
-		new No_Results();
-
-		if ( Feature_Manager::is_enabled( 'content_gaps' ) ) {
-			Hook_Registry::add_filter( 'wpai_stats_providers', array( $this, 'register_wordpress_ai_stats_provider' ) );
-			Hook_Registry::add_action( 'admin_init', array( $this, 'add_wordpress_ai_privacy_policy_content' ) );
-		}
-
-		// Load all hooks.
-		new Hook_Loader();
 
 		// Initialize admin on init action to ensure translations are loaded.
-		Hook_Registry::add_action( 'init', array( $this, 'init_admin' ) );
+		if ( ! Hosted_Mode::enabled() ) {
+			Hook_Registry::add_action( 'init', array( $this, 'init_admin' ) );
+		}
 	}
 
 	/**

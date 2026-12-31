@@ -1285,4 +1285,78 @@ class Helpers {
 		$cached_message = '';
 		return $cached_message;
 	}
+
+	/**
+	 * Make a search query safe for MySQL's BOOLEAN MODE full-text parser.
+	 *
+	 * The parser raises a database error on unbalanced brackets and on stray operators.
+	 * Valid phrases, groups and operators are kept. This is not SQL escaping: the result must still be prepared.
+	 *
+	 * @since 4.7.2
+	 *
+	 * @param string $query Search query.
+	 * @return string Query the full-text parser accepts.
+	 */
+	public static function sanitize_boolean_query( string $query ): string {
+		// Phrases (with an optional proximity distance), brackets, then everything else up to the next of these.
+		if ( ! preg_match_all( '/"[^"]*"(?:\s*@\d+)?|[()]|[^\s()"]+/u', $query, $matches ) ) {
+			return '';
+		}
+
+		$groups    = array( array() );
+		$operators = array( '' );
+		$operator  = '';
+
+		foreach ( $matches[0] as $token ) {
+			if ( '(' === $token ) {
+				$groups[]    = array();
+				$operators[] = $operator;
+				$operator    = '';
+				continue;
+			}
+
+			if ( ')' === $token ) {
+				$operator = '';
+				if ( count( $groups ) > 1 ) {
+					$group  = array_pop( $groups );
+					$prefix = array_pop( $operators );
+					if ( $group ) {
+						$groups[ count( $groups ) - 1 ][] = $prefix . '(' . implode( ' ', $group ) . ')';
+					}
+				}
+				continue;
+			}
+
+			if ( '"' === $token[0] ) {
+				if ( preg_match( '/^"[^"]*[\p{L}\p{N}_][^"]*"/u', $token ) ) {
+					$groups[ count( $groups ) - 1 ][] = $operator . $token;
+				}
+				$operator = '';
+				continue;
+			}
+
+			// "@" is only valid as a phrase's proximity distance.
+			foreach ( explode( '@', $token ) as $chunk ) {
+				if ( preg_match( '/^[+\-~<>]/', $chunk ) ) {
+					$operator = $chunk[0];
+				}
+
+				$word = (string) preg_replace( '/^[^\p{L}\p{N}_]+|[^\p{L}\p{M}\p{N}_*]+$/u', '', $chunk );
+				if ( '' === $word ) {
+					continue;
+				}
+
+				$wildcard = '*' === substr( $word, -1 ) ? '*' : '';
+				$word     = (string) preg_replace( '/[^\p{L}\p{M}\p{N}_]+$/u', '', $word );
+				// Stacked punctuation around an operator inside a word, as in "->", is also a syntax error.
+				$word = (string) preg_replace( '/(?=[^\p{L}\p{M}\p{N}_]{2})[^\p{L}\p{M}\p{N}_]*[+\-~<>*][^\p{L}\p{M}\p{N}_]*/u', ' ', $word );
+
+				$groups[ count( $groups ) - 1 ][] = $operator . $word . $wildcard;
+				$operator                         = '';
+			}
+		}
+
+		// Unclosed brackets are dropped and their words kept.
+		return implode( ' ', array_merge( ...$groups ) );
+	}
 }

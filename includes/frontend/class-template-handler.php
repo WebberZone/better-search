@@ -7,6 +7,7 @@
 
 namespace WebberZone\Better_Search\Frontend;
 
+use WebberZone\Better_Search\Hosted_Mode;
 use WebberZone\Better_Search\Feature_Manager;
 use WebberZone\Better_Search\Util\Hook_Registry;
 
@@ -59,6 +60,10 @@ class Template_Handler {
 	 * @param \WP_Query $query Query object.
 	 */
 	public function load_seamless_mode( \WP_Query $query ) {
+		if ( Hosted_Mode::enabled() ) {
+			return;
+		}
+
 		$is_seamless           = (bool) bsearch_get_option( 'seamless' );
 		$should_force_seamless = $query->get( 'better_search_query' ) ||
 			( wp_is_block_theme() && $query->is_search() ) ||

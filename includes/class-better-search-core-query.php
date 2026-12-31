@@ -8,6 +8,7 @@
  */
 
 use WebberZone\Better_Search\Feature_Manager;
+use WebberZone\Better_Search\Hosted_Mode;
 use WebberZone\Better_Search\Util\Cache;
 use WebberZone\Better_Search\Util\Helpers;
 use WebberZone\Better_Search\Util\Hook_Registry;
@@ -23,6 +24,13 @@ if ( ! defined( 'WPINC' ) ) {
  * @since 4.0.0
  */
 class Better_Search_Core_Query extends \WP_Query {
+
+	/**
+	 * Whether this core belongs to an authorized hosted query.
+	 *
+	 * @var bool
+	 */
+	private bool $hosted_kb = false;
 
 	/**
 	 * Blog ID.
@@ -206,9 +214,14 @@ class Better_Search_Core_Query extends \WP_Query {
 	 *
 	 * @since 3.0.0
 	 *
-	 * @param array|string $args The Query variables. Accepts an array or a query string.
+	 * @param array|string $args  The Query variables. Accepts an array or a query string.
+	 * @param object|null  $token Internal hosted query token.
 	 */
-	public function __construct( $args = array() ) {
+	public function __construct( $args = array(), ?object $token = null ) {
+		$this->hosted_kb = Hosted_Mode::enabled() && Better_Search_Query::owns_hosted_token( $token );
+		if ( Hosted_Mode::enabled() && ! $this->hosted_kb ) {
+			return;
+		}
 		$this->prepare_query_args( $args );
 
 		if ( ( $this->is_seamless_mode && is_main_query() && ! wp_is_serving_rest_request() ) ||
@@ -516,6 +529,22 @@ class Better_Search_Core_Query extends \WP_Query {
 		 * @param Better_Search_Core_Query $query The Better_Search instance (passed by reference).
 		 */
 		$this->query_args = apply_filters_ref_array( 'better_search_query_args', array( $args, &$this ) );
+		if ( $this->hosted_kb ) {
+			$this->blog_id        = array( get_current_blog_id() );
+			$this->multiple_blogs = false;
+			$this->query_args     = array_replace(
+				$this->query_args,
+				array(
+					'blog_id'                 => $this->blog_id,
+					'post_type'               => 'wz_knowledgebase',
+					'post_status'             => 'publish',
+					'has_password'            => false,
+					'exclude_protected_posts' => true,
+					'cache'                   => false,
+					'cache_results'           => false,
+				)
+			);
+		}
 	}
 
 	/**
@@ -631,6 +660,10 @@ class Better_Search_Core_Query extends \WP_Query {
 	 * @return bool Whether to use custom tables.
 	 */
 	public function should_use_custom_table(): bool {
+		if ( $this->hosted_kb ) {
+			$this->use_custom_table = true;
+			return true;
+		}
 		$use_custom_table = Feature_Manager::is_enabled( 'custom_tables' )
 			&& \bsearch_get_option( 'use_custom_tables', false )
 			&& get_option( 'wz_posts_custom_tables_ready', false );
@@ -794,8 +827,7 @@ class Better_Search_Core_Query extends \WP_Query {
 		}
 
 		if ( $this->use_fulltext && $this->is_boolean_mode ) {
-			$search_query = preg_replace( '/[<>]/u', ' ', $search_query );
-			$search_query = trim( preg_replace( '/\s+/u', ' ', $search_query ), " \t\n\r\0\x0B" );
+			$search_query = Helpers::sanitize_boolean_query( (string) preg_replace( '/[<>]/u', ' ', $search_query ) );
 		}
 
 		$field_score = '';
@@ -1934,7 +1966,7 @@ class Better_Search_Core_Query extends \WP_Query {
 	 * @return string   The SQL query.
 	 */
 	public function set_topscore( $request, $query, $instance ) {
-		if ( ! $this->owns_query( $query ) ) {
+		if ( $this->hosted_kb || ! $this->owns_query( $query ) ) {
 			return $request;
 		}
 
@@ -2205,6 +2237,9 @@ class Better_Search_Core_Query extends \WP_Query {
 	 * @return bool Whether a query is for a search.
 	 */
 	public function is_better_search( $query ) {
+		if ( Hosted_Mode::enabled() ) {
+			return $this->hosted_kb && $query === $this->owner && ! ms_is_switched() && array( get_current_blog_id() ) === $this->blog_id;
+		}
 		if ( ( ! is_admin() && $query->is_search() ) || true === $query->get( 'better_search_query' ) ) {
 			return true;
 		} else {
