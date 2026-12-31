@@ -152,6 +152,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Screen readers did not announce the live search input as a combobox.
 * Live search showed an empty dropdown instead of saying no suggestions were found.
 * Live search suggestions could reopen after you had closed them.
+* Live search suggestions stayed open after tabbing past the search form.
+* Excluding a quoted phrase, such as `-"foo bar"`, also searched for its last word.
+* Searches with exclusions and stray punctuation returned no results.
 
 = 4.7.1 =
 

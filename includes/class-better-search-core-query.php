@@ -697,7 +697,7 @@ class Better_Search_Core_Query extends \WP_Query {
 		// Extract the search terms. We respect quotes.
 		$search_query = html_entity_decode( $search_query, ENT_QUOTES ); // Decode HTML entities to preserve quotes.
 		$search_query = stripslashes( $search_query ); // Added slashes screw with quote grouping when done early, so done later.
-		if ( preg_match_all( '/"([^"]*)"|\'([^\']*)\'|[^\s]+/', $search_query, $matches ) ) {
+		if ( preg_match_all( '/(?<!\S)-"[^"]*"|"([^"]*)"|\'([^\']*)\'|[^\s]+/', $search_query, $matches ) ) {
 			$search_words = array_filter( array_map( 'trim', $matches[0] ) );
 		}
 
@@ -888,7 +888,14 @@ class Better_Search_Core_Query extends \WP_Query {
 			$positive_terms[] = $term;
 		}
 
-		return implode( ' ', $positive_terms );
+		$positive_query = implode( ' ', $positive_terms );
+
+		// Leftover punctuation matches nothing, which would empty an exclusion-only search.
+		if ( count( $positive_terms ) < count( $this->search_terms ) && ! preg_match( '/[\p{L}\p{N}_]/u', $positive_query ) ) {
+			return '';
+		}
+
+		return $positive_query;
 	}
 
 	/**

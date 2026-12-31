@@ -159,7 +159,7 @@ class SearchAutocomplete {
         this.searchInput.addEventListener('input', this.handleInput.bind(this));
         this.searchInput.addEventListener('keydown', this.handleInputKeydown.bind(this));
         this.searchInput.addEventListener('focus', this.handleInputFocus.bind(this));
-        this.searchInput.addEventListener('focusout', this.handleInputBlur.bind(this));
+        this.form.addEventListener('focusout', this.handleInputBlur.bind(this));
 
         if (this.submitButton) {
             this.submitButton.addEventListener('keydown', this.handleSubmitKeydown.bind(this));
@@ -436,8 +436,8 @@ class SearchAutocomplete {
     handleInputBlur() {
         setTimeout(() => {
             // Close results if focus moved outside the search functionality entirely
-            const isSearchElement = document.activeElement?.closest(SearchAutocomplete.SELECTOR) !== null || 
-                                  document.activeElement?.closest('.bsearch-autocomplete-results') !== null;
+            const isSearchElement = this.form.contains(document.activeElement) ||
+                                  this.resultsContainer.contains(document.activeElement);
             if (!isSearchElement) {
                 this.clearResults();
                 this.announce(bsearch_live_search.strings.suggestions_closed);
@@ -451,8 +451,8 @@ class SearchAutocomplete {
     handleResultsBlur() {
         setTimeout(() => {
             // Close results if focus moved outside the search functionality entirely
-            const isSearchElement = document.activeElement?.closest(SearchAutocomplete.SELECTOR) !== null || 
-                                  document.activeElement?.closest('.bsearch-autocomplete-results') !== null;
+            const isSearchElement = this.form.contains(document.activeElement) ||
+                                  this.resultsContainer.contains(document.activeElement);
             if (!isSearchElement) {
                 this.clearResults();
                 this.announce(bsearch_live_search.strings.suggestions_closed);
