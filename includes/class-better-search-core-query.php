@@ -1120,7 +1120,7 @@ class Better_Search_Core_Query extends \WP_Query {
 				if ( $exclude ) {
 					$term = substr( $term, strlen( $exclusion_prefix ) );
 				}
-				$term = preg_replace( '/[+*"~<>()@\']|(?<!\w)-|-(?!\w)/u', '', $term );
+				$term = trim( (string) preg_replace( '/[+*"~<>()@\']|(?<!\w)-|-(?!\w)/u', '', $term ) );
 
 				if ( '' === $term ) {
 					continue;
@@ -1199,7 +1199,7 @@ class Better_Search_Core_Query extends \WP_Query {
 			if ( $exclude ) {
 				$term = substr( $term, strlen( $exclusion_prefix ) );
 			}
-			$term = preg_replace( '/[+*"~<>()@\']|(?<!\w)-|-(?!\w)/u', '', $term );
+			$term = trim( (string) preg_replace( '/[+*"~<>()@\']|(?<!\w)-|-(?!\w)/u', '', $term ) );
 
 			if ( '' === $term ) {
 				continue;
