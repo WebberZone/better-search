@@ -69,9 +69,11 @@ Better Search is free to use and replaces WordPress search with relevance-ranked
 | Abilities API: search ability for AI assistants | ✅ | ✅ |
 | Abilities API: popular search terms, spelling suggestions and cache clearing | ❌ | ✅ |
 | Abilities API: management of the cache, database, custom index, statistics, settings and stopwords | ❌ | ✅ |
+| WooCommerce product search | ❌ | ✅ |
+| Article ideas from no-result searches | ❌ | ✅ |
 | **Support** |  |  |
 | Community forum | ✅ | ✅ |
-| Priority email support | ❌ | ✅ |
+| Direct email support | ❌ | ✅ |
 
 ---
 
@@ -84,6 +86,6 @@ All paid plans include the same Pro features. The difference is the number of si
 | All Pro features | ✅ | ✅ | ✅ |
 | Number of sites | 1 site | 5 to unlimited | Unlimited |
 | Use on client sites | ❌ | ❌ | ✅ |
-| Priority email support | ✅ | ✅ | ✅ |
+| Email support | Direct | Direct | Priority |
 
 [Upgrade to Better Search Pro →](https://webberzone.com/plugins/better-search/pro/)
