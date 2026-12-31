@@ -203,4 +203,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 4.7.2 =
-Fixes a database error from some searches, restores settings export and import, and simplifies the setup wizard.
+Fixes a database error from some searches and problems with live search and excluded terms, restores settings export and import, and simplifies the setup wizard.
