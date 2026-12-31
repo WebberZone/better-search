@@ -154,7 +154,6 @@ class SearchAutocomplete {
     bindEvents() {
         this.form.addEventListener('submit', () => {
             this.clearCache();
-            this.cancelPending();
             this.clearResults();
         });
         this.searchInput.addEventListener('input', this.handleInput.bind(this));
@@ -186,6 +185,15 @@ class SearchAutocomplete {
      */
     handleInput() {
         this.cancelPending();
+        this.resetSelection();
+
+        const typedTerm = this.searchInput.value.trim();
+        const cachedResults = typedTerm.length >= this.minLength ? this.getCachedResults(typedTerm) : null;
+        if (cachedResults) {
+            this.displayResults(cachedResults);
+            return;
+        }
+
         this.debounceTimer = setTimeout(() => {
             const searchTerm = this.searchInput.value.trim();
 
@@ -209,7 +217,6 @@ class SearchAutocomplete {
         switch (event.key) {
             case 'Escape':
                 event.preventDefault();
-                this.cancelPending();
                 this.clearResults();
                 this.announce(bsearch_live_search.strings.suggestions_closed);
                 break;
@@ -279,7 +286,7 @@ class SearchAutocomplete {
                 window.location.href = selectedItem.href;
             }
         } else {
-            this.cancelPending();
+            this.clearResults();
             this.announce(bsearch_live_search.strings.submitting_search);
             this.form.submit();
         }
@@ -472,12 +479,43 @@ class SearchAutocomplete {
             this.observer.observe(this.resultsContainer, { childList: true, subtree: true });
         }
         
+        // A closed dropdown must not be reopened by a search still on its way.
+        this.cancelPending();
         this.resultsContainer.innerHTML = '';
         this.resultsContainer.style.display = 'none';
-        this.selectedIndex = -1;
-        this.searchInput.removeAttribute('aria-activedescendant');
+        this.hideLoadingSpinner();
+        this.resetSelection();
         this.searchInput.setAttribute('aria-expanded', 'false');
         this.announceRegion.textContent = '';
+    }
+
+    /**
+     * Removes any highlighted result
+     */
+    resetSelection() {
+        this.selectedIndex = -1;
+        this.searchInput.removeAttribute('aria-activedescendant');
+        this.resultsContainer.querySelectorAll('li').forEach(item => {
+            item.classList.remove('bsearch-selected');
+            item.setAttribute('aria-selected', 'false');
+        });
+    }
+
+    /**
+     * Replaces the dropdown content and shows it
+     * @param {HTMLElement} content
+     */
+    renderDropdown(content) {
+        // Replacing a focused result would drop focus to the page.
+        if (this.resultsContainer.contains(document.activeElement)) {
+            this.searchInput.focus();
+        }
+        this.resetSelection();
+        this.resultsContainer.innerHTML = '';
+        this.resultsContainer.appendChild(content);
+        this.resultsContainer.style.display = 'block';
+        this.searchInput.setAttribute('aria-expanded', 'true');
+        this.positionResults();
     }
 
     /**
@@ -564,7 +602,6 @@ class SearchAutocomplete {
     cancelPending() {
         clearTimeout(this.debounceTimer);
         this.requestId++;
-        this.hideLoadingSpinner();
     }
 
     /**
@@ -629,9 +666,13 @@ class SearchAutocomplete {
      * @param {number} total
      */
     displayResults(results, total = results.length) {
-        this.resultsContainer.innerHTML = '';
+        this.hideLoadingSpinner();
 
         if (!results.length) {
+            const message = document.createElement('div');
+            message.className = 'bsearch-no-results';
+            message.textContent = bsearch_live_search.strings.no_suggestions;
+            this.renderDropdown(message);
             this.announce(bsearch_live_search.strings.no_suggestions);
             return;
         }
@@ -657,49 +698,38 @@ class SearchAutocomplete {
             ul.appendChild(li);
         });
 
-        this.resultsContainer.appendChild(ul);
-        this.resultsContainer.style.display = 'block';
-        this.searchInput.setAttribute('aria-expanded', 'true');
-        
-        // Reposition results when showing them
-        this.positionResults();
-        
+        this.renderDropdown(ul);
         this.announce(bsearch_live_search.strings.suggestions_found.replace('%d', total));
     }
 
     /**
-     * Shows loading spinner in results container and search input
+     * Shows the loading state, keeping any current results on screen
      */
     showLoadingSpinner() {
-        // Clear any existing results
-        this.resultsContainer.innerHTML = '';
-        
-        // Create loading spinner element
-        const loadingDiv = document.createElement('div');
-        loadingDiv.className = 'bsearch-loading-spinner';
-        loadingDiv.innerHTML = '<div class="bsearch-spinner"></div>Searching...';
-        
-        // Show loading in results container
-        this.resultsContainer.appendChild(loadingDiv);
-        this.resultsContainer.style.display = 'block';
-        
-        // Reposition results when showing loading state
-        this.positionResults();
-        
-        // Add loading class to search input for visual feedback
         this.searchInput.classList.add('bsearch-search-loading');
-        
-        // Announce to screen readers
-        this.announce('Searching for results...');
+
+        if (this.resultsContainer.querySelector('li')) {
+            this.resultsContainer.classList.add('bsearch-is-loading');
+        } else {
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'bsearch-loading-spinner';
+            const spinner = document.createElement('span');
+            spinner.className = 'bsearch-spinner';
+            spinner.setAttribute('aria-hidden', 'true');
+            loadingDiv.append(spinner, bsearch_live_search.strings.searching);
+            this.renderDropdown(loadingDiv);
+        }
+
+        this.announce(bsearch_live_search.strings.searching);
     }
 
     /**
      * Hides loading spinner from results container and search input
      */
     hideLoadingSpinner() {
-        // Remove loading class from search input
         this.searchInput.classList.remove('bsearch-search-loading');
-        
+        this.resultsContainer.classList.remove('bsearch-is-loading');
+
         // Remove loading spinner from results (will be replaced by actual results or hidden)
         const loadingSpinner = this.resultsContainer.querySelector('.bsearch-loading-spinner');
         if (loadingSpinner) {

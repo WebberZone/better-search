@@ -139,6 +139,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Simplified the setup wizard to focus on the results layout and searchable content.
 * Moved feature toggles and result weighting out of the setup wizard; use Settings instead.
 * The setup wizard now ends with a search box for testing results.
+* Live search keeps current suggestions visible while loading, and shows repeated searches instantly.
 * [Pro] Made custom index tables a separate, optional setup wizard step.
 
 **Fixed**
@@ -149,6 +150,8 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Pressing Enter in the setup wizard went back to the previous step.
 * Some settings screen text could not be translated.
 * Screen readers did not announce the live search input as a combobox.
+* Live search showed an empty dropdown instead of saying no suggestions were found.
+* Live search suggestions could reopen after you had closed them.
 
 = 4.7.1 =
 
