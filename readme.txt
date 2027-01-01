@@ -156,6 +156,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Excluding a quoted phrase, such as `-"foo bar"`, also searched for its last word.
 * Searches with exclusions and stray punctuation returned no results.
 * Fixed a database error when calculating relevance for unsorted searches.
+* Live search could keep suggesting posts after they were made private or password protected.
 
 = 4.7.1 =
 
