@@ -2068,31 +2068,33 @@ class Better_Search_Core_Query extends \WP_Query {
 			return 0;
 		}
 
-		// Take $request. Check if there is a LIMIT clause. If so, make sure it's limited to a single entry only. If there is no LIMIT then add it to extract a single entry only. Also, check if there is an ORDER BY clause. If so, make sure it's ordered by the score column. If there is no ORDER BY clause then add one.
-		if ( strpos( $request, 'LIMIT' ) !== false ) {
-			// Only replace LIMIT if it is at the end of the SQL string.
-			$score_query = preg_replace( '/LIMIT\s+(?:\d+\s*,\s*)?\d+\s*$/i', 'LIMIT 1', $request );
-		} else {
-			$score_query = $request . ' LIMIT 1';
+		// Read clause tokens without interpreting quoted text or nested expressions as outer SQL.
+		$pattern = <<<'REGEX'
+~ '(?:[^'\\]++|\\.|'')*+' | "(?:[^"\\]++|\\.|"")*+" | `(?:[^`]++|``)*+`
+| /\* .*? \*/ | (?:\#|--(?=\s)) [^\r\n]*
+| [()] | \bORDER\s+BY\b | \bLIMIT\b ~isx
+REGEX;
+		$request = rtrim( $request, " \n\r\t;" );
+		if ( false === preg_match_all( $pattern, $request, $tokens, PREG_OFFSET_CAPTURE ) ) {
+			return 0;
 		}
 
-		if ( strpos( $request, 'ORDER BY' ) !== false ) {
-			// Only replace if it's not already ordered by score DESC.
-			if ( strpos( $request, 'ORDER BY score DESC' ) === false ) {
-				// Extract everything after ORDER BY until LIMIT or end of string.
-				if ( preg_match( '/ORDER BY\s+(.*?)(?=\s+LIMIT|\s*$)/i', $request, $matches ) ) {
-					$current_order = $matches[1];
-					// Replace the current ORDER BY clause with score DESC.
-					$score_query = str_replace(
-						'ORDER BY ' . $current_order,
-						'ORDER BY score DESC',
-						$score_query
-					);
-				}
+		$depth     = 0;
+		$clause_at = strlen( $request );
+		foreach ( $tokens[0] as list( $token, $offset ) ) {
+			if ( '(' === $token ) {
+				++$depth;
+			} elseif ( ')' === $token ) {
+				--$depth;
+			} elseif ( 0 === $depth && 0 === strncasecmp( $token, 'ORDER', 5 ) ) {
+				$clause_at = $offset;
+				break;
+			} elseif ( 0 === $depth && 0 === strcasecmp( $token, 'LIMIT' ) && preg_match( '/\GLIMIT\s+(?:\d+\s*,\s*)?\d+(?:\s+OFFSET\s+\d+)?\z/i', $request, $matches, 0, $offset ) ) {
+				$clause_at = $offset;
+				break;
 			}
-		} else {
-			$score_query .= ' ORDER BY score DESC';
 		}
+		$score_query = substr( $request, 0, $clause_at ) . "\nORDER BY score DESC LIMIT 1";
 
 		$topscore = $wpdb->get_results( $score_query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 
