@@ -134,6 +134,8 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 4.7.2 =
 
+Release date: 1 January 2027
+
 **Changed**
 
 * Simplified the setup wizard to focus on the results layout and searchable content.
