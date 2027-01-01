@@ -2068,13 +2068,33 @@ class Better_Search_Core_Query extends \WP_Query {
 			return 0;
 		}
 
-		$score_query = preg_replace( '/\s+LIMIT\s+(?:\d+\s*,\s*)?\d+(?:\s+OFFSET\s+\d+)?\s*$/i', '', $request );
-
-		if ( preg_match( '/\s+ORDER\s+BY\s+(.*)$/is', $score_query, $matches ) ) {
-			$score_query = substr( $score_query, 0, -strlen( $matches[0] ) );
+		// Read clause tokens without interpreting quoted text or nested expressions as outer SQL.
+		$pattern = <<<'REGEX'
+~ '(?:[^'\\]++|\\.|'')*+' | "(?:[^"\\]++|\\.|"")*+" | `(?:[^`]++|``)*+`
+| /\* .*? \*/ | (?:\#|--(?=\s)) [^\r\n]*
+| [()] | \bORDER\s+BY\b | \bLIMIT\b ~isx
+REGEX;
+		$request = rtrim( $request, " \n\r\t;" );
+		if ( false === preg_match_all( $pattern, $request, $tokens, PREG_OFFSET_CAPTURE ) ) {
+			return 0;
 		}
 
-		$score_query .= ' ORDER BY score DESC LIMIT 1';
+		$depth     = 0;
+		$clause_at = strlen( $request );
+		foreach ( $tokens[0] as list( $token, $offset ) ) {
+			if ( '(' === $token ) {
+				++$depth;
+			} elseif ( ')' === $token ) {
+				--$depth;
+			} elseif ( 0 === $depth && 0 === strncasecmp( $token, 'ORDER', 5 ) ) {
+				$clause_at = $offset;
+				break;
+			} elseif ( 0 === $depth && 0 === strcasecmp( $token, 'LIMIT' ) && preg_match( '/\GLIMIT\s+(?:\d+\s*,\s*)?\d+(?:\s+OFFSET\s+\d+)?\z/i', $request, $matches, 0, $offset ) ) {
+				$clause_at = $offset;
+				break;
+			}
+		}
+		$score_query = substr( $request, 0, $clause_at ) . "\nORDER BY score DESC LIMIT 1";
 
 		$topscore = $wpdb->get_results( $score_query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 
