@@ -128,8 +128,23 @@ class Live_Search {
 		$product_version = $product_requested ? (string) apply_filters( 'bsearch_woocommerce_live_search_version', '' ) : '';
 		$product_search  = '' !== $product_version;
 		$cache_suffix    = $product_search ? '|product|' . $product_version : '';
-		$cache_key       = 'bsearch_ls_' . md5( $search_query . '|' . $language . '|' . get_locale() . '|' . get_current_blog_id() . $cache_suffix );
-		$cached          = get_transient( $cache_key );
+
+		$blog_id   = get_current_blog_id();
+		$revisions = array( $blog_id => (string) get_option( 'bsearch_empty_results_version', '' ) );
+		if ( is_multisite() && Feature_Manager::is_enabled( 'multisite_search' ) ) {
+			$sites = wp_parse_id_list( get_site_option( 'better_search_selected_sites', array() ) );
+			if ( in_array( $blog_id, $sites, true ) ) {
+				foreach ( $sites as $site_id ) {
+					if ( ! isset( $revisions[ $site_id ] ) ) {
+						$revisions[ $site_id ] = (string) get_blog_option( $site_id, 'bsearch_empty_results_version', '' );
+					}
+				}
+			}
+		}
+
+		// WordPress post cache cleanup also advances the per-site search revision.
+		$cache_key = 'bsearch_ls_' . md5( $search_query . '|' . $language . '|' . get_locale() . '|' . wp_json_encode( $revisions ) . $cache_suffix );
+		$cached    = get_transient( $cache_key );
 
 		if ( false !== $cached ) {
 			wp_send_json( $cached );
