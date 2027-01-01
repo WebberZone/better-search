@@ -2,7 +2,7 @@
 Contributors: webberzone, Ajay
 Tags: search, Better Search, related search, relevant search, relevance
 Donate link: https://wzn.io/donate-wz
-Stable tag: 4.7.1
+Stable tag: 4.7.2
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -150,6 +150,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Pressing Enter in the setup wizard went back to the previous step.
 * Some settings screen text could not be translated.
 * Screen readers did not announce the live search input as a combobox.
+* Some settings and editor fields lacked labels for screen readers.
 * Live search showed an empty dropdown instead of saying no suggestions were found.
 * Live search suggestions could reopen after you had closed them.
 * Live search suggestions stayed open after tabbing past the search form.
@@ -205,4 +206,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 4.7.2 =
-Fixes a database error from some searches and problems with live search and excluded terms, restores settings export and import, and simplifies the setup wizard.
+Fixes database errors in search and relevance scoring, improves live suggestions and excluded terms, restores settings export and import, and simplifies the setup wizard.
