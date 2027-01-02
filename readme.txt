@@ -2,7 +2,7 @@
 Contributors: webberzone, Ajay
 Tags: search, Better Search, related search, relevant search, relevance
 Donate link: https://wzn.io/donate-wz
-Stable tag: 4.7.2
+Stable tag: 4.7.3
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -132,6 +132,12 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 4.7.3 =
+
+**Fixed**
+
+* Bulk deletion on the Popular Searches page no longer repeats after pagination or page refresh.
+
 = 4.7.2 =
 
 Release date: 1 January 2027
@@ -206,6 +212,9 @@ Release post: https://webberzone.com/announcements/better-search-v4-7/
 For the changelog of earlier versions, please refer to the [releases page on GitHub](https://github.com/WebberZone/better-search/releases).
 
 == Upgrade Notice ==
+
+= 4.7.3 =
+Fixes repeated deletion of Popular Searches when moving between pages or refreshing the admin screen.
 
 = 4.7.2 =
 Fixes database errors in search and relevance scoring, improves live suggestions and excluded terms, restores settings export and import, and simplifies the setup wizard.

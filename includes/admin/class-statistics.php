@@ -128,10 +128,17 @@ class Statistics {
 								<input type="hidden" name="page" value="<?php echo esc_attr( $page ); ?>" />
 								<?php
 								$this->pop_search_table->search_box( __( 'Search Table', 'better-search' ), 'better-search' );
+								?>
+							</form>
+							<form id="bsearch-date-filter" method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
+								<input type="hidden" name="page" value="bsearch_popular_searches" />
+							</form>
+							<form method="post" action="<?php echo esc_url( $this->pop_search_table->get_action_url() ); ?>">
+								<?php
 								$this->pop_search_table->display();
 								?>
 							</form>
-							<form id="bsearch-delete-entry" method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=bsearch_popular_searches' ) ); ?>">
+							<form id="bsearch-delete-entry" method="post" action="<?php echo esc_url( $this->pop_search_table->get_action_url() ); ?>">
 								<?php wp_nonce_field( 'bsearch_delete_entry' ); ?>
 							</form>
 						</div>

@@ -530,6 +530,9 @@ class Statistics_Table extends \WP_List_Table {
 
 		/** Process bulk action */
 		$this->process_bulk_action();
+		if ( ! $this->network_wide && ! empty( $this->delete_results ) && isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) ) {
+			$this->redirect_after_post();
+		}
 
 		$per_page = $this->get_items_per_page( 'pop_searches_per_page', 20 );
 
@@ -576,15 +579,15 @@ class Statistics_Table extends \WP_List_Table {
 		}
 
 		// If the delete bulk action is triggered.
-		if ( ( isset( $_REQUEST['action'] ) && 'bulk-delete' === $_REQUEST['action'] )
-			|| ( isset( $_REQUEST['action2'] ) && 'bulk-delete' === $_REQUEST['action2'] )
+		if ( ( isset( $_POST['action'] ) && is_string( $_POST['action'] ) && 'bulk-delete' === sanitize_key( wp_unslash( $_POST['action'] ) ) )
+			|| ( isset( $_POST['action2'] ) && is_string( $_POST['action2'] ) && 'bulk-delete' === sanitize_key( wp_unslash( $_POST['action2'] ) ) )
 		) {
 			if ( ! current_user_can( 'manage_options' ) || $this->network_wide ) {
 				wp_die( esc_html__( 'Sorry, you are not allowed to delete search terms.', 'better-search' ), '', array( 'response' => 403 ) );
 			}
 			check_admin_referer( 'bulk-' . $this->_args['plural'] );
 
-			$delete_ids = isset( $_REQUEST['search'] ) && is_array( $_REQUEST['search'] ) ? wp_unslash( $_REQUEST['search'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$delete_ids = isset( $_POST['search'] ) && is_array( $_POST['search'] ) ? wp_unslash( $_POST['search'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
 			// Loop over the array of record IDs and delete them.
 			foreach ( $delete_ids as $id ) {
@@ -598,8 +601,59 @@ class Statistics_Table extends \WP_List_Table {
 		}
 	}
 
+	/** Redirect POST requests to a clean GET request with a one-time notice. */
+	private function redirect_after_post() {
+		$redirect_url = $this->get_action_url();
+
+		if ( ! empty( $this->delete_results ) ) {
+			$token = wp_generate_uuid4();
+			if ( set_transient( $this->get_delete_notice_key( $token ), $this->delete_results, MINUTE_IN_SECONDS ) ) {
+				$redirect_url = add_query_arg( 'bsearch_notice', $token, $redirect_url );
+			}
+		}
+
+		wp_safe_redirect( $redirect_url );
+		exit;
+	}
+
+	/** Build the statistics page URL while preserving its display state. */
+	public function get_action_url() {
+		$args = array( 'page' => 'bsearch_popular_searches' );
+
+		foreach ( array( 's', 'orderby', 'order', 'search-date-filter-from', 'search-date-filter-to', 'paged' ) as $key ) {
+			$value = isset( $_POST[ $key ] ) ? $_POST[ $key ] : ( isset( $_GET[ $key ] ) ? $_GET[ $key ] : null ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+			if ( is_scalar( $value ) ) {
+				$value = sanitize_text_field( wp_unslash( $value ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				if ( '' !== $value ) {
+					$args[ $key ] = $value;
+				}
+			}
+		}
+
+		return add_query_arg( $args, admin_url( 'admin.php' ) );
+	}
+
+	/**
+	 * Get the transient key for a deletion notice.
+	 *
+	 * @param string $token Notice token.
+	 * @return string Transient key.
+	 */
+	private function get_delete_notice_key( $token ) {
+		return 'bsearch_delete_notice_' . get_current_user_id() . '_' . sanitize_key( $token );
+	}
+
 	/** Display deletion outcomes for the current request. */
 	public function display_delete_notices() {
+		if ( empty( $this->delete_results ) && isset( $_GET['bsearch_notice'] ) && is_string( $_GET['bsearch_notice'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$token  = sanitize_key( wp_unslash( $_GET['bsearch_notice'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$notice = get_transient( $this->get_delete_notice_key( $token ) );
+			if ( is_array( $notice ) ) {
+				$this->delete_results = $notice;
+				delete_transient( $this->get_delete_notice_key( $token ) );
+			}
+		}
+
 		$counts = array_count_values( $this->delete_results );
 		if ( ! empty( $counts['deleted'] ) ) {
 			wp_admin_notice( esc_html( sprintf( /* translators: %d: Number of search terms. */ _n( '%d search term removed from Popular Searches.', '%d search terms removed from Popular Searches.', $counts['deleted'], 'better-search' ), $counts['deleted'] ) ), array( 'type' => 'success' ) );
@@ -672,16 +726,25 @@ class Statistics_Table extends \WP_List_Table {
 			$from_date = gmdate( 'd M Y', strtotime( '-1 month' ) );
 
 			$post_date_from = isset( $_REQUEST['search-date-filter-from'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['search-date-filter-from'] ) ) : $from_date; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			echo '<input type="text" id="datepicker-from" name="search-date-filter-from" value="' . esc_attr( $post_date_from ) . '" size="11" />';
+			echo '<input type="text" id="datepicker-from" name="search-date-filter-from" value="' . esc_attr( $post_date_from ) . '" size="11" form="bsearch-date-filter" />';
 
 			$post_date_to = isset( $_REQUEST['search-date-filter-to'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['search-date-filter-to'] ) ) : $to_date; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			echo '<input type="text" id="datepicker-to" name="search-date-filter-to" value="' . esc_attr( $post_date_to ) . '" size="11" />';
+			echo '<input type="text" id="datepicker-to" name="search-date-filter-to" value="' . esc_attr( $post_date_to ) . '" size="11" form="bsearch-date-filter" />';
 
 			$output = ob_get_clean();
 
 			if ( ! empty( $output ) ) {
 				echo $output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				submit_button( __( 'Filter', 'better-search' ), '', 'filter_action', false, array( 'id' => 'better-search-query-submit' ) );
+				submit_button(
+					__( 'Filter', 'better-search' ),
+					'',
+					'filter_action',
+					false,
+					array(
+						'id'   => 'better-search-query-submit',
+						'form' => 'bsearch-date-filter',
+					)
+				);
 			}
 		}
 		?>

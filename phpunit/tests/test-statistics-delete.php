@@ -62,9 +62,9 @@ class StatisticsDeleteTest extends WP_UnitTestCase {
 			$markup->loadHTML( $table->column_cb( array( 'title' => $term ) ) );
 			$this->assertSame( $term, $markup->getElementsByTagName( 'input' )->item( 0 )->getAttribute( 'value' ) );
 		}
-		$_GET     = array( 'action' => 'bulk-delete', 'search' => wp_slash( $terms ), '_wpnonce' => wp_create_nonce( 'bulk-popular_searches' ) );
-		$_POST    = array();
-		$_REQUEST = $_GET;
+		$_GET     = array();
+		$_POST    = array( 'action' => 'bulk-delete', 'search' => wp_slash( $terms ), '_wpnonce' => wp_create_nonce( 'bulk-popular_searches' ) );
+		$_REQUEST = $_POST;
 		$table->process_bulk_action();
 		ob_start();
 		$table->display_delete_notices();
@@ -128,9 +128,9 @@ class StatisticsDeleteTest extends WP_UnitTestCase {
 		add_filter( 'query', $filter );
 		$previous = $wpdb->suppress_errors( true );
 		$table    = new \WebberZone\Better_Search\Admin\Statistics_Table();
-		$_GET     = array( 'action' => 'bulk-delete', 'search' => $terms, '_wpnonce' => wp_create_nonce( 'bulk-popular_searches' ) );
-		$_POST    = array();
-		$_REQUEST = $_GET;
+		$_GET     = array();
+		$_POST    = array( 'action' => 'bulk-delete', 'search' => $terms, '_wpnonce' => wp_create_nonce( 'bulk-popular_searches' ) );
+		$_REQUEST = $_POST;
 		$table->process_bulk_action();
 		$wpdb->suppress_errors( $previous );
 		remove_filter( 'query', $filter );
