@@ -136,7 +136,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 **Fixed**
 
-* Bulk deletion on the Popular Searches page no longer repeats after pagination or page refresh.
+* Bulk deletion on the Popular Searches page no longer repeats after pagination, sorting, filtering, or refresh.
 
 = 4.7.2 =
 
@@ -214,7 +214,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 4.7.3 =
-Fixes repeated deletion of Popular Searches when moving between pages or refreshing the admin screen.
-
-= 4.7.2 =
-Fixes database errors in search and relevance scoring, improves live suggestions and excluded terms, restores settings export and import, and simplifies the setup wizard.
+Fixes repeated deletion of Popular Searches when moving between pages, changing filters, or refreshing the admin screen.

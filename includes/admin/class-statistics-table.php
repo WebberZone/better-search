@@ -612,10 +612,7 @@ class Statistics_Table extends \WP_List_Table {
 		$redirect_url = $this->get_action_url();
 
 		if ( ! empty( $this->delete_results ) ) {
-			$token = wp_generate_uuid4();
-			if ( set_transient( $this->get_delete_notice_key( $token ), $this->delete_results, MINUTE_IN_SECONDS ) ) {
-				$redirect_url = add_query_arg( 'bsearch_notice', $token, $redirect_url );
-			}
+			set_transient( $this->get_delete_notice_key(), $this->delete_results, MINUTE_IN_SECONDS );
 		}
 
 		wp_safe_redirect( $redirect_url );
@@ -650,11 +647,10 @@ class Statistics_Table extends \WP_List_Table {
 	 *
 	 * @since 4.7.3
 	 *
-	 * @param string $token Notice token.
 	 * @return string Transient key.
 	 */
-	private function get_delete_notice_key( $token ) {
-		return 'bsearch_delete_notice_' . get_current_user_id() . '_' . sanitize_key( $token );
+	private function get_delete_notice_key() {
+		return 'bsearch_delete_notice_' . get_current_user_id();
 	}
 
 	/**
@@ -665,12 +661,11 @@ class Statistics_Table extends \WP_List_Table {
 	 * @return void
 	 */
 	public function display_delete_notices() {
-		if ( empty( $this->delete_results ) && isset( $_GET['bsearch_notice'] ) && is_string( $_GET['bsearch_notice'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$token  = sanitize_key( wp_unslash( $_GET['bsearch_notice'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$notice = get_transient( $this->get_delete_notice_key( $token ) );
+		if ( empty( $this->delete_results ) ) {
+			$notice = get_transient( $this->get_delete_notice_key() );
 			if ( is_array( $notice ) ) {
 				$this->delete_results = $notice;
-				delete_transient( $this->get_delete_notice_key( $token ) );
+				delete_transient( $this->get_delete_notice_key() );
 			}
 		}
 
