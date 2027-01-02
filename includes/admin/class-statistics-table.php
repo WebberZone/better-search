@@ -601,7 +601,13 @@ class Statistics_Table extends \WP_List_Table {
 		}
 	}
 
-	/** Redirect POST requests to a clean GET request with a one-time notice. */
+	/**
+	 * Redirect a completed deletion POST to a clean GET request with a one-time notice.
+	 *
+	 * @since 4.7.3
+	 *
+	 * @return void
+	 */
 	private function redirect_after_post() {
 		$redirect_url = $this->get_action_url();
 
@@ -616,7 +622,13 @@ class Statistics_Table extends \WP_List_Table {
 		exit;
 	}
 
-	/** Build the statistics page URL while preserving its display state. */
+	/**
+	 * Build the statistics page URL while preserving its display state.
+	 *
+	 * @since 4.7.3
+	 *
+	 * @return string Statistics page URL.
+	 */
 	public function get_action_url() {
 		$args = array( 'page' => 'bsearch_popular_searches' );
 
@@ -636,6 +648,8 @@ class Statistics_Table extends \WP_List_Table {
 	/**
 	 * Get the transient key for a deletion notice.
 	 *
+	 * @since 4.7.3
+	 *
 	 * @param string $token Notice token.
 	 * @return string Transient key.
 	 */
@@ -643,7 +657,13 @@ class Statistics_Table extends \WP_List_Table {
 		return 'bsearch_delete_notice_' . get_current_user_id() . '_' . sanitize_key( $token );
 	}
 
-	/** Display deletion outcomes for the current request. */
+	/**
+	 * Display deletion outcomes for the current request.
+	 *
+	 * @since 4.7.3
+	 *
+	 * @return void
+	 */
 	public function display_delete_notices() {
 		if ( empty( $this->delete_results ) && isset( $_GET['bsearch_notice'] ) && is_string( $_GET['bsearch_notice'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$token  = sanitize_key( wp_unslash( $_GET['bsearch_notice'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
